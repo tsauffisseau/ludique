@@ -1,0 +1,10 @@
+# Corrections humaines des requêtes Google Trends, prioritaires sur le choix automatique.
+# game_id = identifiant BGG ; query = terme ou sujet (/m/...) à demander à Google.
+game_id,query,note
+230802,Azul jeu,Google renvoie une erreur 500 aux suggestions pour Azul ; mot courant (bleu en espagnol et portugais) et compagnie aérienne
+117959,Las Vegas jeu,suggestions refusées par Google ; le terme seul mesure la ville
+147151,Concept jeu,aucune suggestion ; mot courant
+173090,The Game jeu,aucune suggestion ; mot courant (film et rappeur homonymes)
+40393,FITS jeu,suggestions refusées par Google ; mot courant
+9440,Maharaja jeu,le terme seul mesure surtout des restaurants
+11730,Diam jeu,le terme seul culmine en 2006 avec la rappeuse Diam's

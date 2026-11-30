@@ -220,8 +220,7 @@ def write_report(profile: dict, checks: list[CheckResult], reports_dir: Path) ->
     ]
     order = {"FAIL": 0, "WARN": 1, "PASS": 2}
     for c in sorted(checks, key=lambda c: (order[c.status], c.layer, c.name)):
-        icon = {"PASS": "✅", "WARN": "⚠️", "FAIL": "❌"}[c.status]
-        lines.append(f"| {icon} {c.status} | {c.layer} | `{c.name}` | {c.description} | {c.failing_rows:,} |")
+        lines.append(f"| {c.status} | {c.layer} | `{c.name}` | {c.description} | {c.failing_rows:,} |")
 
     lines += ["", "## Completeness of Silver `games`", "", "| Column | % non-null |", "|---|---:|"]
     for col, pct in sorted(profile["completeness_pct"].items(), key=lambda kv: kv[1]):

@@ -1,0 +1,17 @@
+# Corrections humaines du rapprochement palmarès -> BGG. Elles passent avant l'algorithme.
+# award_year vide = s'applique à toutes les années de ce titre. bgg_id = 0 : le jeu n'existe pas sur BGG.
+# Relecture du 2026-11-27 (voir docs/02_profilage_sources.md, section rapprochement).
+title,award_year,bgg_id,note
+Time’s Up !,2006,1353,l'algorithme avait pris la réédition espagnole (Edición Azul)
+Klong!,2018,201808,Klong! = Clank! ; l'algorithme avait pris Clank! In! Space!
+Great Western,2018,193738,Great Western Trail (nommé Expert) ; l'algorithme avait pris un homonyme de 2011
+Battlestar Galactica,2010,37111,le jeu FFG de 2008 ; l'algorithme avait pris un jeu de 1978
+Vegas,2012,117959,Las Vegas (2012) ; l'algorithme avait pris un homonyme de 1996
+Exit,2017,203420,"Exit : la cabane abandonnée, premier titre de la série primée"
+Detective,2019,223321,Detective: A Modern Crime Board Game ; l'algorithme avait pris un homonyme de 2009
+Mice & Mystics,2014,124708,bon jeu ; confiance basse à cause de l'esperluette
+Les 3 Petits Cochons,2014,52586,nom français de 3 Little Pigs (Smart Games)
+Rummikub Lettres,1997,4598,nom français de Word Rummikub
+Kiproko,2008,1072,nom français de Wat'n dat!?
+Flashback Zombie Kids,2023,0,introuvable sur BGG
+Alice Is Missing,2023,0,jeu de rôle : fiche RPGGeek et non BoardGameGeek

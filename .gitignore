@@ -29,3 +29,6 @@ local_data/
 
 # Generated on every run (a real-data copy lives in docs/results/)
 reports/
+
+# Power BI : le .pbix embarque les données (licence BGG) ; seul le modèle .pbit est versionné
+*.pbix

@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bgg_pipeline.config import get_settings  # noqa: E402
 from bgg_pipeline.load import query_df  # noqa: E402
 
-st.set_page_config(page_title="Board Game Market Analytics", page_icon="🎲", layout="wide")
+st.set_page_config(page_title="Board game market", layout="wide")
 
 # --------------------------------------------------------------------------- theme
 # Reference data-viz palette: one series colour (slot 1), gray for de-emphasis,
@@ -123,18 +123,16 @@ movers = query("SELECT * FROM mart_rank_movers")
 is_synthetic = bool(query("SELECT BOOL_OR(source_run_id LIKE 'synthetic%') AS s FROM silver.games").s.iloc[0])
 
 # --------------------------------------------------------------------------- header
-st.title("Board Game Market Analytics")
+st.title("Board game market")
 if is_synthetic:
     st.info(
-        "**Demo mode: synthetic data.** The public repository ships invented, BGG-shaped games "
-        "(the BGG licence does not cover redistributing its data). Real results are in the README; "
-        "run `python -m bgg_pipeline run --source api` with your own BGG token to analyse real data.",
-        icon="ℹ️",
+        "You are looking at synthetic demo data: BGG doesn't allow redistributing its data, "
+        "so the repository ships invented games. The real results are in the README.",
     )
 st.caption(
-    f"BoardGameGeek catalogue sample · PostgreSQL star schema · {int(kpi.n_snapshots)} snapshot(s), "
-    f"latest {pd.Timestamp(kpi.latest_snapshot_date):%Y-%m-%d}. Quality metrics use games with "
-    f"≥ 30 ratings (BGG's own ranking threshold); supply metrics use every game."
+    f"{int(kpi.n_games):,} games from BoardGameGeek, {int(kpi.n_snapshots)} snapshot(s), latest on "
+    f"{pd.Timestamp(kpi.latest_snapshot_date):%Y-%m-%d}. Average ratings only count games with "
+    f"at least 30 ratings, like the BGG ranking."
 )
 
 c1, c2, c3, c4, c5 = st.columns(5)
@@ -145,7 +143,7 @@ c4.metric("Median complexity", f"{kpi.median_weight_reliable:.2f} / 5")
 c5.metric("Distinct mechanics", f"{int(kpi.n_mechanics):,}")
 
 # --------------------------------------------------------------------------- Q1
-st.header("1 · How has the hobby evolved decade by decade?")
+st.header("How the hobby changed, decade by decade")
 cols = st.columns(3)
 small_multiples = [
     ("n_games_released", "Games released", "bar", "{:,.0f} games"),
@@ -181,7 +179,7 @@ for col, (field, title, kind, fmt) in zip(cols, small_multiples, strict=True):
 table_view(decades.drop(columns="decade_sort"))
 
 # --------------------------------------------------------------------------- Q2
-st.header("2 · Which mechanics win players, and which are on the rise?")
+st.header("Which mechanics are popular, and which are growing")
 left, right = st.columns([1, 1])
 with left:
     metric = st.radio(
@@ -249,7 +247,7 @@ with right:
 table_view(eligible.drop(columns="mechanic_id").sort_values(metric, ascending=False))
 
 # --------------------------------------------------------------------------- Q3
-st.header("3 · Do players reward complexity?")
+st.header("Do players like complex games?")
 eras = ["All eras"] + sorted(e for e in complexity.market_era.unique() if e != "All eras")
 era = st.selectbox("Market era", eras, format_func=lambda e: e.split(". ", 1)[-1])
 sub = complexity[(complexity.market_era == era) & (complexity.weight_bucket != "0. Unknown")]
@@ -278,14 +276,14 @@ with c_left:
 with c_right:
     r = sub.corr_weight_rating.iloc[0] if len(sub) else float("nan")
     st.metric("Correlation weight ↔ rating", f"{r:+.2f}")
-    st.caption("Pearson r between complexity and average rating, reliable games of the selected era.")
+    st.caption("Correlation between complexity and rating for the selected era.")
 table_view(sub)
 
 # --------------------------------------------------------------------------- Q4
-st.header("4 · Where are the under-served niches?")
+st.header("Where are the gaps?")
 st.caption(
-    "Mechanic × category pairs. **Opportunity score** = z(rating) + z(wishlists / owned copies) "
-    "− z(log number of games): loved, wanted, yet rarely published."
+    "Each dot is a mechanic and theme pair. The score is high when its games are well rated, "
+    "often wishlisted, and few of them exist."
 )
 f1, f2 = st.columns([1, 2])
 min_support = f1.slider("Minimum reliable games per niche", 3, 20, 3)
@@ -347,14 +345,13 @@ st.dataframe(
 )
 
 # --------------------------------------------------------------------------- segments
-st.header("5 · Which kinds of games make up the market? (K-means segmentation)")
+st.header("Types of games")
 if table_exists("marts.cluster_profiles"):
     profiles = query("SELECT * FROM marts.cluster_profiles ORDER BY segment_id")
     selection = query("SELECT * FROM marts.cluster_selection ORDER BY k")
     st.caption(
-        "K-means on duration (log), complexity and popularity (log ratings), released games with "
-        "≥ 30 ratings. k chosen by silhouette (k ≥ 3), cross-checked with the elbow of the inertia "
-        "curve. Each segment is named from its centroid."
+        "Games grouped by duration, complexity and popularity with K-means. The two small charts "
+        "show how the number of groups was chosen."
     )
     s_left, s_right = st.columns([3, 2])
     with s_left:
@@ -430,10 +427,10 @@ if table_exists("marts.cluster_profiles"):
         width="stretch",
     )
 else:
-    st.caption("Segmentation not computed yet (needs at least 50 reliable games).")
+    st.caption("Not enough well-rated games to build the groups yet.")
 
 # --------------------------------------------------------------------------- history
-st.header("6 · Who is climbing the ranking? (weekly snapshots)")
+st.header("Who is climbing the ranking")
 if len(movers):
     climbers = movers.nlargest(12, "rank_change").sort_values("rank_change")
     fig = go.Figure(
@@ -452,10 +449,7 @@ if len(movers):
     st.plotly_chart(fig, width="stretch")
     table_view(movers.sort_values("rank_change", ascending=False))
 else:
-    st.caption("Only one snapshot loaded so far: run `python -m bgg_pipeline refresh` next week.")
+    st.caption("Only one snapshot so far. Run `python -m bgg_pipeline refresh` next week to see changes.")
 
 st.divider()
-st.caption(
-    "Data: [BoardGameGeek](https://boardgamegeek.com) XML API2 — **Powered by BGG**. "
-    "Pipeline & methodology: see README."
-)
+st.caption("Data from [BoardGameGeek](https://boardgamegeek.com). Powered by BGG. Methodology in the README.")

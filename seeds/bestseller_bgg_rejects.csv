@@ -1,0 +1,11 @@
+# Liens « medium » à titre identique que la relecture écarte (règle : trusted_links dans bestsellers_profile.py).
+# À relire : ajouter une ligne pour écarter un lien, la supprimer pour l'accepter.
+title,bgg_id,note
+Tracks,2136,BGG propose Pachisi (an 400) : homonyme
+Camarades,28086,BGG propose Age of War : homonyme
+Nocturne,393175,BGG propose un jeu de 2024 pour une vente de 2012
+Heat,157815,BGG propose un jeu de 2015 ; la vente de 2022 est Heat: Pedal to the Metal
+Ascension Tactics,378574,BGG propose l'extension Inferno
+Metro X,346482,BGG propose Voll verplant : à vérifier
+Expéditions autour du Monde,223,jeu de 1996 dans les ventes de 2023 : à vérifier
+Sengoku : Provinces en Guerre,266722,BGG propose Rumble Nation : à vérifier
