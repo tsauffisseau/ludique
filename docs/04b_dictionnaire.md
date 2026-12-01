@@ -129,7 +129,7 @@ Les époques nommées. Dates et noms provisoires (note de cadrage, section 12) :
 | `annee_debut` | int | Première année incluse. Vide pour la première époque (« avant 1995 »). | 80 % |  |
 | `annee_fin` | int | Dernière année incluse. | 100 % | not_null |
 | `jeux_typiques` | string | Exemples pour les légendes. | 100 % |  |
-| `statut` | string | provisoire ou validée (après H1). | 100 % | accepted_values |
+| `statut` | string | provisoire, ou validée par un test de rupture (H1, H10). | 100 % | accepted_values |
 
 ## dim_annee
 

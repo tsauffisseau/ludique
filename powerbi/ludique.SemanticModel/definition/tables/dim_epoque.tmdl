@@ -35,7 +35,7 @@ table dim_epoque
 		summarizeBy: none
 		sourceColumn: jeux_typiques
 
-	/// provisoire ou validée (après H1).
+	/// provisoire, ou validée par un test de rupture (H1, H10).
 	column statut
 		dataType: string
 		summarizeBy: none

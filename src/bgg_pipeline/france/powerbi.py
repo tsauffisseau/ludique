@@ -125,6 +125,12 @@ def _jeux(expr: str) -> str:
     return f"VAR s = [Seuil de notes BGG]\nRETURN\n    CALCULATE(\n        {expr},\n        {SEUIL}\n    )"
 
 
+def _mediane(column: str) -> str:
+    """Médiane d'un attribut du jeu, sans les jeux où il manque (MEDIANX les compterait à 0)."""
+    v = f"RELATED(dim_jeu[{column}])"
+    return _jeux(f"MEDIANX(FILTER(fait_sortie_fr, NOT ISBLANK({v})), {v})")
+
+
 def _part(cond: str, known: str | None = None) -> str:
     den = f"CALCULATE([Jeux], KEEPFILTERS({known}))" if known else "[Jeux]"
     return f"DIVIDE(\n    CALCULATE([Jeux], KEEPFILTERS({cond})),\n    {den}\n)"
@@ -146,12 +152,12 @@ def measures() -> list[Measure]:
           "Part des jeux publiés en français qui entrent dans le cœur (primés ou vendus)."),
         m("Contexte", '"Jeux publiés en français : " & FORMAT([Jeux], "#,0") '
           '& " · sources : BGG, palmarès, meilleures ventes"', None, base),
-        m("Durée médiane", _jeux("MEDIANX(fait_sortie_fr, RELATED(dim_jeu[duree_min]))"), "0", profil),
-        m("Complexité médiane", _jeux("MEDIANX(fait_sortie_fr, RELATED(dim_jeu[complexite]))"),
+        m("Durée médiane", _mediane("duree_min"), "0", profil),
+        m("Complexité médiane", _mediane("complexite"),
           "0.00", profil),
-        m("Âge minimum médian", _jeux("MEDIANX(fait_sortie_fr, RELATED(dim_jeu[age_min]))"), "0", profil),
+        m("Âge minimum médian", _mediane("age_min"), "0", profil),
         m("Volume de boîte médian",
-          _jeux("MEDIANX(fait_sortie_fr, RELATED(dim_jeu[volume_boite_l]))"), "0.0", profil,
+          _mediane("volume_boite_l"), "0.0", profil,
           "Volume médian de la boîte de l'édition française, en litres."),
         m("Part 30 min ou moins", _part('dim_jeu[duree_classe] = "30 min ou moins"', duree_connue),
           PCT, profil),
@@ -481,16 +487,21 @@ def text(x: int, y: int, w: int, h: int, title: str, body: str) -> Visual:
     return Visual("textbox", x, y, w, h, objects={"general": [{"properties": {"paragraphs": runs}}]})
 
 
-def slicer(x: int, y: int, w: int, field_: dict, title: str, filters=None) -> Visual:
+def slicer(x: int, y: int, w: int, field_: dict, title: str, filters=None, single: bool = False) -> Visual:
+    objects = None
+    if single:
+        objects = {"data": [{"properties": {"mode": lit("Dropdown")}}],
+                   "selection": [{"properties": {"singleSelect": lit(True)}}]}
     return Visual(
-        "slicer", x, y, w, 56, {"Values": [field_]}, title=title, filters=filters or [],
-        objects={"data": [{"properties": {"mode": lit("Dropdown")}}]},
+        "slicer", x, y, w, 80, {"Values": [field_]}, title=title, filters=filters or [],
+        objects=objects or {"data": [{"properties": {"mode": lit("Dropdown")}}]},
     )
 
 
 PERIODE = col("dim_periode", "libelle")
 CERCLE = col("dim_cercle", "cercle")
 DEPUIS_1995 = flt("dim_periode", "periode_id", gte=4)
+SEGMENTS = flt("dim_segment", "segment", values=["Enfant", "Familial", "Initié", "Expert"])
 VITRINE = flt("dim_jeu", "score_vitrine", gt=0.0)
 MECANIQUES_SUIVIES = [
     "Roll / Spin and Move", "Open Drafting", "Tile Placement", "Cooperative Game", "Solo / Solitaire Game",
@@ -552,7 +563,7 @@ def pages() -> list[tuple[str, str, list[Visual]]]:
              "la coopération deviennent la norme."),
         slicer(670, 16, 190, col("Période A", "libelle"), "Période A (2010-14 par défaut)"),
         slicer(870, 16, 190, col("Période B", "libelle"), "Période B (2023-26 par défaut)"),
-        Visual("slicer", 1070, 16, 194, 56, {"Values": [CERCLE]}, title="Cercle",
+        Visual("slicer", 1070, 16, 194, 80, {"Values": [CERCLE]}, title="Cercle",
                objects={"data": [{"properties": {"mode": lit("Dropdown")}}]}),
         line(16, 120, 700, 590, "Part mécanique", "Cinq mécaniques sur 30 ans",
              "Part des jeux publiés en français qui l'utilisent",
@@ -580,8 +591,9 @@ def pages() -> list[tuple[str, str, list[Visual]]]:
         Visual("hundredPercentStackedColumnChart", 16, 420, 1248, 290,
                {"Category": [PERIODE], "Series": [col("dim_segment", "segment")], "Y": [mes("Jeux")]},
                title="Les publics de chaque période (segments As d'Or)",
-               subtitle="Chaque jeu rejoint la catégorie de l'As d'Or dont il est le plus proche",
-               filters=[DEPUIS_1995]),
+               subtitle="Chaque jeu rejoint la catégorie de l'As d'Or dont il est le plus proche "
+                        "(jeux sans complexité connue exclus)",
+               filters=[DEPUIS_1995, SEGMENTS]),
     ]
 
     p5 = [
@@ -627,7 +639,7 @@ def pages() -> list[tuple[str, str, list[Visual]]]:
         text(16, 16, 640, 90, "Fiche jeu",
              "Choisir un jeu : sa carte d'identité, ses scores et sa vie dans les recherches."),
         slicer(670, 16, 594, col("dim_jeu", "nom_affiche"), "Jeu",
-               filters=[flt("dim_jeu", "a_edition_fr", values=[True])]),
+               filters=[flt("dim_jeu", "a_edition_fr", values=[True])], single=True),
         Visual("tableEx", 16, 120, 1248, 120,
                {"Values": [col("dim_jeu", "nom_affiche"), col("dim_jeu", "annee_sortie"),
                            col("dim_jeu", "annee_edition_fr"), col("dim_jeu", "editeurs_fr"),

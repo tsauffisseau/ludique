@@ -47,11 +47,10 @@ Un écart dont l'intervalle ne contient pas zéro est une vraie rupture.
 3. **La petite boîte est le fait des ventes, pas des jurys.** Les jeux primés gardent leur taille de boîte ; ce sont les meilleures ventes qui passent à près d'une petite boîte sur deux (45 %). C'est cohérent avec H3, le retour des jeux de cartes simples.
 4. **Ni la complexité ni la durée ne bougent.** L'époque nouvelle ne se joue pas sur la difficulté, mais sur le format et l'objet. Le beau n'est pas mesuré directement ; la couleur des couvertures (D3) dira s'il accompagne ce changement de format.
 
-**Ce que ça change à la frise.** Si D4 est validée :
-- l'époque « Les grosses boîtes » irait de 2015 à 2022 ;
-- une nouvelle époque commencerait en 2023, son nom étant à choisir (D5).
-
-« Le grand écart » (H8) ne serait plus une époque : il décrirait le marché pendant les deux dernières.
+**Ce que ça change à la frise (décisions D4 et D5, prises le 2026-12-01).**
+- « Les grosses boîtes » couvrent désormais 2015-2022.
+- Une cinquième époque commence en 2023 : **Les beaux petits jeux**.
+- « Le grand écart » (H8) n'est plus une époque : il décrit le marché pendant les deux dernières.
 
 ### Les limites
 

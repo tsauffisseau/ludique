@@ -36,11 +36,13 @@ MIN_WEIGHT_VOTES = 10
 COOP, SOLO = 2023, 2819  # identifiants BGG des mécaniques
 
 EPOQUES = [
-    (1, "Les jeux de placard", None, 1994, "La Bonne Paye, Mille Bornes, Uno, Mastermind"),
-    (2, "La vague allemande", 1995, 2004, "Catan, Carcassonne, Puerto Rico"),
-    (3, "Les jeux passerelles", 2005, 2014, "Les Aventuriers du Rail, Dixit, Dobble, 7 Wonders"),
-    (4, "Les grosses boîtes", 2015, 2018, "Jeux financés en ligne, localisés en masse"),
-    (5, "Le grand écart", 2019, 2099, "Skyjo, Trio, Flip 7, The Crew"),
+    (1, "Les jeux de placard", None, 1994, "La Bonne Paye, Mille Bornes, Uno, Mastermind", "provisoire"),
+    (2, "La vague allemande", 1995, 2004, "Catan, Carcassonne, Les Aventuriers du Rail", "provisoire"),
+    (3, "Les jeux passerelles", 2005, 2014, "Dixit, Dobble, 7 Wonders, Splendor", "provisoire"),
+    (4, "Les grosses boîtes", 2015, 2022,
+     "Scythe, Terraforming Mars, Gloomhaven, Dune: Imperium, Ark Nova", "provisoire"),
+    # Frontière 2023 et nom choisis le 2026-12-01 après le test de H10 (docs/06_analyses.md).
+    (5, "Les beaux petits jeux", 2023, 2099, "Faraway, Harmonies, Trio, Flip 7, Sky Team", "validée"),
 ]
 PERIODES = [
     (None, 1969),
@@ -151,9 +153,9 @@ def load_inputs() -> Inputs:
 
 # ---------------------------------------------------------------------------- dimensions
 def dim_epoque() -> pd.DataFrame:
-    df = pd.DataFrame(EPOQUES, columns=["epoque_id", "nom", "annee_debut", "annee_fin", "jeux_typiques"])
+    cols = ["epoque_id", "nom", "annee_debut", "annee_fin", "jeux_typiques", "statut"]
+    df = pd.DataFrame(EPOQUES, columns=cols)
     df["annee_debut"] = df["annee_debut"].astype("Int64")
-    df["statut"] = "provisoire"
     return df
 
 

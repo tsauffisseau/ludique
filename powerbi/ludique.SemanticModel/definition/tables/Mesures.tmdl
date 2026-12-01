@@ -40,7 +40,7 @@ table Mesures
 			VAR s = [Seuil de notes BGG]
 			RETURN
 			    CALCULATE(
-			        MEDIANX(fait_sortie_fr, RELATED(dim_jeu[duree_min])),
+			        MEDIANX(FILTER(fait_sortie_fr, NOT ISBLANK(RELATED(dim_jeu[duree_min]))), RELATED(dim_jeu[duree_min])),
 			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
 			    )
 		formatString: 0
@@ -50,7 +50,7 @@ table Mesures
 			VAR s = [Seuil de notes BGG]
 			RETURN
 			    CALCULATE(
-			        MEDIANX(fait_sortie_fr, RELATED(dim_jeu[complexite])),
+			        MEDIANX(FILTER(fait_sortie_fr, NOT ISBLANK(RELATED(dim_jeu[complexite]))), RELATED(dim_jeu[complexite])),
 			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
 			    )
 		formatString: 0.00
@@ -60,7 +60,7 @@ table Mesures
 			VAR s = [Seuil de notes BGG]
 			RETURN
 			    CALCULATE(
-			        MEDIANX(fait_sortie_fr, RELATED(dim_jeu[age_min])),
+			        MEDIANX(FILTER(fait_sortie_fr, NOT ISBLANK(RELATED(dim_jeu[age_min]))), RELATED(dim_jeu[age_min])),
 			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
 			    )
 		formatString: 0
@@ -71,7 +71,7 @@ table Mesures
 			VAR s = [Seuil de notes BGG]
 			RETURN
 			    CALCULATE(
-			        MEDIANX(fait_sortie_fr, RELATED(dim_jeu[volume_boite_l])),
+			        MEDIANX(FILTER(fait_sortie_fr, NOT ISBLANK(RELATED(dim_jeu[volume_boite_l]))), RELATED(dim_jeu[volume_boite_l])),
 			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
 			    )
 		formatString: 0.0
