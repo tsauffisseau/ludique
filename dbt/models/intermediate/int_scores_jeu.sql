@@ -4,8 +4,10 @@
 --   qu'à ceux qui perçaient avant. Somme des poids de ses classes de critères
 --   (int_modernite_poids), ramenée entre 0 et 100 par une sigmoïde : 50 = neutre.
 -- Visibilité (0 à 100) : le plus fort de trois signaux français, chacun entre 0 et 1.
--- Vitrine (0 à 100) : moyenne géométrique des deux, pour les jeux publiés en français
---   depuis 2005 (avant, ce sont des classiques que le public connaît déjà).
+-- Fraîcheur (0 à 100) : 100 pour l'année en cours, divisée par deux tous les 6 ans.
+-- Vitrine (0 à 100) : moyenne géométrique de la modernité et de la visibilité, multipliée par
+--   un bonus de fraîcheur continu (décision D2), pour les jeux publiés en français depuis 2005
+--   (avant, ce sont des classiques que le public connaît déjà).
 with j as (select * from {{ ref('int_jeux') }}),
 modernite as (
     -- Deux attributs connus au moins (sur durée, complexité, âge, joueurs), sinon pas de score.
@@ -95,7 +97,9 @@ scores as (
 visibilite as (
     select
         *,
-        round(100 * greatest(signal_prix, signal_ventes, signal_recherches), 1) as score_visibilite
+        round(100 * greatest(signal_prix, signal_ventes, signal_recherches), 1) as score_visibilite,
+        round(100 * power(0.5, greatest({{ var('annee_fin_calendrier') }} - annee_ref, 0)
+            / {{ var('demi_vie_fraicheur_ans') }}.0), 1) as score_fraicheur
     from scores
 ),
 vitrine as (
@@ -103,7 +107,8 @@ vitrine as (
         *,
         case
             when a_edition_fr and annee_ref >= {{ var('annee_classiques') }} and score_modernite is not null
-            then round(sqrt(score_modernite * score_visibilite), 1)
+            then round(sqrt(score_modernite * score_visibilite)
+                * (1 - {{ var('poids_fraicheur') }} + {{ var('poids_fraicheur') }} * score_fraicheur / 100), 1)
         end as score_vitrine
     from visibilite
 )
@@ -111,6 +116,7 @@ select
     jeu_id,
     score_modernite,
     score_visibilite,
+    score_fraicheur,
     score_vitrine,
     case when score_vitrine > 0 then
         case

@@ -7,7 +7,7 @@ select
     j.duree_min, j.duree_classe, j.joueurs_min, j.joueurs_max, j.age_min,
     j.complexite, j.nb_votes_complexite, j.nb_notes_bgg, j.rang_bgg,
     j.est_coop, j.est_solo, j.nb_langues, j.editeurs_fr, j.url_bgg,
-    s.score_modernite, s.score_visibilite, s.score_vitrine, s.raison_vitrine
+    s.score_modernite, s.score_visibilite, s.score_fraicheur, s.score_vitrine, s.raison_vitrine
 from {{ ref('int_jeux') }} j
 left join {{ ref('int_scores_jeu') }} s using (jeu_id)
 
@@ -21,4 +21,4 @@ select
     null, null, null, null, null,
     null, null, null, null,
     false, false, null, null, null,
-    null, null, null, null
+    null, null, null, null, null

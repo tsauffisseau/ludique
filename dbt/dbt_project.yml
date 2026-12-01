@@ -28,6 +28,8 @@ vars:
   captures_ventes_pleines: 20   # captures de ventes pour un signal de 1 (échelle log ; record : 19)
   indice_pic_plein: 250         # pic Google pour un signal de 1 (échelle log ; Dixit : 245)
   demi_vie_prix_ans: 8          # un prix perd la moitié de son poids en 8 ans
+  demi_vie_fraicheur_ans: 6     # fraîcheur : 100 l'année en cours, 50 six ans plus tôt
+  poids_fraicheur: 0.4          # vitrine x (0,6 + 0,4 x fraîcheur/100) : un jeu de 2005 garde 64 %
 
 models:
   ludique:

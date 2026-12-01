@@ -7,7 +7,7 @@
 - **Un seul projet dbt, deux moteurs.** En local, duckdb lit des fichiers Parquet et écrit les tables finales en Parquet. Sur Databricks, le même code SQL lit les tables bronze et écrit des tables Delta. Seul le profil change.
 - **Les 17 tables dbt sont identiques au prototype de la phase 4**, ligne à ligne et colonne par colonne. Une commande le vérifie à chaque exécution.
 - **180 tests passent** : les 127 du dictionnaire, plus ceux des scores et des étapes intermédiaires.
-- **Les trois scores de la vitrine sont calculés.** La définition de la modernité a changé en route, parce que la première version ne tenait pas sur les données. Un choix reste à faire (section 5).
+- **Les trois scores de la vitrine sont calculés.** La définition de la modernité a changé en route, parce que la première version ne tenait pas sur les données. La vitrine a un bonus de fraîcheur continu (décision D2, section 5).
 - **Le côté Databricks est écrit mais pas encore exécuté.** Le job PySpark, le bundle et le profil dbt sont prêts. Il faut un espace Databricks pour les lancer (section 6).
 
 ## 1. Le chemin des données
@@ -115,19 +115,25 @@ L'échelle logarithmique évite que la moitié du cœur sature à 100 : en versi
 
 ### Vitrine
 
-La vitrine est la moyenne géométrique de la modernité et de la visibilité, et ne concerne que les jeux publiés en français depuis 2005. Avant, ce sont des classiques déjà connus. 765 jeux ont un score non nul. En tête : Mysterium, Civolution, Behind, Bomb Busters, 7 Wonders Duel, Ark Nova, Akropolis, MicroMacro, The Crew.
+La vitrine est la moyenne géométrique de la modernité et de la visibilité, multipliée par un **bonus de fraîcheur** (décision D2, ci-dessous). Elle ne concerne que les jeux publiés en français depuis 2005 : avant, ce sont des classiques déjà connus. 765 jeux ont un score non nul. En tête : Civolution, Behind, Bomb Busters, Take Time, Mon puzzle aventure, Château Combo, Ark Nova, Faraway, Harmonies, Akropolis. Mysterium, premier avant le bonus, passe 15ᵉ.
 
 La raison affichée est construite à partir des signaux les plus forts. Exemples :
 - *« Jeu de l’époque actuelle : 20 minutes, coopératif, As d'Or 2021 »* (The Crew) ;
 - *« En avance sur son époque : 42 minutes, coopératif, 14 fois dans les meilleures ventes »* (Mysterium) ;
 - *« Valeur sûre : 30 minutes, 19 fois dans les meilleures ventes »* (Splendor).
 
-### Le choix qui reste à faire (D2)
+### Le bonus de fraîcheur (décision D2, prise le 2026-12-01)
 
-À cause des deux visages de l'époque, Flip 7 et Trio arrivent loin dans la vitrine (29 et 35), derrière des jeux experts primés. Trois options :
-1. **Garder le score tel quel.** La vitrine met en avant le jeu moderne au sens du design. Les jeux de cartes légers ont déjà leur public.
-2. **Ajouter un bonus de récence continu** : par exemple +15 points pour une édition française de moins de 3 ans, qui décroît ensuite. C'est l'esprit du bonus en escalier actuel de Society, en plus doux.
-3. **Deux vitrines** : « les jeux de l'époque » (modernité) et « les succès du moment » (visibilité récente). C'est fidèle au grand écart, mais demande deux emplacements dans l'app.
+Trois options étaient sur la table : garder le score tel quel, ajouter un bonus de récence continu, ou faire deux vitrines. **Le bonus continu est retenu.** C'est l'esprit du bonus en escalier actuel de Society, sans les marches.
+
+| | Calcul | Exemples |
+|---|---|---|
+| Fraîcheur | 100 l'année en cours, divisée par deux tous les 6 ans | 2026 : 100 · 2020 : 50 · 2014 : 25 |
+| Bonus | vitrine × (0,6 + 0,4 × fraîcheur / 100) | un jeu de 2026 garde 100 % de son score, un jeu de 2015 71 %, un jeu de 2005 64 % |
+
+Résultat : sur les 50 premiers de la vitrine, 46 sont sortis en français depuis 2019, 4 entre 2015 et 2018, aucun avant. Les deux réglages sont des variables dbt (`demi_vie_fraicheur_ans`, `poids_fraicheur`).
+
+Ce que le bonus ne change pas : Flip 7, Trio et Skyjo restent loin (rangs 307 à 464). Ils sont récents, mais leur profil ressemble aux jeux de cartes d'avant : le bonus les aide autant que leurs voisins de 2023. C'est le constat de H3, et ils relèvent du segment « familial et ambiance » plutôt que de la vitrine.
 
 ## 6. Sur Databricks
 
@@ -149,6 +155,6 @@ Ce qui manque pour lancer :
 
 ## Ce qui reste dans la phase 5
 
+- **Valider la cible du rapport** ([ce qu'on veut obtenir](03b_cible_rapport.md)) : décisions D3 à D5.
 - **Le modèle sémantique Power BI** : chargement des 17 Parquet, relations (section 3 du [modèle](04_modele_donnees.md)), mesures DAX de la [maquette](03_maquette_rapport.md), puis les six pages.
 - **Le premier lancement sur Databricks**, quand un espace existe.
-- **Le choix D2** sur la vitrine (section 5).
