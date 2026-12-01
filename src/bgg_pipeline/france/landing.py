@@ -8,10 +8,12 @@ ont extrait, sans règle métier : pas de filtre de confiance, pas de calcul d'a
 score. Toutes les transformations sont dans dbt (dbt/models), qui lit cette zone en local
 (duckdb) ou ses copies en tables bronze sur Databricks (spark/bronze_ingest.py).
 
-Deux exceptions, assumées parce qu'elles relèvent de l'extraction et pas du métier :
+Trois exceptions, assumées parce qu'elles relèvent de l'extraction et pas du métier :
 - le XML des fiches BGG est lu ici (jeux du cœur hors du classement public) ;
 - la normalisation de texte des titres de ventes (accents, ponctuation) donne la colonne
   `prefixe_connu`. dbt en tire la règle « extension » (voir int_ventes_rapprochees.sql).
+- les prix affichés dans les captures des ventes (ventes_prix) : le plus bas et le plus haut
+  de chaque produit ; dbt choisit lequel compte (voir int_prix_ventes.sql).
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..config import PROJECT_ROOT, get_settings
+from .bestsellers import prices_all
 from .bestsellers_profile import _SEP
 from .editions import load_games
 from .matching import norm
@@ -36,6 +39,7 @@ TABLES = (
     "bgg_liens",
     "bgg_versions",
     "ventes_captures",
+    "ventes_prix",
     "trends_mensuel",
     "trends_temoins",
     "trends_metriques",
@@ -91,6 +95,7 @@ def build() -> dict[str, pd.DataFrame]:
             [pd.read_parquet(d / "wide_game_versions.parquet"), v_x], ignore_index=True
         ),
         "ventes_captures": sales,
+        "ventes_prix": prices_all(data / "raw" / "wayback" / "philibert", list(sales["snapshot"])),
         "trends_mensuel": pd.read_parquet(d / "trends_monthly.parquet"),
         "trends_temoins": pd.read_parquet(d / "trends_controls.parquet"),
         "trends_metriques": pd.read_parquet(d / "trends_game_metrics.parquet"),

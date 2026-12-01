@@ -234,6 +234,13 @@ table dim_jeu
 		summarizeBy: none
 		sourceColumn: est_suivi_recherches
 
+	/// Prix public médian du jeu dans les captures des meilleures ventes, en euros 2025 (corrigé de l'inflation, indice INSEE). Vide si le jeu n'est jamais apparu avec un prix lisible.
+	column prix_median_constant
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: prix_median_constant
+
 	/// Ressemblance aux jeux qui percent depuis 2019 plutôt qu'à ceux d'avant, de 0 à 100 (50 = neutre). Somme des poids de ses critères (int_modernite_poids), passée dans une sigmoïde. Vide si moins de deux attributs connus.
 	column score_modernite
 		dataType: double

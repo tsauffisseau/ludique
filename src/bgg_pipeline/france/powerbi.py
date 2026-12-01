@@ -169,6 +169,18 @@ def measures() -> list[Measure]:
           PCT, profil, "Boîtes de moins d'un litre, parmi les jeux dont la boîte est mesurée."),
         m("Part grandes boîtes", _part('dim_jeu[taille_boite] = "grande (plus de 5 litres)"', boite_connue),
           PCT, profil),
+        m("Part lancer et déplacer", _part('dim_mecanique[nom_bgg] = "Roll / Spin and Move"'), PCT, profil,
+          "Part des jeux où l'on lance un dé pour avancer un pion (Monopoly, La Bonne Paye)."),
+        m("Complexité médiane des primés",
+          "MEDIANX(\n    FILTER(fait_prix, fait_prix[jeu_id] <> -1\n"
+          "        && NOT ISBLANK(RELATED(dim_jeu[complexite]))),"
+          "\n    RELATED(dim_jeu[complexite])\n)", "0.00", profil,
+          "Complexité médiane des jeux lauréats ou nommés, selon l'année du palmarès."),
+        m("Prix médian des meilleures ventes",
+          "MEDIANX(\n    FILTER(fait_ventes, fait_ventes[type_ligne] = \"jeu\" "
+          "&& NOT ISBLANK(fait_ventes[prix_public_constant])),\n    fait_ventes[prix_public_constant]\n)",
+          "0.0", att,
+          "Prix public médian des jeux du classement des ventes, en euros 2025 (inflation corrigée)."),
         m("Part avec illustrateur crédité", _part("dim_jeu[nb_illustrateurs] >= 1"), PCT, profil),
         m("Part mécanique", "DIVIDE([Jeux], CALCULATE([Jeux], REMOVEFILTERS(dim_mecanique)))", PCT, meca,
           "Part des jeux qui utilisent la mécanique, parmi les jeux du contexte."),
@@ -516,8 +528,6 @@ MECANIQUES_SUIVIES = [
 
 
 def pages() -> list[tuple[str, str, list[Visual], int]]:
-    cercle_slicer = slicer(1040, 16, 220, CERCLE, "Cercle")
-    seuil = slicer(810, 16, 220, col("param_seuil_notes", "libelle"), "Seuil de notes BGG (catalogue)")
 
     def line(x, y, w, h, measure, title, sub=None, series=CERCLE, cat=PERIODE, filters=(DEPUIS_1995,)):
         roles = {"Category": [cat], "Y": [mes(measure)]}
@@ -551,28 +561,51 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
     ]
 
     acte2 = [
-        text(16, 16, 1248, 90, "Ce qui a changé dans la boîte",
-             "Plus petite, pas plus difficile. Depuis 2023, la boîte médiane des jeux que le public "
-             "choisit est tombée à 1,9 litre ; la complexité n'a pas bougé. En bleu, tout ce qui sort en "
-             "français ; en orange, les jeux que le public choisit."),
-        par_epoque(16, 120, 620, 290, "Volume de boîte médian", "La taille de la boîte",
+        text(16, 16, 1248, 90, "La boîte a fondu",
+             "Plus petite, moins de hasard, plus souvent ensemble, et un marché qui se coupe en deux : "
+             "les jeux primés pour les familles s'allègent, ceux pour les experts s'alourdissent. "
+             "En bleu, tout ce qui sort en français ; en orange, les jeux que le public choisit."),
+        par_epoque(16, 120, 620, 290, "Volume de boîte médian", "La boîte a fondu",
                    "Volume médian de l'édition française, en litres"),
-        par_epoque(652, 120, 612, 290, "Part financés en ligne", "Le financement en ligne",
-                   "Part des jeux financés sur Kickstarter, Gamefound…"),
-        par_epoque(16, 420, 620, 290, "Part coopératifs", "Le jeu coopératif",
-                   "Part des jeux où l'on joue ensemble contre le jeu"),
-        par_epoque(652, 420, 612, 290, "Complexité médiane", "La difficulté",
-                   "Complexité médiane, de 1 (simple) à 5 (expert)"),
+        par_epoque(652, 120, 612, 290, "Part lancer et déplacer", "On ne lance plus les dés pour avancer",
+                   "Part des jeux « lancer et déplacer » (Monopoly, La Bonne Paye)"),
+        par_epoque(16, 420, 620, 290, "Part coopératifs", "Ensemble contre le jeu",
+                   "Part des jeux coopératifs"),
+        Visual("clusteredColumnChart", 652, 420, 612, 290,
+               {"Category": [EPOQUE], "Series": [col("dim_prix", "categorie")],
+                "Y": [mes("Complexité médiane des primés")]},
+               title="Le grand écart des As d'Or",
+               subtitle="Complexité médiane des primés (1 simple, 5 expert), selon l'année du palmarès",
+               filters=[flt("dim_prix", "prix_id",
+                            values=["as_dor__jeu_de_l_annee", "as_dor__initie", "as_dor__expert"])]),
     ]
 
     acte3 = [
-        text(16, 16, 1248, 120, "Le beau",
-             "Le beau ne se mesure pas directement. Il laisse des traces : l'illustrateur est crédité "
-             "sur presque tous les jeux depuis 2005, et la boîte rapetisse depuis 2023 (page précédente).\n"
-             "À venir : la couleur des couvertures, époque par époque (clarté, saturation, part d'espace "
-             "clair). Elle mesurera un style, pas la beauté."),
+        text(16, 16, 1248, 120, "L'ère du beau",
+             "Des couvertures colorées, une vraie direction artistique : le jeu devient un bel objet. "
+             "L'illustrateur est crédité sur presque tous les jeux depuis 2005.\n"
+             "À venir : la couleur des couvertures de 50 jeux (10 par époque, les plus visibles en "
+             "France), mesurée par un indice de couleur et une palette par époque."),
         par_epoque(16, 150, 1248, 400, "Part avec illustrateur crédité",
                    "Les jeux dont l'illustrateur est crédité", "Sur BoardGameGeek"),
+    ]
+
+    acte4 = [
+        text(16, 16, 1248, 90, "Le jeu se cadeaute",
+             "On cherche un jeu de société en décembre, et on l'offre. Le jeu qui se vend le mieux coûte "
+             "aujourd'hui environ 20 €, un tiers de moins qu'il y a dix ans en euros constants."),
+        Visual("clusteredColumnChart", 16, 120, 820, 290,
+               {"Category": [col("dim_mois", "mois")], "Y": [mes("Jeux par mois de pic")]},
+               title="Le mois où l'on cherche le plus un jeu sur Google",
+               subtitle="Nombre de jeux dont l'intérêt culmine ce mois-là (1 = janvier, 12 = décembre)"),
+        Visual("card", 852, 120, 412, 290, {"Values": [mes("Part pics de Noël")]},
+               title="Pics d'intérêt entre novembre et janvier"),
+        Visual("lineChart", 16, 420, 1248, 290,
+               {"Category": [col("dim_annee", "annee")], "Y": [mes("Prix médian des meilleures ventes")]},
+               title="Le prix d'un jeu qui se vend bien",
+               subtitle="Prix public médian du classement des meilleures ventes, en euros 2025 (inflation "
+                        "corrigée). Peu de captures certaines années.",
+               filters=[flt("dim_annee", "annee", gte=2011, lte=2026)]),
     ]
 
     p3 = [
@@ -592,47 +625,6 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
                            mes("Part mécanique (période B)"), mes("Évolution (points)")]},
                title="Ce qui monte et ce qui recule", subtitle="Trié par évolution, de la période A à la B",
                sort=(mes("Évolution (points)"), "Descending")),
-    ]
-
-    p4 = [
-        text(16, 16, 780, 90, "Le grand écart",
-             "Le catalogue s'alourdit pendant que les jeux qui percent restent légers. Les segments "
-             "viennent des quatre catégories de l'As d'Or : Enfant, Familial, Initié, Expert."),
-        seuil,
-        cercle_slicer,
-        line(16, 120, 620, 290, "Complexité médiane", "Complexité (médiane, de 1 à 5)",
-             "Le seuil de notes change le catalogue, pas les primés ni les ventes"),
-        Visual("clusteredColumnChart", 652, 120, 612, 290,
-               {"Category": [PERIODE], "Y": [mes("Taux de percée")]},
-               title="Taux de percée", subtitle="Part des jeux publiés qui entrent dans le cœur",
-               filters=[DEPUIS_1995]),
-        Visual("hundredPercentStackedColumnChart", 16, 420, 1248, 290,
-               {"Category": [PERIODE], "Series": [col("dim_segment", "segment")], "Y": [mes("Jeux")]},
-               title="Les publics de chaque période (segments As d'Or)",
-               subtitle="Chaque jeu rejoint la catégorie de l'As d'Or dont il est le plus proche "
-                        "(jeux sans complexité connue exclus)",
-               filters=[DEPUIS_1995, SEGMENTS]),
-    ]
-
-    p5 = [
-        text(16, 16, 780, 90, "L'attention du public",
-             "Ce que les Français cherchent sur Google, et combien de temps. Indice 100 = le pic de Dixit."),
-        slicer(810, 16, 454, col("dim_jeu", "nom_affiche"), "Jeux à comparer (trois au plus)",
-               filters=[flt("dim_jeu", "est_suivi_recherches", values=[True])],
-               default=["Dixit", "Skyjo", "Flip 7"]),
-        line(16, 120, 1248, 300, "Indice Dixit", "Intérêt Google en France, par mois",
-             series=col("dim_jeu", "nom_affiche"), cat=col("dim_mois", "mois_id"), filters=()),
-        Visual("clusteredColumnChart", 16, 436, 520, 270,
-               {"Category": [col("dim_jeu", "periode_naissance")], "Y": [mes("Demi-vie médiane (mois)")]},
-               title="Demi-vie de l'intérêt, par période de sortie",
-               subtitle="Mois pour retomber à la moitié du pic"),
-        Visual("clusteredColumnChart", 552, 436, 480, 270,
-               {"Category": [col("dim_mois", "mois")], "Y": [mes("Jeux par mois de pic")]},
-               title="Le mois du pic", subtitle="1 = janvier, 12 = décembre"),
-        Visual("card", 1048, 436, 216, 130, {"Values": [mes("Part pics de Noël")]},
-               title="Pics entre novembre et janvier"),
-        Visual("card", 1048, 576, 216, 130, {"Values": [mes("Jeux mesurables")]},
-               title="Jeux mesurables"),
     ]
 
     p6 = [
@@ -680,13 +672,12 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
     ]
     # (nom, titre de l'onglet, visuels, hauteur de page) : les trois temps du récit, puis les annexes.
     return [
-        ("epoques", "1. Les époques", acte1, 1000),
-        ("boite", "2. Ce qui a changé dans la boîte", acte2, 720),
-        ("beau", "3. Le beau", acte3, 720),
+        ("epoques", "Les époques", acte1, 1000),
+        ("boite", "1. La boîte a fondu", acte2, 720),
+        ("beau", "2. L'ère du beau", acte3, 720),
+        ("cadeau", "3. Le jeu se cadeaute", acte4, 720),
         ("vitrine", "Annexe : la vitrine Society", p6, 720),
         ("mecaniques", "Annexe : les mécaniques", p3, 720),
-        ("grand_ecart", "Annexe : le grand écart", p4, 720),
-        ("attention", "Annexe : l'attention du public", p5, 720),
         ("fiche_jeu", "Annexe : fiche jeu", p7, 720),
     ]
 

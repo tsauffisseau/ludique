@@ -83,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'La taille de la boîte'"
+                  "Value": "'La boîte a fondu'"
                 }
               }
             }

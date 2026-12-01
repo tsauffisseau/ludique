@@ -134,6 +134,34 @@ table Mesures
 		formatString: 0%
 		displayFolder: Profil des jeux
 
+	/// Part des jeux où l'on lance un dé pour avancer un pion (Monopoly, La Bonne Paye).
+	measure 'Part lancer et déplacer' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_mecanique[nom_bgg] = "Roll / Spin and Move")),
+			    [Jeux]
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	/// Complexité médiane des jeux lauréats ou nommés, selon l'année du palmarès.
+	measure 'Complexité médiane des primés' =
+			MEDIANX(
+			    FILTER(fait_prix, fait_prix[jeu_id] <> -1
+			        && NOT ISBLANK(RELATED(dim_jeu[complexite]))),
+			    RELATED(dim_jeu[complexite])
+			)
+		formatString: 0.00
+		displayFolder: Profil des jeux
+
+	/// Prix public médian des jeux du classement des ventes, en euros 2025 (inflation corrigée).
+	measure 'Prix médian des meilleures ventes' =
+			MEDIANX(
+			    FILTER(fait_ventes, fait_ventes[type_ligne] = "jeu" && NOT ISBLANK(fait_ventes[prix_public_constant])),
+			    fait_ventes[prix_public_constant]
+			)
+		formatString: 0.0
+		displayFolder: Attention
+
 	measure 'Part avec illustrateur crédité' =
 			DIVIDE(
 			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[nb_illustrateurs] >= 1)),

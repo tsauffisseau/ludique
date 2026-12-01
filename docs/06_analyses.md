@@ -67,3 +67,27 @@ Le même module cherche aussi, sans hypothèse de départ, l'année qui explique
 - **2024** pour le recul du financement en ligne, dans 91 % des tirages.
 
 Il n'y a donc pas une date unique de rupture, mais deux zones : 2016-2018, puis 2023-2024. C'est cohérent avec une frontière d'époque en 2015 et une autre en 2023.
+
+## Le prix des jeux qui se vendent
+
+*Le jeu de l'époque actuelle se vend autour de 20 €, et le litre de boîte coûte plus cher.*
+
+**La source.** Les captures archivées du classement des meilleures ventes Philibert (2011-2026) affichent un prix pour chaque produit. On garde le prix public, c'est-à-dire le plus haut affiché, avant remise. Il est lisible sur 83 % des lignes ; sous 5 €, c'est un déstockage et la ligne est écartée. Les prix sont ramenés en euros 2025 avec l'indice INSEE des prix (série 001763852).
+
+| Année de capture | 2015-2016 | 2021-2023 | 2025 |
+|---|---|---|---|
+| Prix médian des meilleures ventes (€ 2025) | 32 € | 24-25 € | 21 € |
+
+| Époque du jeu | Prix médian (€ 2025) | Prix au litre de boîte |
+|---|---|---|
+| Les grosses boîtes (2015-2022) | 32 € | 10 €/L |
+| Les beaux petits jeux (depuis 2023) | 22,50 € | 14,50 €/L |
+
+**Les limites.**
+- Le nombre de captures varie beaucoup d'une année à l'autre : une seule en 2024, 8 en 2013.
+- Le prix est celui d'une seule enseigne.
+- Les époques d'avant 2015 n'apparaissent dans les captures qu'à travers leurs jeux qui se vendent encore : 54 jeux pour 2005-2014, et seulement 6 avant 2005.
+
+## Une correction du score de visibilité
+
+Les recherches Google d'un nom ambigu comptaient dans la visibilité. « Fight » renvoyait aux jeux vidéo de combat, « A la carte » et « Linq » à autre chose. Depuis le 2026-12-01, seuls les noms non ambigus comptent. Un jeu comme Trio garde sa visibilité grâce à ses ventes et à ses prix.

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
-  "name": "c4e3120a7e6c5242ae53",
+  "name": "c4b78bc1625553aa8101",
   "position": {
     "x": 16,
-    "y": 436,
-    "z": 4000,
-    "width": 520,
-    "height": 270,
-    "tabOrder": 4000
+    "y": 120,
+    "z": 2000,
+    "width": 820,
+    "height": 290,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_jeu"
+                      "Entity": "dim_mois"
                     }
                   },
-                  "Property": "periode_naissance"
+                  "Property": "mois"
                 }
               },
-              "queryRef": "dim_jeu.periode_naissance",
-              "nativeQueryRef": "periode_naissance"
+              "queryRef": "dim_mois.mois",
+              "nativeQueryRef": "mois"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Demi-vie médiane (mois)"
+                  "Property": "Jeux par mois de pic"
                 }
               },
-              "queryRef": "Mesures.Demi-vie médiane (mois)",
-              "nativeQueryRef": "Demi-vie médiane (mois)"
+              "queryRef": "Mesures.Jeux par mois de pic",
+              "nativeQueryRef": "Jeux par mois de pic"
             }
           ]
         }
@@ -65,7 +65,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Demi-vie de l''intérêt, par période de sortie'"
+                  "Value": "'Le mois où l''on cherche le plus un jeu sur Google'"
                 }
               }
             }
@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mois pour retomber à la moitié du pic'"
+                  "Value": "'Nombre de jeux dont l''intérêt culmine ce mois-là (1 = janvier, 12 = décembre)'"
                 }
               }
             }

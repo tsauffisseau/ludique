@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
-  "name": "3a3d0058a4435c83acac",
+  "name": "55a958ee3dd85690b970",
   "position": {
     "x": 16,
     "y": 16,
     "z": 1000,
-    "width": 780,
+    "width": 1248,
     "height": 90,
     "tabOrder": 1000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "L'attention du public",
+                    "value": "Le jeu se cadeaute",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ce que les Français cherchent sur Google, et combien de temps. Indice 100 = le pic de Dixit.",
+                    "value": "On cherche un jeu de société en décembre, et on l'offre. Le jeu qui se vend le mieux coûte aujourd'hui environ 20 €, un tiers de moins qu'il y a dix ans en euros constants.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

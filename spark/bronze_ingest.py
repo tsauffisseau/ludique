@@ -21,6 +21,7 @@ TABLES = (
     "bgg_liens",
     "bgg_versions",
     "ventes_captures",
+    "ventes_prix",
     "trends_mensuel",
     "trends_temoins",
     "trends_metriques",

@@ -57,6 +57,27 @@ table fait_ventes
 		summarizeBy: none
 		sourceColumn: produit_id
 
+	/// Prix affiché avant remise, en euros courants (le plus haut du bloc produit). Vide si illisible ou sous 5 €.
+	column prix_public
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: prix_public
+
+	/// Prix remisé s'il y en a un, sinon le prix public, en euros courants.
+	column prix_paye
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: prix_paye
+
+	/// Prix public en euros 2025, corrigé de l'inflation (indice INSEE de l'année de capture).
+	column prix_public_constant
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: prix_public_constant
+
 	partition fait_ventes = m
 		mode: import
 		source =

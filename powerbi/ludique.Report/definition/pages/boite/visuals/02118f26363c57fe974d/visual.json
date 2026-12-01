@@ -83,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le jeu coopératif'"
+                  "Value": "'Ensemble contre le jeu'"
                 }
               }
             }
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des jeux où l''on joue ensemble contre le jeu'"
+                  "Value": "'Part des jeux coopératifs'"
                 }
               }
             }

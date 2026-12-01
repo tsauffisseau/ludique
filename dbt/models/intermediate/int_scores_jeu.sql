@@ -71,7 +71,7 @@ ventes as (
 recherches as (
     select jeu_id, least(ln(1 + indice_pic) / ln(1 + {{ var('indice_pic_plein') }}), 1.0) as signal_recherches
     from {{ ref('stg_trends__metriques') }}
-    where mesurable_brut and not pic_avant_sortie
+    where mesurable_brut and not pic_avant_sortie and not ambigu  -- homonymes (« Fight jeu ») écartés
 ),
 scores as (
     select

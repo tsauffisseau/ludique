@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Le beau",
+                    "value": "L'ère du beau",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Le beau ne se mesure pas directement. Il laisse des traces : l'illustrateur est crédité sur presque tous les jeux depuis 2005, et la boîte rapetisse depuis 2023 (page précédente).",
+                    "value": "Des couvertures colorées, une vraie direction artistique : le jeu devient un bel objet. L'illustrateur est crédité sur presque tous les jeux depuis 2005.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }
@@ -40,7 +40,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "À venir : la couleur des couvertures, époque par époque (clarté, saturation, part d'espace clair). Elle mesurera un style, pas la beauté.",
+                    "value": "À venir : la couleur des couvertures de 50 jeux (10 par époque, les plus visibles en France), mesurée par un indice de couleur et une palette par époque.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

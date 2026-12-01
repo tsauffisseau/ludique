@@ -71,6 +71,7 @@ Un jeu de société, identifié par son identifiant BoardGameGeek. Réunit le ce
 | `a_figurines` | boolean | Le jeu appartient à la famille BGG « Components - Miniatures ». | phase 5 |  |
 | `segment_id` | int | Public visé, d'après le centre As d'Or le plus proche (complexité, durée, âge). Vide si l'un des trois manque. | phase 5 | → dim_segment |
 | `est_suivi_recherches` | boolean | Le jeu a une courbe Google Trends (fait_attention_jeu), pour la page L'attention du public. | phase 5 |  |
+| `prix_median_constant` | double | Prix public médian du jeu dans les captures des meilleures ventes, en euros 2025 (corrigé de l'inflation, indice INSEE). Vide si le jeu n'est jamais apparu avec un prix lisible. | phase 5 |  |
 | `score_modernite` | double | Ressemblance aux jeux qui percent depuis 2019 plutôt qu'à ceux d'avant, de 0 à 100 (50 = neutre). Somme des poids de ses critères (int_modernite_poids), passée dans une sigmoïde. Vide si moins de deux attributs connus. | phase 5 | dbt_utils.accepted_range |
 | `score_visibilite` | double | Le plus fort des trois signaux français, de 0 à 100 : prix (pondéré par le statut, le pays et l'ancienneté), captures de ventes et pic Google (échelle logarithmique). | phase 5 | dbt_utils.accepted_range |
 | `score_fraicheur` | double | Récence de l'année de référence, de 0 à 100 : 100 pour l'année en cours, divisée par deux tous les 6 ans (2020 : 50, 2014 : 25). | phase 5 | dbt_utils.accepted_range |
@@ -130,6 +131,8 @@ Les époques nommées. Dates et noms provisoires (note de cadrage, section 12) :
 | `annee_fin` | int | Dernière année incluse. | 100 % | not_null |
 | `jeux_typiques` | string | Exemples pour les légendes. | 100 % |  |
 | `statut` | string | provisoire, ou validée par un test de rupture (H1, H10). | 100 % | accepted_values |
+| `pourquoi` | string | Une phrase sur ce qui explique l'époque (marché, distribution, format). Récit, à étayer par des sources. | phase 5 |  |
+| `annees` | string | Les années en clair (« 1995-2004 », « depuis 2023 »), pour les cartes du rapport. | phase 5 |  |
 
 ## dim_annee
 
@@ -275,6 +278,9 @@ Les meilleures ventes de Philibert, capturées par la Wayback Machine. Seules le
 | `titre_source` | string | Titre nettoyé tel que Philibert l'affiche. | 100 % | not_null |
 | `type_ligne` | string | jeu ou extension. | 100 % | accepted_values |
 | `produit_id` | bigint | Identifiant produit de Philibert. | 100 % |  |
+| `prix_public` | double | Prix affiché avant remise, en euros courants (le plus haut du bloc produit). Vide si illisible ou sous 5 €. | phase 5 |  |
+| `prix_paye` | double | Prix remisé s'il y en a un, sinon le prix public, en euros courants. | phase 5 |  |
+| `prix_public_constant` | double | Prix public en euros 2025, corrigé de l'inflation (indice INSEE de l'année de capture). | phase 5 |  |
 
 ## fait_recherches
 

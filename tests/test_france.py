@@ -446,3 +446,28 @@ def test_powerbi_report_only_uses_fields_that_exist():
             assert ref in names, (x.name, ref)
         for table, column in re.findall(r"(\w+|'[^']+')\[([^\]]+)\]", x.expr):
             assert (table.strip("'"), column) in columns, (x.name, table, column)
+
+
+def test_prices_are_read_per_product_block():
+    from bgg_pipeline.france.bestsellers import parse_prices
+
+    html_page = (
+        '<a href="https://x/fr/jeux/101-skyjo.html">Skyjo</a> <s>19,90 €</s> 15,50 &euro; 0,00 €'
+        '<a href="https://x/fr/jeux/202-trio.html">Trio</a> 11,90 €'
+    )
+    rows = {r["product_id"]: r for r in parse_prices(html_page)}
+    assert rows[101]["prix_min"] == 15.5 and rows[101]["prix_max"] == 19.9 and rows[101]["nb_prix"] == 2
+    assert rows[202]["prix_min"] == rows[202]["prix_max"] == 11.9
+
+
+def test_palette_finds_the_dominant_colours():
+    from PIL import Image
+
+    from bgg_pipeline.france.couvertures import palette
+
+    img = Image.new("RGB", (100, 100), (255, 0, 0))
+    img.paste((0, 0, 255), (0, 0, 100, 25))  # un quart de bleu
+    (first, share1), (second, share2) = palette(img, n=2)
+    rgb = [tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) for h in (first, second)]
+    assert rgb[0][0] > 200 and rgb[0][2] < 50 and abs(share1 - 0.75) < 0.05  # rouge, 3/4
+    assert rgb[1][2] > 200 and rgb[1][0] < 50 and abs(share2 - 0.25) < 0.05  # bleu, 1/4

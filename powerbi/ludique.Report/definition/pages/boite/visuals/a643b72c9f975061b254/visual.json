@@ -59,11 +59,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Part financés en ligne"
+                  "Property": "Part lancer et déplacer"
                 }
               },
-              "queryRef": "Mesures.Part financés en ligne",
-              "nativeQueryRef": "Part financés en ligne"
+              "queryRef": "Mesures.Part lancer et déplacer",
+              "nativeQueryRef": "Part lancer et déplacer"
             }
           ]
         }
@@ -83,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le financement en ligne'"
+                  "Value": "'On ne lance plus les dés pour avancer'"
                 }
               }
             }
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des jeux financés sur Kickstarter, Gamefound…'"
+                  "Value": "'Part des jeux « lancer et déplacer » (Monopoly, La Bonne Paye)'"
                 }
               }
             }

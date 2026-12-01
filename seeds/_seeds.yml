@@ -30,6 +30,10 @@ seeds:
     description: >
       Les époques nommées, provisoires (note de cadrage, section 12). Renommer ou redater une
       époque ici suffit : dim_epoque, dim_annee et dim_jeu suivent au prochain `dbt build`.
+  - name: ipc_insee
+    description: >
+      Indice des prix à la consommation, moyenne annuelle, base 2015 = 100, ensemble des ménages,
+      France, hors tabac (INSEE, série 001763852). Sert à exprimer les prix en euros constants.
   - name: periodes
     description: Les périodes de comparaison (tranches de 4 à 10 ans).
   - name: ref_prix

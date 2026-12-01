@@ -22,6 +22,8 @@ sources:
         description: Éditions d'un jeu, une ligne par édition et par langue.
       - name: ventes_captures
         description: Captures archivées du classement des meilleures ventes d'un grand site français.
+      - name: ventes_prix
+        description: Prix affichés dans chaque capture du classement (le plus bas et le plus haut par produit).
       - name: trends_mensuel
         description: Intérêt Google France mensuel des jeux suivis, en indice Dixit.
       - name: trends_temoins

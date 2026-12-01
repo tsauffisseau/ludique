@@ -168,6 +168,12 @@ models:
         description: Le jeu a une courbe Google Trends (fait_attention_jeu), pour la page L'attention du public.
         data_type: boolean
         config: {meta: {phase: 5}}
+      - name: prix_median_constant
+        description: >
+          Prix public médian du jeu dans les captures des meilleures ventes, en euros 2025 (corrigé
+          de l'inflation, indice INSEE). Vide si le jeu n'est jamais apparu avec un prix lisible.
+        data_type: double
+        config: {meta: {phase: 5}}
       - name: score_modernite
         description: >
           Ressemblance aux jeux qui percent depuis 2019 plutôt qu'à ceux d'avant, de 0 à 100
@@ -658,6 +664,18 @@ models:
       - name: produit_id
         description: Identifiant produit de Philibert.
         data_type: bigint
+      - name: prix_public
+        description: Prix affiché avant remise, en euros courants (le plus haut du bloc produit). Vide si illisible ou sous 5 €.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: prix_paye
+        description: Prix remisé s'il y en a un, sinon le prix public, en euros courants.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: prix_public_constant
+        description: Prix public en euros 2025, corrigé de l'inflation (indice INSEE de l'année de capture).
+        data_type: double
+        config: {meta: {phase: 5}}
 
   - name: fait_recherches
     description: >

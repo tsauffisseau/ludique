@@ -186,6 +186,44 @@ def parse_snapshot(text: str, max_items: int = 48) -> list[dict]:
     return rows
 
 
+_PRICE_RE = re.compile(r"(\d{1,4}),(\d{2})\s?(?:&euro;|€)")
+
+
+def parse_prices(text: str, max_items: int = 48) -> list[dict]:
+    """Les prix affichés dans le bloc de chaque produit, sans choisir entre eux.
+
+    Le bloc d'un produit va de son premier lien au premier lien du produit suivant. Il peut
+    contenir un prix barré et un prix remisé : on garde le plus bas et le plus haut, et dbt
+    décide lequel compte. Les « 0,00 € » (panier, livraison) ne sont pas des prix.
+    """
+    firsts: dict[int, int] = {}
+    for m in _PRODUCT_RE.finditer(text):
+        firsts.setdefault(int(m.group(1)), m.start())
+    items = sorted(firsts.items(), key=lambda x: x[1])[:max_items]
+    rows = []
+    for i, (pid, start) in enumerate(items):
+        end = items[i + 1][1] if i + 1 < len(items) else start + 6000
+        prices = [int(a) + int(b) / 100 for a, b in _PRICE_RE.findall(text[start:end])]
+        prices = [p for p in prices if p > 0]
+        if prices:
+            rows.append({"product_id": pid, "prix_min": min(prices), "prix_max": max(prices),
+                         "nb_prix": len(prices)})
+    return rows
+
+
+def prices_all(raw_dir: Path, snapshots: list[pd.Timestamp]) -> pd.DataFrame:
+    """Les prix de chaque capture retenue, une ligne par produit."""
+    frames = []
+    for snap in sorted(set(snapshots)):
+        path = raw_dir / f"{snap:%Y%m%d%H%M%S}.html"
+        if path.exists():
+            rows = parse_prices(path.read_text(encoding="utf-8", errors="replace"))
+            if rows:
+                frames.append(pd.DataFrame(rows).assign(snapshot=snap))
+    cols = ["snapshot", "product_id", "prix_min", "prix_max", "nb_prix"]
+    return pd.concat(frames, ignore_index=True)[cols] if frames else pd.DataFrame(columns=cols)
+
+
 def parse_all(raw_dir: Path, timestamps: list[str]) -> pd.DataFrame:
     """Seuls les instantanés retenus par ``list_snapshots`` (le cache peut en contenir d'autres)."""
     frames = []

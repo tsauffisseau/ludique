@@ -38,14 +38,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_cercle"
+                      "Entity": "dim_prix"
                     }
                   },
-                  "Property": "cercle"
+                  "Property": "categorie"
                 }
               },
-              "queryRef": "dim_cercle.cercle",
-              "nativeQueryRef": "cercle"
+              "queryRef": "dim_prix.categorie",
+              "nativeQueryRef": "categorie"
             }
           ]
         },
@@ -59,11 +59,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Complexité médiane"
+                  "Property": "Complexité médiane des primés"
                 }
               },
-              "queryRef": "Mesures.Complexité médiane",
-              "nativeQueryRef": "Complexité médiane"
+              "queryRef": "Mesures.Complexité médiane des primés",
+              "nativeQueryRef": "Complexité médiane des primés"
             }
           ]
         }
@@ -83,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'La difficulté'"
+                  "Value": "'Le grand écart des As d''Or'"
                 }
               }
             }
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Complexité médiane, de 1 (simple) à 5 (expert)'"
+                  "Value": "'Complexité médiane des primés (1 simple, 5 expert), selon l''année du palmarès'"
                 }
               }
             }
@@ -115,15 +115,15 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "eeed30558c4155aabc42",
+        "name": "e728056962f05ce89ea7",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_cercle"
+                "Entity": "dim_prix"
               }
             },
-            "Property": "cercle"
+            "Property": "prix_id"
           }
         },
         "type": "Categorical",
@@ -132,7 +132,7 @@
           "From": [
             {
               "Name": "t",
-              "Entity": "dim_cercle",
+              "Entity": "dim_prix",
               "Type": 0
             }
           ],
@@ -148,7 +148,7 @@
                             "Source": "t"
                           }
                         },
-                        "Property": "cercle"
+                        "Property": "prix_id"
                       }
                     }
                   ],
@@ -156,14 +156,21 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Catalogue'"
+                          "Value": "'as_dor__jeu_de_l_annee'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Cœur'"
+                          "Value": "'as_dor__initie'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'as_dor__expert'"
                         }
                       }
                     ]

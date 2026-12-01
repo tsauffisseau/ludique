@@ -86,19 +86,23 @@ Les quatre premières frontières sont des hypothèses de travail. La dernière,
 | Le plaisir de jouer | Non mesuré. On montre ce que le public choisit. |
 | Des images de jeux pour illustrer | Les couvertures appartiennent aux éditeurs. Utiliser les kits presse des éditeurs, ou **photographier ses propres boîtes** (cohérent avec le sujet, et sans problème de droits). Ne pas republier les images de BGG. |
 
-## La proposition : faire moins, et mieux
+## Le récit retenu : les époques, puis trois histoires
 
-Le rapport Power BI actuel compte sept pages. C'est trop pour le grand public, et une partie répète la même idée. La proposition est de resserrer en une histoire en trois temps.
+*Arrêté le 2026-12-01 : une étude simple, qui tient en une vidéo et un post LinkedIn.*
 
-1. **Les cinq époques**, le graphique le plus parlant du rapport : la frise des sorties en français, colorée par époque. Chaque époque reçoit trois photos de jeux typiques, une phrase sur le *pourquoi* (télévision et grande surface, boutiques spécialisées et jeux allemands, jeux d'initiation, financement en ligne, librairies et cadeau) et deux ou trois chiffres.
-2. **Ce qui a changé dans la boîte.** Quatre indicateurs par époque, côte à côte : la taille de la boîte, la durée, la part de coopératifs et de solo, la part de financement en ligne.
-3. **Le beau**, si la mesure des couvertures aboutit (D3) : la couleur et la clarté des boîtes, époque par époque. C'est l'apport nouveau, celui que personne n'a chiffré.
+**Les époques.** La frise des sorties en français, colorée par époque. Un jeu illustre chaque époque : Monopoly, Catan, Dixit, Scythe, Harmonies.
 
-Le reste devient des annexes :
-- la vitrine Society, avec ses scores et ses phrases, déjà calculée ;
-- les mécaniques en détail ;
-- le grand écart ;
-- l'attention du public, dont il ne reste qu'un chiffre dans le récit : le jeu-cadeau.
+Ensuite viennent trois histoires qui expliquent l'époque actuelle face à celles d'avant, chacune avec ses preuves.
+
+| Histoire | Ce qu'elle dit | Les preuves |
+|---|---|---|
+| **1. La boîte a fondu** | Plus petite, moins de hasard, plus souvent ensemble, et un marché coupé en deux | Boîte médiane du cœur : 4,8 L (2005-14) → 1,9 L (depuis 2023). Lancer et déplacer : 23 % → 1 %. Coopératifs : 2 % → 27 %. As d'Or : le Jeu de l'année passe de 1,9 à 1,3-1,4 de complexité, l'Expert de 2,8 à 3,75 |
+| **2. L'ère du beau** | Des couvertures colorées, une vraie direction artistique | Indice de couleur et palette de 50 couvertures, 10 par époque (en attente des captures). Illustrateur crédité sur 95 % des jeux depuis 2005 |
+| **3. Le jeu se cadeaute** | On cherche un jeu en décembre, et on l'offre autour de 20 € | 76 % des pics de recherche Google entre novembre et janvier. Prix médian des meilleures ventes, en euros 2025 : environ 32 € en 2015-2016, 21 € en 2025 |
+
+**L'échantillon des couvertures** suit une règle, pour que le choix ne dépende pas du goût de celui qui mesure. Pour les époques 2 à 5, ce sont les 10 jeux les plus visibles en France (prix, ventes, recherches). Pour l'époque 1, où ces sources sont trop minces, ce sont dix classiques des placards. La liste : `python -m bgg_pipeline.france.couvertures --liste`.
+
+Le rapport Power BI suit ce récit, avec trois annexes : la vitrine Society, les mécaniques, la fiche jeu.
 
 ## Où en est le projet
 
@@ -108,7 +112,7 @@ Le reste devient des annexes :
 | 2. Profilage des sources | Fait ([02](02_profilage_sources.md), [02b](02b_profilage_ventes.md), [02c](02c_cercle_elargi.md)) |
 | 3. Maquette du rapport | Faite ([03](03_maquette_rapport.md)), puis recentrée ([03b](03b_cible_rapport.md)) |
 | 4. Modèle de données | Fait ([04](04_modele_donnees.md), dictionnaire [04b](04b_dictionnaire.md)) |
-| 5. Construction | ELT local et scores faits ; Power BI généré et ouvert, à resserrer ; Databricks écrit mais jamais lancé ([05](05_construction.md)) |
+| 5. Construction | ELT local, scores et prix faits ; Power BI généré selon le récit ; Databricks écrit mais jamais lancé ([05](05_construction.md)) |
 | Analyses | H10 testée ([06](06_analyses.md)) ; H1 à H9 en partie, dans les profilages |
 | 6. README et contenus | À faire |
 

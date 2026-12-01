@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ce qui a changé dans la boîte",
+                    "value": "La boîte a fondu",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Plus petite, pas plus difficile. Depuis 2023, la boîte médiane des jeux que le public choisit est tombée à 1,9 litre ; la complexité n'a pas bougé. En bleu, tout ce qui sort en français ; en orange, les jeux que le public choisit.",
+                    "value": "Plus petite, moins de hasard, plus souvent ensemble, et un marché qui se coupe en deux : les jeux primés pour les familles s'allègent, ceux pour les experts s'alourdissent. En bleu, tout ce qui sort en français ; en orange, les jeux que le public choisit.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

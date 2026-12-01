@@ -4,7 +4,17 @@ Pour chaque jeu sorti en français, la vignette BGG (200 × 150 pixels) est lue 
 mesurée, puis oubliée : aucune image n'est écrite sur le disque ni publiée. Seuls les
 chiffres sont gardés, dans data/lake/landing/couvertures/data.parquet.
 
-    python -m bgg_pipeline.france.couvertures --conditions-bgg-verifiees
+    python -m bgg_pipeline.france.couvertures --conditions-bgg-verifiees   # tout le catalogue
+    python -m bgg_pipeline.france.couvertures --liste      # les 50 jeux de l'échantillon
+    python -m bgg_pipeline.france.couvertures --dossier    # mesurer les captures déposées
+
+Deux façons de mesurer :
+- l'échantillon : 10 jeux par époque, dont on dépose une capture d'écran de la couverture
+  (de face, sans fond) dans data/couvertures/images/, nommée comme dans la liste. Les
+  époques 2 à 5 prennent les 10 jeux les plus visibles en France (score de visibilité : prix,
+  ventes, recherches), pour que le choix ne dépende pas du goût de celui qui mesure ;
+  l'époque 1, où ces sources sont trop minces, prend dix classiques des placards ;
+- tout le catalogue, à partir des vignettes BGG, si leurs conditions d'utilisation le permettent.
 
 Le drapeau est obligatoire : la collecte ne démarre qu'une fois les conditions
 d'utilisation des images BGG relues par une personne. Une relance reprend où elle s'était
@@ -74,6 +84,90 @@ def metrics(img: Image.Image) -> dict[str, float]:
     }
 
 
+def palette(img: Image.Image, n: int = 5) -> list[tuple[str, float]]:
+    """Les n couleurs dominantes (hexadécimal) et leur part de l'image, de la plus présente à la moins."""
+    small = img.convert("RGB").resize((TAILLE, TAILLE), Image.Resampling.BILINEAR)
+    q = small.quantize(colors=n, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()
+    counts = sorted(q.getcolors(), reverse=True)
+    total = sum(c for c, _ in counts)
+    return [("#{:02x}{:02x}{:02x}".format(*pal[3 * i:3 * i + 3]), c / total) for c, i in counts]
+
+
+# Époque 1 : les sources françaises (As d'Or des années 1980) n'y désignent pas les jeux que
+# le public connaît ; on prend les classiques des placards.
+CLASSIQUES = [
+    "Monopoly", "Cluedo", "Mille Bornes", "Scrabble", "La Bonne Paye",
+    "Uno", "Mastermind", "Risk", "Pictionary", "Abalone",
+]
+# Un jeu par époque, pour l'illustrer (pas forcément dans l'échantillon mesuré).
+EMBLEMES = {1: "Monopoly", 2: "Catan", 3: "Dixit", 4: "Scythe", 5: "Harmonies"}
+
+
+def _slug(name: str) -> str:
+    import unicodedata
+
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return "-".join("".join(c if c.isalnum() else " " for c in s).split())
+
+
+def echantillon(par_epoque: int = 10) -> pd.DataFrame:
+    """Les jeux de l'échantillon et le nom attendu de leur capture."""
+    gold = get_settings().data_dir / "lake" / "gold"
+    jeux = duckdb.sql(f"""
+        with v as (
+            select jeu_id, count(distinct date_capture) as captures
+            from '{gold / "fait_ventes.parquet"}' where jeu_id > 0 group by jeu_id
+        )
+        select a.epoque_id, j.jeu_id, j.nom_affiche, j.annee_ref, j.score_visibilite,
+               coalesce(v.captures, 0) as captures, j.est_temoin
+        from '{gold / "dim_jeu.parquet"}' j
+        join '{gold / "dim_annee.parquet"}' a on a.annee = j.annee_ref
+        left join v using (jeu_id)
+        where j.a_edition_fr
+    """).df()
+    visibles = (
+        jeux[jeux["epoque_id"].ge(2) & jeux["score_visibilite"].gt(0)]
+        .sort_values(["epoque_id", "score_visibilite", "captures", "nom_affiche"],
+                     ascending=[True, False, False, True])
+        .groupby("epoque_id").head(par_epoque)
+        .assign(regle="les plus visibles en France")
+    )
+    classiques = (
+        jeux[jeux["nom_affiche"].isin(CLASSIQUES) & jeux["epoque_id"].eq(1)]
+        .sort_values("annee_ref").drop_duplicates("nom_affiche")
+        .assign(regle="classique des placards")
+    )
+    out = pd.concat([classiques, visibles], ignore_index=True)
+    out["rang"] = out.groupby("epoque_id").cumcount() + 1
+    triplets = zip(out.epoque_id, out.rang, out.nom_affiche, strict=True)
+    out["fichier"] = [f"{e}-{r:02d}-{_slug(n)}" for e, r, n in triplets]
+    return out[["epoque_id", "rang", "jeu_id", "nom_affiche", "annee_ref", "regle", "fichier"]]
+
+
+def mesurer_dossier() -> pd.DataFrame:
+    """Mesure chaque capture de data/couvertures/images dont le nom commence par celui de la liste."""
+    base = get_settings().data_dir / "couvertures"
+    liste = pd.read_csv(base / "liste.csv")
+    formats = {".png", ".jpg", ".jpeg", ".webp"}
+    images = {f.stem: f for f in (base / "images").glob("*") if f.suffix.lower() in formats}
+    rows = []
+    for r in liste.itertuples():
+        f = next((images[s] for s in images if s.startswith(r.fichier)), None)
+        if f is None:
+            continue
+        with Image.open(f) as img:
+            m, pal = metrics(img), palette(img)
+        rows.append({"epoque_id": r.epoque_id, "jeu_id": r.jeu_id, "nom_affiche": r.nom_affiche, **m,
+                     "palette": " ".join(h for h, _ in pal), "parts": " ".join(f"{s:.2f}" for _, s in pal)})
+    out = pd.DataFrame(rows)
+    target = get_settings().data_dir / "lake" / "landing" / "couvertures_echantillon" / "data.parquet"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    out.to_parquet(target, index=False)
+    logger.info("%d captures mesurées sur %d jeux de la liste -> %s", len(out), len(liste), target)
+    return out
+
+
 def targets() -> pd.DataFrame:
     """Les jeux sortis en français et l'adresse de leur vignette."""
     lake = get_settings().data_dir / "lake"
@@ -122,7 +216,22 @@ def main() -> None:
     parser.add_argument("--conditions-bgg-verifiees", action="store_true",
                         help="confirme que les conditions d'utilisation des images BGG ont été relues")
     parser.add_argument("--limite", type=int, help="nombre maximum de couvertures (essai)")
+    parser.add_argument("--liste", action="store_true", help="écrit la liste des 50 jeux à capturer")
+    parser.add_argument("--dossier", action="store_true", help="mesure les captures déposées")
     args = parser.parse_args()
+    if args.liste:
+        out = get_settings().data_dir / "couvertures" / "liste.csv"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        (out.parent / "images").mkdir(exist_ok=True)
+        echantillon().to_csv(out, index=False)
+        logger.info("liste -> %s ; déposer les captures dans %s", out, out.parent / "images")
+        return
+    if args.dossier:
+        res = mesurer_dossier()
+        if len(res):
+            print(res.groupby("epoque_id")[["colorfulness", "saturation_moy", "luminosite_moy",
+                                            "part_sombre"]].median().round(2).to_string())
+        return
     if not args.conditions_bgg_verifiees:
         raise SystemExit(
             "Collecte bloquée : relire les conditions d'utilisation des images BGG "
