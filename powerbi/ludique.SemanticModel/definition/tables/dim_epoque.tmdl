@@ -41,6 +41,18 @@ table dim_epoque
 		summarizeBy: none
 		sourceColumn: statut
 
+	/// Une phrase sur ce qui explique l'époque (marché, distribution, format). Récit, à étayer par des sources.
+	column pourquoi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pourquoi
+
+	/// Les années en clair (« 1995-2004 », « depuis 2023 »), pour les cartes du rapport.
+	column annees
+		dataType: string
+		summarizeBy: none
+		sourceColumn: annees
+
 	partition dim_epoque = m
 		mode: import
 		source =

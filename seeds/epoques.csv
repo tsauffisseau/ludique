@@ -1,6 +1,6 @@
-epoque_id,nom,annee_debut,annee_fin,jeux_typiques,statut
-1,Les jeux de placard,,1994,"La Bonne Paye, Mille Bornes, Uno, Mastermind",provisoire
-2,La vague allemande,1995,2004,"Catan, Carcassonne, Les Aventuriers du Rail",provisoire
-3,Les jeux passerelles,2005,2014,"Dixit, Dobble, 7 Wonders, Splendor",provisoire
-4,Les grosses boîtes,2015,2022,"Scythe, Terraforming Mars, Gloomhaven, Dune: Imperium, Ark Nova",provisoire
-5,Les beaux petits jeux,2023,2099,"Faraway, Harmonies, Trio, Flip 7, Sky Team",validée
+epoque_id,nom,annee_debut,annee_fin,jeux_typiques,statut,pourquoi
+1,Les jeux de placard,,1994,"La Bonne Paye, Mille Bornes, Uno, Mastermind",provisoire,"Le jeu s'achète en grande surface, poussé par la publicité télévisée de fin d'année. On joue en famille, souvent au hasard des dés."
+2,La vague allemande,1995,2004,"Catan, Carcassonne, Les Aventuriers du Rail",provisoire,"Les jeux allemands arrivent par les boutiques spécialisées : moins de hasard, plus de choix, des parties d'une demi-heure."
+3,Les jeux passerelles,2005,2014,"Dixit, Dobble, 7 Wonders, Splendor",provisoire,"Des jeux courts et faciles à expliquer font entrer de nouveaux joueurs. L'illustration devient un argument."
+4,Les grosses boîtes,2015,2022,"Scythe, Terraforming Mars, Gloomhaven, Dune: Imperium, Ark Nova",provisoire,"Le financement en ligne permet des boîtes riches en matériel. Le jeu coopératif et le solo explosent."
+5,Les beaux petits jeux,2023,2099,"Faraway, Harmonies, Trio, Flip 7, Sky Team",validée,"Le jeu devient un objet qu'on offre : petite boîte, belle direction artistique, vendu jusqu'en librairie."

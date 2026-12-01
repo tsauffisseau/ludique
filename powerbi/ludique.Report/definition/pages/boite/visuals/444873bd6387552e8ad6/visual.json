@@ -5,7 +5,7 @@
     "x": 16,
     "y": 16,
     "z": 1000,
-    "width": 780,
+    "width": 1248,
     "height": 90,
     "tabOrder": 1000
   },
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Plus petite, plus courte, moins financée en ligne ? Une courbe par cercle : le catalogue (tout ce qui sort en français) face aux jeux que le public choisit.",
+                    "value": "Plus petite, pas plus difficile. Depuis 2023, la boîte médiane des jeux que le public choisit est tombée à 1,9 litre ; la complexité n'a pas bougé. En bleu, tout ce qui sort en français ; en orange, les jeux que le public choisit.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

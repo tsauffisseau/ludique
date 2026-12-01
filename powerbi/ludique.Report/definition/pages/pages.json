@@ -3,10 +3,11 @@
   "pageOrder": [
     "epoques",
     "boite",
+    "beau",
+    "vitrine",
     "mecaniques",
     "grand_ecart",
     "attention",
-    "vitrine",
     "fiche_jeu"
   ],
   "activePageName": "epoques"

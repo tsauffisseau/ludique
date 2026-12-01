@@ -325,6 +325,14 @@ models:
         data_type: string
         data_tests:
           - accepted_values: {arguments: {values: [provisoire, validée]}}
+      - name: pourquoi
+        description: Une phrase sur ce qui explique l'époque (marché, distribution, format). Récit, à étayer par des sources.
+        data_type: string
+        config: {meta: {phase: 5}}
+      - name: annees
+        description: Les années en clair (« 1995-2004 », « depuis 2023 »), pour les cartes du rapport.
+        data_type: string
+        config: {meta: {phase: 5}}
 
   - name: dim_annee
     description: >

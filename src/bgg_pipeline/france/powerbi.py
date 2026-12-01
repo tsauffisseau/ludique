@@ -487,19 +487,26 @@ def text(x: int, y: int, w: int, h: int, title: str, body: str) -> Visual:
     return Visual("textbox", x, y, w, h, objects={"general": [{"properties": {"paragraphs": runs}}]})
 
 
-def slicer(x: int, y: int, w: int, field_: dict, title: str, filters=None, single: bool = False) -> Visual:
-    objects = None
+def slicer(x: int, y: int, w: int, field_: dict, title: str, filters=None, single: bool = False,
+           default: list[str] | None = None) -> Visual:
+    """Segment en liste déroulante ; `default` = valeurs cochées à l'ouverture."""
+    objects: dict = {"data": [{"properties": {"mode": lit("Dropdown")}}]}
     if single:
-        objects = {"data": [{"properties": {"mode": lit("Dropdown")}}],
-                   "selection": [{"properties": {"singleSelect": lit(True)}}]}
-    return Visual(
-        "slicer", x, y, w, 80, {"Values": [field_]}, title=title, filters=filters or [],
-        objects=objects or {"data": [{"properties": {"mode": lit("Dropdown")}}]},
-    )
+        objects["selection"] = [{"properties": {"singleSelect": lit(True)}}]
+    if default:
+        kind = next(iter(field_))
+        table, column = field_[kind]["Expression"]["SourceRef"]["Entity"], field_[kind]["Property"]
+        chosen = flt(table, column, values=default)["filter"]
+        objects["general"] = [{"properties": {"filter": {"filter": chosen}}}]
+    return Visual("slicer", x, y, w, 80, {"Values": [field_]}, title=title, filters=filters or [],
+                  objects=objects)
 
 
 PERIODE = col("dim_periode", "libelle")
 CERCLE = col("dim_cercle", "cercle")
+EPOQUE = col("dim_epoque", "nom")
+CATALOGUE_ET_COEUR = flt("dim_cercle", "cercle", values=["Catalogue", "Cœur"])
+COEUR = flt("dim_cercle", "cercle", values=["Cœur"])
 DEPUIS_1995 = flt("dim_periode", "periode_id", gte=4)
 SEGMENTS = flt("dim_segment", "segment", values=["Enfant", "Familial", "Initié", "Expert"])
 VITRINE = flt("dim_jeu", "score_vitrine", gt=0.0)
@@ -508,7 +515,7 @@ MECANIQUES_SUIVIES = [
 ]
 
 
-def pages() -> list[tuple[str, str, list[Visual]]]:
+def pages() -> list[tuple[str, str, list[Visual], int]]:
     cercle_slicer = slicer(1040, 16, 220, CERCLE, "Cercle")
     seuil = slicer(810, 16, 220, col("param_seuil_notes", "libelle"), "Seuil de notes BGG (catalogue)")
 
@@ -518,43 +525,54 @@ def pages() -> list[tuple[str, str, list[Visual]]]:
             roles["Series"] = [series]
         return Visual("lineChart", x, y, w, h, roles, title=title, subtitle=sub, filters=list(filters))
 
-    p1 = [
-        text(16, 16, 780, 90, "Les époques du jeu de société",
-             "Cinq époques, de l'armoire familiale aux petites boîtes d'aujourd'hui. Les dates sont "
-             "provisoires : la détection de ruptures (H1, H10) les confirme ou les déplace."),
-        seuil,
-        Visual("stackedAreaChart", 16, 120, 800, 300,
-               {"Category": [col("dim_annee", "annee")], "Series": [col("dim_epoque", "nom")],
-                "Y": [mes("Jeux")]},
-               title="Jeux publiés en français chaque année, par époque",
-               subtitle="Première édition française connue sur BGG",
-               filters=[flt("dim_annee", "annee", gte=1970, lte=2026)]),
-        Visual("tableEx", 832, 120, 432, 300,
-               {"Values": [col("dim_epoque", "nom"), col("dim_epoque", "annee_debut"),
-                           col("dim_epoque", "annee_fin"), col("dim_epoque", "jeux_typiques")]},
-               title="Les époques et leurs jeux typiques"),
-        Visual("pivotTable", 16, 436, 1248, 268,
-               {"Rows": [col("dim_epoque", "nom")],
-                "Values": [mes("Jeux"), mes("Durée médiane"), mes("Part 30 min ou moins"),
-                           mes("Part coopératifs"), mes("Part jouables en solo"),
-                           mes("Volume de boîte médian"), mes("Part financés en ligne")]},
-               title="Ce qui distingue chaque époque",
-               subtitle="Choisir un cercle en haut : catalogue, cœur, primés ou meilleures ventes"),
-    ]
-    p1.append(cercle_slicer)
+    def par_epoque(x, y, w, h, measure, title, sub=None):
+        """Catalogue et cœur côte à côte, époque par époque."""
+        return Visual("clusteredColumnChart", x, y, w, h,
+                      {"Category": [EPOQUE], "Series": [CERCLE], "Y": [mes(measure)]},
+                      title=title, subtitle=sub, filters=[CATALOGUE_ET_COEUR])
 
-    p2 = [
-        text(16, 16, 780, 90, "Ce qui a changé dans la boîte",
-             "Plus petite, plus courte, moins financée en ligne ? Une courbe par cercle : le catalogue "
-             "(tout ce qui sort en français) face aux jeux que le public choisit."),
-        seuil,
-        line(16, 120, 410, 290, "Volume de boîte médian", "Volume de la boîte (médiane)",
-             "Édition française, en litres"),
-        line(436, 120, 410, 290, "Part petites boîtes", "Petites boîtes (moins d'un litre)"),
-        line(856, 120, 410, 290, "Part financés en ligne", "Jeux financés en ligne"),
-        line(16, 420, 410, 290, "Durée médiane", "Durée de partie (médiane)"),
-        line(436, 420, 410, 290, "Part coopératifs", "Jeux coopératifs"),
-        line(856, 420, 410, 290, "Part avec figurines", "Jeux à figurines"),
+    acte1 = [
+        text(16, 16, 1248, 80, "40 ans de jeux de société en France",
+             "Cinq époques, de la boîte qu'on sortait du placard aux beaux petits jeux qu'on offre "
+             "aujourd'hui."),
+        Visual("stackedAreaChart", 16, 110, 1248, 330,
+               {"Category": [col("dim_annee", "annee")], "Series": [EPOQUE], "Y": [mes("Jeux")]},
+               title="Jeux publiés en français chaque année",
+               subtitle="Jeux documentés sur BoardGameGeek, à leur première édition française. "
+                        "Ce n'est pas la taille du marché.",
+               filters=[flt("dim_annee", "annee", gte=1970, lte=2026)]),
+        Visual("multiRowCard", 16, 456, 1248, 528,
+               {"Values": [EPOQUE, col("dim_epoque", "annees"), col("dim_epoque", "jeux_typiques"),
+                           col("dim_epoque", "pourquoi"), mes("Volume de boîte médian"),
+                           mes("Part coopératifs"), mes("Part financés en ligne")]},
+               title="Les cinq époques",
+               subtitle="Chiffres : les jeux que le public choisit (primés ou meilleures ventes)",
+               filters=[COEUR]),
+    ]
+
+    acte2 = [
+        text(16, 16, 1248, 90, "Ce qui a changé dans la boîte",
+             "Plus petite, pas plus difficile. Depuis 2023, la boîte médiane des jeux que le public "
+             "choisit est tombée à 1,9 litre ; la complexité n'a pas bougé. En bleu, tout ce qui sort en "
+             "français ; en orange, les jeux que le public choisit."),
+        par_epoque(16, 120, 620, 290, "Volume de boîte médian", "La taille de la boîte",
+                   "Volume médian de l'édition française, en litres"),
+        par_epoque(652, 120, 612, 290, "Part financés en ligne", "Le financement en ligne",
+                   "Part des jeux financés sur Kickstarter, Gamefound…"),
+        par_epoque(16, 420, 620, 290, "Part coopératifs", "Le jeu coopératif",
+                   "Part des jeux où l'on joue ensemble contre le jeu"),
+        par_epoque(652, 420, 612, 290, "Complexité médiane", "La difficulté",
+                   "Complexité médiane, de 1 (simple) à 5 (expert)"),
+    ]
+
+    acte3 = [
+        text(16, 16, 1248, 120, "Le beau",
+             "Le beau ne se mesure pas directement. Il laisse des traces : l'illustrateur est crédité "
+             "sur presque tous les jeux depuis 2005, et la boîte rapetisse depuis 2023 (page précédente).\n"
+             "À venir : la couleur des couvertures, époque par époque (clarté, saturation, part d'espace "
+             "clair). Elle mesurera un style, pas la beauté."),
+        par_epoque(16, 150, 1248, 400, "Part avec illustrateur crédité",
+                   "Les jeux dont l'illustrateur est crédité", "Sur BoardGameGeek"),
     ]
 
     p3 = [
@@ -600,7 +618,8 @@ def pages() -> list[tuple[str, str, list[Visual]]]:
         text(16, 16, 780, 90, "L'attention du public",
              "Ce que les Français cherchent sur Google, et combien de temps. Indice 100 = le pic de Dixit."),
         slicer(810, 16, 454, col("dim_jeu", "nom_affiche"), "Jeux à comparer (trois au plus)",
-               filters=[flt("dim_jeu", "est_suivi_recherches", values=[True])]),
+               filters=[flt("dim_jeu", "est_suivi_recherches", values=[True])],
+               default=["Dixit", "Skyjo", "Flip 7"]),
         line(16, 120, 1248, 300, "Indice Dixit", "Intérêt Google en France, par mois",
              series=col("dim_jeu", "nom_affiche"), cat=col("dim_mois", "mois_id"), filters=()),
         Visual("clusteredColumnChart", 16, 436, 520, 270,
@@ -639,7 +658,8 @@ def pages() -> list[tuple[str, str, list[Visual]]]:
         text(16, 16, 640, 90, "Fiche jeu",
              "Choisir un jeu : sa carte d'identité, ses scores et sa vie dans les recherches."),
         slicer(670, 16, 594, col("dim_jeu", "nom_affiche"), "Jeu",
-               filters=[flt("dim_jeu", "a_edition_fr", values=[True])], single=True),
+               filters=[flt("dim_jeu", "a_edition_fr", values=[True])], single=True,
+               default=["Harmonies"]),
         Visual("tableEx", 16, 120, 1248, 120,
                {"Values": [col("dim_jeu", "nom_affiche"), col("dim_jeu", "annee_sortie"),
                            col("dim_jeu", "annee_edition_fr"), col("dim_jeu", "editeurs_fr"),
@@ -658,14 +678,16 @@ def pages() -> list[tuple[str, str, list[Visual]]]:
         line(16, 498, 1248, 210, "Indice Dixit", "Intérêt Google en France", series=None,
              cat=col("dim_mois", "mois_id"), filters=()),
     ]
+    # (nom, titre de l'onglet, visuels, hauteur de page) : les trois temps du récit, puis les annexes.
     return [
-        ("epoques", "Les époques", p1),
-        ("boite", "Ce qui a changé dans la boîte", p2),
-        ("mecaniques", "Les mécaniques", p3),
-        ("grand_ecart", "Le grand écart", p4),
-        ("attention", "L'attention du public", p5),
-        ("vitrine", "La vitrine Society", p6),
-        ("fiche_jeu", "Fiche jeu", p7),
+        ("epoques", "1. Les époques", acte1, 1000),
+        ("boite", "2. Ce qui a changé dans la boîte", acte2, 720),
+        ("beau", "3. Le beau", acte3, 720),
+        ("vitrine", "Annexe : la vitrine Society", p6, 720),
+        ("mecaniques", "Annexe : les mécaniques", p3, 720),
+        ("grand_ecart", "Annexe : le grand écart", p4, 720),
+        ("attention", "Annexe : l'attention du public", p5, 720),
+        ("fiche_jeu", "Annexe : fiche jeu", p7, 720),
     ]
 
 
@@ -695,14 +717,15 @@ def report(root: Path) -> list[Path]:
     ps = pages()
     _json(d / "pages" / "pages.json", {
         "$schema": f"{MS}/item/report/definition/pagesMetadata/1.0.0/schema.json",
-        "pageOrder": [p for p, _, _ in ps],
+        "pageOrder": [p[0] for p in ps],
         "activePageName": ps[0][0],
     })
-    for page, title, visuals in ps:
+    for page, title, visuals, height in ps:
         pd_ = d / "pages" / page
         written.append(_json(pd_ / "page.json", {
             "$schema": f"{MS}/item/report/definition/page/1.3.0/schema.json",
-            "name": page, "displayName": title, "displayOption": "FitToPage", "height": 720, "width": 1280,
+            "name": page, "displayName": title, "width": 1280, "height": height,
+            "displayOption": "FitToPage" if height <= 720 else "FitToWidth",
         }))
         for i, v in enumerate(visuals, 1):
             vj = visual_json(v, page, i)

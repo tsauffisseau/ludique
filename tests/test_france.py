@@ -432,8 +432,8 @@ def test_powerbi_report_only_uses_fields_that_exist():
         ref = (f[kind]["Expression"]["SourceRef"]["Entity"], f[kind]["Property"])
         assert (ref[1] in names) if kind == "Measure" else (ref in columns), ref
 
-    for _, _, visuals in pbi.pages():
-        for v in visuals:
+    for page in pbi.pages():
+        for v in page[2]:
             for fields in v.roles.values():
                 for f in fields:
                     check(f)

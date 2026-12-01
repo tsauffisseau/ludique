@@ -2,51 +2,72 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
   "name": "a7aaf4bca45c5021bddd",
   "position": {
-    "x": 810,
-    "y": 16,
+    "x": 16,
+    "y": 110,
     "z": 2000,
-    "width": 220,
-    "height": 80,
+    "width": 1248,
+    "height": 330,
     "tabOrder": 2000
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "stackedAreaChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "param_seuil_notes"
+                      "Entity": "dim_annee"
                     }
                   },
-                  "Property": "libelle"
+                  "Property": "annee"
                 }
               },
-              "queryRef": "param_seuil_notes.libelle",
-              "nativeQueryRef": "libelle"
+              "queryRef": "dim_annee.annee",
+              "nativeQueryRef": "annee"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_epoque"
+                    }
+                  },
+                  "Property": "nom"
+                }
+              },
+              "queryRef": "dim_epoque.nom",
+              "nativeQueryRef": "nom"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Jeux"
+                }
+              },
+              "queryRef": "Mesures.Jeux",
+              "nativeQueryRef": "Jeux"
             }
           ]
         }
       }
-    },
-    "objects": {
-      "data": [
-        {
-          "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -62,7 +83,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Seuil de notes BGG (catalogue)'"
+                  "Value": "'Jeux publiés en français chaque année'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Jeux documentés sur BoardGameGeek, à leur première édition française. Ce n''est pas la taille du marché.'"
                 }
               }
             }
@@ -70,5 +111,81 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "deeb1defa269586796ce",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_annee"
+              }
+            },
+            "Property": "annee"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "dim_annee",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "And": {
+                  "Left": {
+                    "Comparison": {
+                      "ComparisonKind": 2,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "t"
+                            }
+                          },
+                          "Property": "annee"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "1970L"
+                        }
+                      }
+                    }
+                  },
+                  "Right": {
+                    "Comparison": {
+                      "ComparisonKind": 4,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "t"
+                            }
+                          },
+                          "Property": "annee"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "2026L"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

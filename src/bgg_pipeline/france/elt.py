@@ -66,7 +66,9 @@ def run(skip_landing: bool = False, compare: bool = False) -> None:
     gold.mkdir(parents=True, exist_ok=True)
     if not (DBT_DIR / "dbt_packages").exists():
         dbt("deps")
-    dbt("build", "--fail-fast")
+    # --full-refresh : une graine dont les colonnes changent est rechargée en entier, sinon
+    # dbt-duckdb refuse le fichier. Aucun modèle n'est incrémental : rien d'autre ne change.
+    dbt("build", "--fail-fast", "--full-refresh")
     for name in empty_gold_tables(gold):
         logger.info("gold/%s : table vide, ligne nulle de dbt-duckdb retirée", name)
     if compare:

@@ -137,8 +137,7 @@ Les données brutes ne sont pas dans Git (licence BGG, usage non commercial) : i
 ### Ce qui reste ouvert
 
 - Relire les conditions BGG, puis lancer la mesure des couvertures (environ 3 heures).
-- Resserrer le rapport selon la proposition ci-dessus, et y ajouter les photos de jeux.
-- Corriger ce que l'ouverture dans Power BI a montré : choix par défaut des filtres de page, page Fiche jeu.
+- Le rapport est resserré en trois temps (2026-12-01), mais pas encore revu dans Power BI Desktop. Il reste à y ajouter les photos de jeux.
 - Fournir la liste des jeux déjà en vitrine dans Society (`seeds/society_showcase.csv`).
 - Lancer Databricks une première fois, si l'on veut montrer la partie cloud.
 - Écrire le README et les contenus (phase 6).

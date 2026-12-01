@@ -177,7 +177,7 @@ Le tout est **généré** par [powerbi.py](../src/bgg_pipeline/france/powerbi.py
 | 23 tables | les 20 tables du gold, deux copies de la table des périodes (comparer une période A à une période B) et une table de mesures |
 | 22 relations | celles du [modèle](04_modele_donnees.md), plus les segments et les cercles. Les trois ponts (mécaniques, éditeurs, cercles) filtrent dans les deux sens. Le mois du pic d'intérêt est une relation inactive, activée par une seule mesure. |
 | 33 mesures | en cinq dossiers : base, profil des jeux, mécaniques, attention, vitrine |
-| 7 pages | Les époques, Ce qui a changé dans la boîte, Les mécaniques, Le grand écart, L'attention du public, La vitrine Society, Fiche jeu |
+| 8 pages | Le récit en trois temps (1. Les époques, 2. Ce qui a changé dans la boîte, 3. Le beau), puis cinq annexes : la vitrine Society, les mécaniques, le grand écart, l'attention du public, la fiche jeu |
 
 **Les cercles en légende.** Un jeu appartient à un ou plusieurs cercles : catalogue, cœur, primés, meilleures ventes (`dim_cercle`, `pont_jeu_cercle`). Mettre le cercle en légende d'une courbe donne directement une courbe par cercle, sans mesure par source.
 

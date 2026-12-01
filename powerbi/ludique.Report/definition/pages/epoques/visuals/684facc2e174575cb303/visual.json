@@ -5,8 +5,8 @@
     "x": 16,
     "y": 16,
     "z": 1000,
-    "width": 780,
-    "height": 90,
+    "width": 1248,
+    "height": 80,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Les époques du jeu de société",
+                    "value": "40 ans de jeux de société en France",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cinq époques, de l'armoire familiale aux petites boîtes d'aujourd'hui. Les dates sont provisoires : la détection de ruptures (H1, H10) les confirme ou les déplace.",
+                    "value": "Cinq époques, de la boîte qu'on sortait du placard aux beaux petits jeux qu'on offre aujourd'hui.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }
