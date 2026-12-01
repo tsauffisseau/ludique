@@ -98,9 +98,14 @@ def examples(name: str, model: dict, column: str, n: int = 5) -> pd.DataFrame:
     return m[~same.astype(bool)].head(n)
 
 
+def dbt_only(model: dict) -> bool:
+    """Table ajoutée en phase 5 : absente du prototype, donc pas comparée."""
+    return (model.get("config") or {}).get("meta", {}).get("phase") == 5
+
+
 def run() -> list[Diff]:
     d = get_settings().data_dir
-    schema = load_schema(SCHEMA)
+    schema = {k: v for k, v in load_schema(SCHEMA).items() if not dbt_only(v)}
     out = []
     for name, model in schema.items():
         proto = pd.read_parquet(d / "star" / f"{name}.parquet")

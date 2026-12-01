@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "27fd16596a0c5838ba76",
+  "position": {
+    "x": 16,
+    "y": 120,
+    "z": 3000,
+    "width": 1248,
+    "height": 300,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_mois"
+                    }
+                  },
+                  "Property": "mois_id"
+                }
+              },
+              "queryRef": "dim_mois.mois_id",
+              "nativeQueryRef": "mois_id"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Indice Dixit"
+                }
+              },
+              "queryRef": "Mesures.Indice Dixit",
+              "nativeQueryRef": "Indice Dixit"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "nom_affiche"
+                }
+              },
+              "queryRef": "dim_jeu.nom_affiche",
+              "nativeQueryRef": "nom_affiche"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Intérêt Google en France, par mois'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

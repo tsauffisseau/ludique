@@ -1,0 +1,58 @@
+/// Les quatre publics de l'As d'Or (Enfant, Jeu de l'année, Initié, Expert), avec le profil médian de leurs lauréats et nommés depuis 2016. Chaque jeu rejoint le plus proche.
+table dim_segment
+
+	/// 1 Enfant, 2 Familial, 3 Initié, 4 Expert.
+	column segment_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: segment_id
+
+	/// Nom affiché du segment.
+	column segment
+		dataType: string
+		sortByColumn: segment_id
+		summarizeBy: none
+		sourceColumn: segment
+
+	/// Catégorie de l'As d'Or qui définit le segment.
+	column categorie_as_dor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: categorie_as_dor
+
+	/// Lauréats et nommés qui définissent le centre.
+	column nb_jeux_reference
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: nb_jeux_reference
+
+	/// Complexité médiane des jeux de référence.
+	column centre_complexite
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: centre_complexite
+
+	/// Durée médiane des jeux de référence, en minutes.
+	column centre_duree_min
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: centre_duree_min
+
+	/// Âge minimum médian des jeux de référence.
+	column centre_age_min
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: centre_age_min
+
+	partition dim_segment = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "dim_segment.parquet"))
+				in
+					Source

@@ -1,0 +1,199 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "9a878b4451d353debd80",
+  "position": {
+    "x": 16,
+    "y": 120,
+    "z": 3000,
+    "width": 1248,
+    "height": 120,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "nom_affiche"
+                }
+              },
+              "queryRef": "dim_jeu.nom_affiche",
+              "nativeQueryRef": "nom_affiche"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "annee_sortie"
+                }
+              },
+              "queryRef": "dim_jeu.annee_sortie",
+              "nativeQueryRef": "annee_sortie"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "annee_edition_fr"
+                }
+              },
+              "queryRef": "dim_jeu.annee_edition_fr",
+              "nativeQueryRef": "annee_edition_fr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "editeurs_fr"
+                }
+              },
+              "queryRef": "dim_jeu.editeurs_fr",
+              "nativeQueryRef": "editeurs_fr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "duree_min"
+                }
+              },
+              "queryRef": "dim_jeu.duree_min",
+              "nativeQueryRef": "duree_min"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "joueurs_min"
+                }
+              },
+              "queryRef": "dim_jeu.joueurs_min",
+              "nativeQueryRef": "joueurs_min"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "joueurs_max"
+                }
+              },
+              "queryRef": "dim_jeu.joueurs_max",
+              "nativeQueryRef": "joueurs_max"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "age_min"
+                }
+              },
+              "queryRef": "dim_jeu.age_min",
+              "nativeQueryRef": "age_min"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "epoque_naissance"
+                }
+              },
+              "queryRef": "dim_jeu.epoque_naissance",
+              "nativeQueryRef": "epoque_naissance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_segment"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "queryRef": "dim_segment.segment",
+              "nativeQueryRef": "segment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "taille_boite"
+                }
+              },
+              "queryRef": "dim_jeu.taille_boite",
+              "nativeQueryRef": "taille_boite"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Carte d''identité'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -14,6 +14,21 @@ mecaniques as (
     where type_lien = 'mechanic'
     group by jeu_id
 ),
+familles as (
+    select
+        jeu_id,
+        bool_or(nom_lien like 'Crowdfunding:%')        as est_finance_participatif,
+        bool_or(nom_lien = 'Components: Miniatures')   as a_figurines
+    from {{ ref('stg_bgg__liens') }}
+    where type_lien = 'family'
+    group by jeu_id
+),
+illustrateurs as (
+    select jeu_id, count(distinct lien_id) as nb_illustrateurs
+    from {{ ref('stg_bgg__liens') }}
+    where type_lien = 'artist' and nom_lien <> '(Uncredited)'
+    group by jeu_id
+),
 primes as (select distinct bgg_id as jeu_id from {{ ref('int_prix_rapproches') }} where fiable),
 vendus as (select distinct bgg_id as jeu_id from {{ ref('int_ventes_rapprochees') }} where bgg_id is not null),
 temoins as (select distinct jeu_id from {{ ref('int_temoins') }}),
@@ -71,6 +86,15 @@ select
     coalesce(m.est_solo, false)                           as est_solo,
     b.nb_langues,
     b.editeurs_fr,
+    bx.volume_boite_l,
+    case
+        when bx.volume_boite_l < 1 then 'petite (moins d’un litre)'
+        when bx.volume_boite_l <= 5 then 'moyenne (1 à 5 litres)'
+        when bx.volume_boite_l > 5 then 'grande (plus de 5 litres)'
+    end                                                   as taille_boite,
+    coalesce(il.nb_illustrateurs, 0)                      as nb_illustrateurs,
+    coalesce(f.est_finance_participatif, false)           as est_finance_participatif,
+    coalesce(f.a_figurines, false)                        as a_figurines,
     'https://boardgamegeek.com/boardgame/' || cast(b.jeu_id as varchar(20)) as url_bgg
 from base b
 left join {{ ref('int_noms_fr') }} n using (jeu_id)
@@ -79,6 +103,9 @@ left join {{ ref('periodes') }} p
 left join {{ ref('epoques') }} e
     on b.annee_ref <= e.annee_fin and (e.annee_debut is null or b.annee_ref >= e.annee_debut)
 left join mecaniques m using (jeu_id)
+left join familles f using (jeu_id)
+left join illustrateurs il using (jeu_id)
+left join {{ ref('int_boites_fr') }} bx using (jeu_id)
 left join primes pr on pr.jeu_id = b.jeu_id
 left join vendus ve on ve.jeu_id = b.jeu_id
 left join temoins t on t.jeu_id = b.jeu_id

@@ -7,9 +7,14 @@ select
     j.duree_min, j.duree_classe, j.joueurs_min, j.joueurs_max, j.age_min,
     j.complexite, j.nb_votes_complexite, j.nb_notes_bgg, j.rang_bgg,
     j.est_coop, j.est_solo, j.nb_langues, j.editeurs_fr, j.url_bgg,
+    j.volume_boite_l, j.taille_boite, j.nb_illustrateurs, j.est_finance_participatif, j.a_figurines,
+    sg.segment_id,
+    g.jeu_id is not null as est_suivi_recherches,
     s.score_modernite, s.score_visibilite, s.score_fraicheur, s.score_vitrine, s.raison_vitrine
 from {{ ref('int_jeux') }} j
 left join {{ ref('int_scores_jeu') }} s using (jeu_id)
+left join {{ ref('int_segments_jeux') }} sg using (jeu_id)
+left join (select distinct jeu_id from {{ ref('stg_trends__metriques') }}) g using (jeu_id)
 
 union all
 
@@ -21,4 +26,7 @@ select
     null, null, null, null, null,
     null, null, null, null,
     false, false, null, null, null,
+    null, null, 0, false, false,
+    null,
+    false,
     null, null, null, null, null

@@ -1,0 +1,252 @@
+/// Les mesures du rapport, rangées par dossier.
+table Mesures
+
+	/// Seuil choisi dans le filtre (30 par défaut). Ne retire que des jeux du catalogue.
+	measure 'Seuil de notes BGG' =
+			SELECTEDVALUE(param_seuil_notes[seuil], 30)
+		formatString: 0
+		displayFolder: Base
+
+	/// Jeux publiés en français, dans le cercle et la période filtrés.
+	measure Jeux =
+			VAR s = [Seuil de notes BGG]
+			RETURN
+			    CALCULATE(
+			        DISTINCTCOUNT(fait_sortie_fr[jeu_id]),
+			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
+			    )
+		formatString: #,0
+		displayFolder: Base
+
+	measure 'Jeux primés (année du palmarès)' =
+			CALCULATE(DISTINCTCOUNT(fait_prix[jeu_id]), KEEPFILTERS(fait_prix[jeu_id] <> -1))
+		formatString: #,0
+		displayFolder: Base
+
+	/// Part des jeux publiés en français qui entrent dans le cœur (primés ou vendus).
+	measure 'Taux de percée' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[dans_coeur] = TRUE())),
+			    [Jeux]
+			)
+		formatString: 0%
+		displayFolder: Base
+
+	measure Contexte =
+			"Jeux publiés en français : " & FORMAT([Jeux], "#,0") & " · sources : BGG, palmarès, meilleures ventes"
+		displayFolder: Base
+
+	measure 'Durée médiane' =
+			VAR s = [Seuil de notes BGG]
+			RETURN
+			    CALCULATE(
+			        MEDIANX(fait_sortie_fr, RELATED(dim_jeu[duree_min])),
+			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
+			    )
+		formatString: 0
+		displayFolder: Profil des jeux
+
+	measure 'Complexité médiane' =
+			VAR s = [Seuil de notes BGG]
+			RETURN
+			    CALCULATE(
+			        MEDIANX(fait_sortie_fr, RELATED(dim_jeu[complexite])),
+			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
+			    )
+		formatString: 0.00
+		displayFolder: Profil des jeux
+
+	measure 'Âge minimum médian' =
+			VAR s = [Seuil de notes BGG]
+			RETURN
+			    CALCULATE(
+			        MEDIANX(fait_sortie_fr, RELATED(dim_jeu[age_min])),
+			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
+			    )
+		formatString: 0
+		displayFolder: Profil des jeux
+
+	/// Volume médian de la boîte de l'édition française, en litres.
+	measure 'Volume de boîte médian' =
+			VAR s = [Seuil de notes BGG]
+			RETURN
+			    CALCULATE(
+			        MEDIANX(fait_sortie_fr, RELATED(dim_jeu[volume_boite_l])),
+			        KEEPFILTERS(FILTER(ALL(dim_jeu[nb_notes_bgg], dim_jeu[dans_coeur]), dim_jeu[nb_notes_bgg] >= s || dim_jeu[dans_coeur]))
+			    )
+		formatString: 0.0
+		displayFolder: Profil des jeux
+
+	measure 'Part 30 min ou moins' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[duree_classe] = "30 min ou moins")),
+			    CALCULATE([Jeux], KEEPFILTERS(NOT ISBLANK(dim_jeu[duree_classe])))
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	measure 'Part coopératifs' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[est_coop] = TRUE())),
+			    [Jeux]
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	measure 'Part jouables en solo' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[est_solo] = TRUE())),
+			    [Jeux]
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	measure 'Part financés en ligne' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[est_finance_participatif] = TRUE())),
+			    [Jeux]
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	measure 'Part avec figurines' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[a_figurines] = TRUE())),
+			    [Jeux]
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	/// Boîtes de moins d'un litre, parmi les jeux dont la boîte est mesurée.
+	measure 'Part petites boîtes' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[taille_boite] = "petite (moins d’un litre)")),
+			    CALCULATE([Jeux], KEEPFILTERS(NOT ISBLANK(dim_jeu[taille_boite])))
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	measure 'Part grandes boîtes' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[taille_boite] = "grande (plus de 5 litres)")),
+			    CALCULATE([Jeux], KEEPFILTERS(NOT ISBLANK(dim_jeu[taille_boite])))
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	measure 'Part avec illustrateur crédité' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[nb_illustrateurs] >= 1)),
+			    [Jeux]
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	/// Part des jeux qui utilisent la mécanique, parmi les jeux du contexte.
+	measure 'Part mécanique' =
+			DIVIDE([Jeux], CALCULATE([Jeux], REMOVEFILTERS(dim_mecanique)))
+		formatString: 0%
+		displayFolder: Mécaniques
+
+	measure 'Part mécanique (période A)' =
+			VAR a = SELECTEDVALUE('Période A'[periode_id], 7)
+			RETURN
+			    CALCULATE([Part mécanique], REMOVEFILTERS(dim_annee), REMOVEFILTERS(dim_periode), dim_annee[periode_id] = a)
+		formatString: 0%
+		displayFolder: Mécaniques
+
+	measure 'Part mécanique (période B)' =
+			VAR b = SELECTEDVALUE('Période B'[periode_id], 10)
+			RETURN
+			    CALCULATE([Part mécanique], REMOVEFILTERS(dim_annee), REMOVEFILTERS(dim_periode), dim_annee[periode_id] = b)
+		formatString: 0%
+		displayFolder: Mécaniques
+
+	/// Écart de part entre la période B et la période A, en points de pourcentage.
+	measure 'Évolution (points)' =
+			VAR a = [Part mécanique (période A)]
+			VAR b = [Part mécanique (période B)]
+			RETURN IF(NOT ISBLANK(a) || NOT ISBLANK(b), (b - a) * 100)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Mécaniques
+
+	/// Intérêt Google en France, 100 = pic de Dixit.
+	measure 'Indice Dixit' =
+			AVERAGE(fait_recherches[indice_dixit])
+		formatString: 0
+		displayFolder: Attention
+
+	measure 'Jeux mesurables' =
+			CALCULATE(COUNTROWS(fait_attention_jeu), KEEPFILTERS(fait_attention_jeu[mesurable] = TRUE()))
+		formatString: 0
+		displayFolder: Attention
+
+	/// Mois pour que l'intérêt retombe à la moitié du pic.
+	measure 'Demi-vie médiane (mois)' =
+			CALCULATE(MEDIAN(fait_attention_jeu[demi_vie_mois]), KEEPFILTERS(fait_attention_jeu[mesurable] = TRUE()))
+		formatString: 0.0
+		displayFolder: Attention
+
+	measure 'Jeux par mois de pic' =
+			CALCULATE(
+			    COUNTROWS(fait_attention_jeu),
+			    USERELATIONSHIP(fait_attention_jeu[mois_pic], dim_mois[mois_id]),
+			    KEEPFILTERS(fait_attention_jeu[mesurable] = TRUE())
+			)
+		formatString: 0
+		displayFolder: Attention
+
+	/// Part des pics d'intérêt entre novembre et janvier.
+	measure 'Part pics de Noël' =
+			DIVIDE(
+			    CALCULATE([Jeux mesurables],
+			        KEEPFILTERS(MONTH(fait_attention_jeu[mois_pic]) IN {11, 12, 1})),
+			    [Jeux mesurables]
+			)
+		formatString: 0%
+		displayFolder: Attention
+
+	measure 'Semaines en meilleures ventes' =
+			DISTINCTCOUNT(fait_ventes[date_capture])
+		formatString: 0
+		displayFolder: Attention
+
+	measure 'Score de modernité' =
+			AVERAGE(dim_jeu[score_modernite])
+		formatString: 0
+		displayFolder: Vitrine
+
+	measure 'Score de visibilité' =
+			AVERAGE(dim_jeu[score_visibilite])
+		formatString: 0
+		displayFolder: Vitrine
+
+	measure 'Score de fraîcheur' =
+			AVERAGE(dim_jeu[score_fraicheur])
+		formatString: 0
+		displayFolder: Vitrine
+
+	measure 'Score de vitrine' =
+			AVERAGE(dim_jeu[score_vitrine])
+		formatString: 0.0
+		displayFolder: Vitrine
+
+	measure 'Raison vitrine' =
+			SELECTEDVALUE(dim_jeu[raison_vitrine])
+		displayFolder: Vitrine
+
+	measure 'Jeux en vitrine' =
+			CALCULATE(COUNTROWS(dim_jeu), KEEPFILTERS(dim_jeu[score_vitrine] > 0))
+		formatString: 0
+		displayFolder: Vitrine
+
+	column Valeur
+		dataType: int64
+		isHidden
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [Valeur]
+
+	partition Mesures = calculated
+		mode: import
+		source = ROW("Valeur", 0)

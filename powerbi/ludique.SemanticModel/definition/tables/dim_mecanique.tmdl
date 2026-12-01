@@ -1,0 +1,29 @@
+/// Les mécaniques de jeu de BGG, avec un nom français pour les plus fréquentes.
+table dim_mecanique
+
+	/// Identifiant BGG de la mécanique.
+	column mecanique_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: mecanique_id
+
+	/// Nom anglais sur BGG.
+	column nom_bgg
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nom_bgg
+
+	/// Nom français s'il est traduit, sinon le nom BGG.
+	column nom_affiche
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nom_affiche
+
+	partition dim_mecanique = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "dim_mecanique.parquet"))
+				in
+					Source

@@ -1,0 +1,25 @@
+/// Les jeux que Society met déjà en vitrine (case showcase de l'app). Fourni par l'app ; vide en attendant.
+table ref_vitrine_society
+
+	/// Le jeu.
+	column jeu_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: jeu_id
+
+	/// Date de mise en vitrine, si connue.
+	column en_vitrine_depuis
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: en_vitrine_depuis
+
+	partition ref_vitrine_society = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "ref_vitrine_society.parquet"))
+				in
+					Source

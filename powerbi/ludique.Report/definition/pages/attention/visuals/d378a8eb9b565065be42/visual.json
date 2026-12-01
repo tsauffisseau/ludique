@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "d378a8eb9b565065be42",
+  "position": {
+    "x": 1048,
+    "y": 576,
+    "z": 7000,
+    "width": 216,
+    "height": 130,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Jeux mesurables"
+                }
+              },
+              "queryRef": "Mesures.Jeux mesurables",
+              "nativeQueryRef": "Jeux mesurables"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Jeux mesurables'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -7,6 +7,9 @@
 | Table | Grain | Lignes |
 |---|---|---:|
 | [`dim_jeu`](#dim_jeu) | un jeu BGG | 31 843 |
+| [`dim_segment`](#dim_segment) | un segment | 4 |
+| [`dim_cercle`](#dim_cercle) | un cercle | 4 |
+| [`pont_jeu_cercle`](#pont_jeu_cercle) | un jeu dans un cercle | 12 280 |
 | [`dim_epoque`](#dim_epoque) | une époque | 5 |
 | [`dim_annee`](#dim_annee) | une année | 303 |
 | [`dim_periode`](#dim_periode) | une période | 11 |
@@ -61,11 +64,57 @@ Un jeu de société, identifié par son identifiant BoardGameGeek. Réunit le ce
 | `nb_langues` | int | Nombre de langues dans lesquelles BGG recense une édition. | 99 % |  |
 | `editeurs_fr` | string | Éditeurs des éditions françaises, séparés par « | » (affichage ; l'analyse passe par pont_jeu_editeur). | 32 % |  |
 | `url_bgg` | string | Lien vers la fiche BGG. | 100 % |  |
+| `volume_boite_l` | double | Volume de la boîte de l'édition française, en litres (médiane des éditions mesurées sur BGG ; hors de 0,05 à 60 litres, erreur de saisie ignorée). Vide si aucune édition française n'est mesurée. | phase 5 |  |
+| `taille_boite` | string | Classe de volume de la boîte. | phase 5 | accepted_values |
+| `nb_illustrateurs` | bigint | Nombre d'illustrateurs crédités sur BGG (« (Uncredited) » exclu). | phase 5 |  |
+| `est_finance_participatif` | boolean | Le jeu appartient à une famille BGG « Crowdfunding » (Kickstarter, Gamefound…). | phase 5 |  |
+| `a_figurines` | boolean | Le jeu appartient à la famille BGG « Components - Miniatures ». | phase 5 |  |
+| `segment_id` | int | Public visé, d'après le centre As d'Or le plus proche (complexité, durée, âge). Vide si l'un des trois manque. | phase 5 | → dim_segment |
+| `est_suivi_recherches` | boolean | Le jeu a une courbe Google Trends (fait_attention_jeu), pour la page L'attention du public. | phase 5 |  |
 | `score_modernite` | double | Ressemblance aux jeux qui percent depuis 2019 plutôt qu'à ceux d'avant, de 0 à 100 (50 = neutre). Somme des poids de ses critères (int_modernite_poids), passée dans une sigmoïde. Vide si moins de deux attributs connus. | phase 5 | dbt_utils.accepted_range |
 | `score_visibilite` | double | Le plus fort des trois signaux français, de 0 à 100 : prix (pondéré par le statut, le pays et l'ancienneté), captures de ventes et pic Google (échelle logarithmique). | phase 5 | dbt_utils.accepted_range |
 | `score_fraicheur` | double | Récence de l'année de référence, de 0 à 100 : 100 pour l'année en cours, divisée par deux tous les 6 ans (2020 : 50, 2014 : 25). | phase 5 | dbt_utils.accepted_range |
 | `score_vitrine` | double | Moyenne géométrique de la modernité et de la visibilité, multipliée par un bonus de fraîcheur continu (0,6 + 0,4 x fraîcheur / 100). Seulement pour les jeux publiés en français depuis 2005 : avant, ce sont des classiques déjà connus. | phase 5 | dbt_utils.accepted_range |
 | `raison_vitrine` | string | Phrase affichée dans Society, par exemple « Jeu de l’époque actuelle : 20 minutes, coopératif, As d'Or 2021 ». Vide si le score de vitrine est nul. | phase 5 |  |
+
+## dim_segment
+
+Les quatre publics de l'As d'Or (Enfant, Jeu de l'année, Initié, Expert), avec le profil médian de leurs lauréats et nommés depuis 2016. Chaque jeu rejoint le plus proche.
+
+*Grain* : un segment. *Sources* : palmarès As d'Or, attributs BGG.
+
+| Colonne | Type | Description | Remplie | Tests |
+|---|---|---|---:|---|
+| `segment_id` | int | 1 Enfant, 2 Familial, 3 Initié, 4 Expert. | 100 % | unique, not_null |
+| `segment` | string | Nom affiché du segment. | 100 % |  |
+| `categorie_as_dor` | string | Catégorie de l'As d'Or qui définit le segment. | 100 % |  |
+| `nb_jeux_reference` | bigint | Lauréats et nommés qui définissent le centre. | 100 % |  |
+| `centre_complexite` | double | Complexité médiane des jeux de référence. | 100 % |  |
+| `centre_duree_min` | double | Durée médiane des jeux de référence, en minutes. | 100 % |  |
+| `centre_age_min` | double | Âge minimum médian des jeux de référence. | 100 % |  |
+
+## dim_cercle
+
+Les cercles de jeux que le rapport compare : catalogue, cœur, primés, meilleures ventes.
+
+*Grain* : un cercle. *Sources* : règles du rapport.
+
+| Colonne | Type | Description | Remplie | Tests |
+|---|---|---|---:|---|
+| `cercle_id` | int | 1 Catalogue, 2 Cœur, 3 Primés, 4 Meilleures ventes. | 100 % | unique, not_null |
+| `cercle` | string | Nom affiché. | 100 % |  |
+| `description` | string | Ce que contient le cercle. | 100 % |  |
+
+## pont_jeu_cercle
+
+Les cercles de chaque jeu publié en français. Un jeu primé et vendu a trois lignes (catalogue, cœur, primés, ventes). Filtre les jeux dans les deux sens dans Power BI.
+
+*Grain* : un jeu dans un cercle. *Sources* : dim_jeu.
+
+| Colonne | Type | Description | Remplie | Tests |
+|---|---|---|---:|---|
+| `jeu_id` | bigint | Le jeu. | 100 % | not_null, → dim_jeu |
+| `cercle_id` | int | Le cercle. | 100 % | not_null, → dim_cercle |
 
 ## dim_epoque
 

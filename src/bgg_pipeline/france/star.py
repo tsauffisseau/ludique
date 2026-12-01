@@ -547,7 +547,10 @@ def write_dictionary(tables: dict[str, pd.DataFrame], schema: dict[str, dict], c
         for col in model["columns"]:
             c = col["name"]
             later = _later(col)
-            filled = "phase 5" if later else f"{100 * df[c].notna().mean():.0f} %" if len(df) else "–"
+            filled = (
+                f"{100 * df[c].notna().mean():.0f} %" if c in df.columns and len(df)
+                else "phase 5" if later else "–"
+            )
             tests = []
             for t in col.get("data_tests", []):
                 if isinstance(t, str):
@@ -568,17 +571,25 @@ def write_dictionary(tables: dict[str, pd.DataFrame], schema: dict[str, dict], c
 
 def run() -> list[Check]:
     tables = build()
-    schema = load_schema()
+    full = load_schema()
+    # Tables ajoutées en phase 5 : dbt seul les calcule. Elles entrent au dictionnaire
+    # (lues dans le gold s'il existe), pas dans les tests du prototype.
+    schema = {k: v for k, v in full.items() if _meta(v).get("phase") != 5}
     missing = set(schema) ^ set(tables)
     if missing:
         raise SystemExit(f"Tables absentes du dictionnaire ou du prototype : {sorted(missing)}")
     checks = run_checks(tables, schema)
+    gold = get_settings().data_dir / "lake" / "gold"
+    documented = dict(tables)
+    for name in set(full) - set(schema):
+        f = gold / f"{name}.parquet"
+        documented[name] = pd.read_parquet(f) if f.exists() else pd.DataFrame()
     out = get_settings().data_dir / "star"
     out.mkdir(parents=True, exist_ok=True)
     for name, df in tables.items():
         df.to_parquet(out / f"{name}.parquet", index=False)
         logger.info("%-22s %9d lignes", name, len(df))
-    write_dictionary(tables, schema, checks)
+    write_dictionary(documented, full, checks)
     for c in checks:
         if not c.ok:
             logger.warning("ÉCHEC %s · %s · %s : %d lignes", c.model, c.test, c.column, c.failures)

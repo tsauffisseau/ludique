@@ -153,8 +153,45 @@ Ce qui manque pour lancer :
 
 **Licence BGG.** Sur S3 ou Databricks, les données restent dans un espace privé, non public, comme en local. Le rapport Power BI se partage en `.pbit` (le modèle sans les données).
 
+## 7. Le rapport Power BI
+
+```bash
+python -m bgg_pipeline.france.elt          # les Parquet du gold
+python -m bgg_pipeline.france.powerbi      # le projet powerbi/ludique.pbip
+```
+
+Puis ouvrir `powerbi/ludique.pbip` dans Power BI Desktop et cliquer sur **Actualiser**.
+
+**Un projet PBIP plutôt qu'un `.pbix`.** Le rapport est un dossier de fichiers texte, versionnable dans Git comme le reste :
+- le modèle sémantique est en TMDL : une table par fichier, les relations, les mesures DAX ;
+- les pages et les visuels sont en JSON (format PBIR).
+
+Le tout est **généré** par [powerbi.py](../src/bgg_pipeline/france/powerbi.py), à partir des Parquet (pour les types) et du [dictionnaire dbt](../dbt/models/marts/schema.yml) (pour les descriptions, qui apparaissent en info-bulle dans Power BI). Un changement fait dans Desktop doit être reporté dans le générateur, sinon la génération suivante l'écrase.
+
+**Ce qui reste hors de Git :**
+- `expressions.tmdl`, qui contient le chemin des Parquet sur la machine ;
+- le dossier `.pbi/` de Desktop, dont le cache contient les données BGG.
+
+| Contenu | Détail |
+|---|---|
+| 23 tables | les 20 tables du gold, deux copies de la table des périodes (comparer une période A à une période B) et une table de mesures |
+| 22 relations | celles du [modèle](04_modele_donnees.md), plus les segments et les cercles. Les trois ponts (mécaniques, éditeurs, cercles) filtrent dans les deux sens. Le mois du pic d'intérêt est une relation inactive, activée par une seule mesure. |
+| 33 mesures | en cinq dossiers : base, profil des jeux, mécaniques, attention, vitrine |
+| 7 pages | Les époques, Ce qui a changé dans la boîte, Les mécaniques, Le grand écart, L'attention du public, La vitrine Society, Fiche jeu |
+
+**Les cercles en légende.** Un jeu appartient à un ou plusieurs cercles : catalogue, cœur, primés, meilleures ventes (`dim_cercle`, `pont_jeu_cercle`). Mettre le cercle en légende d'une courbe donne directement une courbe par cercle, sans mesure par source.
+
+**Le seuil de notes BGG** ne retire que des jeux du catalogue : un jeu du cœur reste toujours, quel que soit son nombre de notes.
+
+**Ce qui est vérifié, et ce qui ne l'est pas :**
+- Le JSON du rapport est validé contre les schémas officiels de Microsoft ([microsoft/json-schemas](https://github.com/microsoft/json-schemas)) : 62 fichiers, 0 erreur.
+- Le TMDL est relu sans erreur par la bibliothèque TMDL fournie avec Power BI Desktop (23 tables, 22 relations, 33 mesures).
+- Un test vérifie que chaque champ d'un visuel, d'une relation ou d'une mesure existe dans le dictionnaire.
+- **Ni le DAX ni l'affichage n'ont été vérifiés dans Desktop** : le rapport n'a pas encore été ouvert. Il faut s'attendre à quelques retouches de mise en page et à au moins une mesure à corriger.
+
 ## Ce qui reste dans la phase 5
 
-- **Valider la cible du rapport** ([ce qu'on veut obtenir](03b_cible_rapport.md)) : décisions D3 à D5.
-- **Le modèle sémantique Power BI** : chargement des 17 Parquet, relations (section 3 du [modèle](04_modele_donnees.md)), mesures DAX de la [maquette](03_maquette_rapport.md), puis les six pages.
+- **Ouvrir le rapport dans Power BI Desktop**, corriger ce qui casse, reporter les retouches dans le générateur.
+- **La couleur des couvertures (D3)** : le code est prêt ([couvertures.py](../src/bgg_pipeline/france/couvertures.py)), la collecte attend la relecture des conditions d'utilisation des images BGG.
+- **Les décisions D4 et D5** : sixième époque à partir de 2023 et son nom (voir [H10](06_analyses.md)).
 - **Le premier lancement sur Databricks**, quand un espace existe.

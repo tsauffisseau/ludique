@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c4e3120a7e6c5242ae53",
+  "position": {
+    "x": 16,
+    "y": 436,
+    "z": 4000,
+    "width": 520,
+    "height": 270,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_jeu"
+                    }
+                  },
+                  "Property": "periode_naissance"
+                }
+              },
+              "queryRef": "dim_jeu.periode_naissance",
+              "nativeQueryRef": "periode_naissance"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Demi-vie médiane (mois)"
+                }
+              },
+              "queryRef": "Mesures.Demi-vie médiane (mois)",
+              "nativeQueryRef": "Demi-vie médiane (mois)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Demi-vie de l''intérêt, par période de sortie'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mois pour retomber à la moitié du pic'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

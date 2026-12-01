@@ -1,0 +1,38 @@
+/// Les périodes d'analyse, plus fines que les époques, communes à toutes les sources.
+table dim_periode
+
+	/// Identifiant, dans l'ordre chronologique (sert au tri dans Power BI).
+	column periode_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: periode_id
+
+	/// Libellé court, par exemple « 2019-22 ».
+	column libelle
+		dataType: string
+		sortByColumn: periode_id
+		summarizeBy: none
+		sourceColumn: libelle
+
+	/// Première année incluse. Vide pour « avant 1970 ».
+	column annee_debut
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: annee_debut
+
+	/// Dernière année incluse.
+	column annee_fin
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: annee_fin
+
+	partition dim_periode = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "dim_periode.parquet"))
+				in
+					Source

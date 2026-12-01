@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "7dd01b78c5955fdea2e2",
+  "position": {
+    "x": 1048,
+    "y": 436,
+    "z": 6000,
+    "width": 216,
+    "height": 130,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Part pics de Noël"
+                }
+              },
+              "queryRef": "Mesures.Part pics de Noël",
+              "nativeQueryRef": "Part pics de Noël"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pics entre novembre et janvier'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

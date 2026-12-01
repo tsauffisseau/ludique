@@ -39,6 +39,18 @@ models:
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments: {combination_of_columns: [critere, classe]}
+  - name: int_boites_fr
+    columns:
+      - name: jeu_id
+        data_tests: [unique, not_null]
+  - name: int_segments_centres
+    columns:
+      - name: segment_id
+        data_tests: [unique, not_null]
+  - name: int_segments_jeux
+    columns:
+      - name: jeu_id
+        data_tests: [unique, not_null]
   - name: int_scores_jeu
     description: Scores de modernité, de visibilité et de vitrine, et la raison affichée.
     columns:

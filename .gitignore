@@ -40,3 +40,8 @@ dbt/logs/
 # Databricks : état local du bundle
 .databricks/
 dbt/.user.yml
+
+# Power BI (PBIP) : chemin local et cache des données BGG, jamais versionnés
+powerbi/ludique.SemanticModel/definition/expressions.tmdl
+powerbi/**/.pbi/
+powerbi/**/cache.abf

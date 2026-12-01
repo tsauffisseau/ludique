@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 
+import numpy as np
 import pandas as pd
 
 from bgg_pipeline.france.awards import _as_dor_category, parse_as_dor, parse_sdj
@@ -381,3 +382,67 @@ def test_empty_gold_tables_drops_the_null_row(tmp_path):
     t = pq.read_table(tmp_path / "vide.parquet")
     assert t.num_rows == 0 and t.schema.field("d").type == pa.date32()
     assert pq.read_table(tmp_path / "plein.parquet").num_rows == 1
+
+
+def test_cover_metrics_separate_airy_pastel_from_dark_dense():
+    from PIL import Image
+
+    from bgg_pipeline.france.couvertures import metrics
+
+    airy = Image.new("RGB", (200, 150), (250, 250, 250))
+    airy.paste((190, 225, 205), (60, 40, 140, 110))  # vert pastel sur fond blanc
+    dark = Image.new("RGB", (200, 150), (20, 15, 40))
+    dark.paste((150, 20, 20), (60, 40, 140, 110))  # rouge sombre
+    a, d = metrics(airy), metrics(dark)
+    assert a["part_claire"] > 0.5 > d["part_claire"]
+    assert d["part_sombre"] > 0.5 > a["part_sombre"]
+    assert a["part_pastel"] > 0.1 and d["part_pastel"] == 0
+    assert a["luminosite_moy"] > d["luminosite_moy"]
+    assert 0 <= d["teinte_dominante"] < 30  # rouge
+    gray = metrics(Image.new("RGB", (64, 64), (128, 128, 128)))
+    assert gray["colorfulness"] < 1 and np.isnan(gray["teinte_dominante"])
+
+
+def test_trend_gap_sees_a_break_but_not_a_steady_trend():
+    from bgg_pipeline.france.ruptures import trend_gap
+
+    year = np.repeat(np.arange(2010, 2027), 40)
+    steady = (year - 2010) * 2.0
+    attendu, observe = trend_gap(year, steady, 2023, 2010)
+    assert abs(observe - attendu) < 1e-6
+    broken = steady - 15 * (year >= 2023)
+    attendu, observe = trend_gap(year, broken, 2023, 2010)
+    assert round(observe - attendu) == -15
+
+
+def test_powerbi_report_only_uses_fields_that_exist():
+    import re
+
+    import yaml
+
+    from bgg_pipeline.france import powerbi as pbi
+
+    models = yaml.safe_load(pbi.SCHEMA.read_text(encoding="utf-8"))["models"]
+    columns = {(m["name"], c["name"]) for m in models for c in m["columns"]}
+    columns |= {(t, c) for t in ("Période A", "Période B") for c in ("periode_id", "libelle")}
+    names = {x.name for x in pbi.measures()}
+
+    def check(f):
+        kind = next(iter(f))
+        ref = (f[kind]["Expression"]["SourceRef"]["Entity"], f[kind]["Property"])
+        assert (ref[1] in names) if kind == "Measure" else (ref in columns), ref
+
+    for _, _, visuals in pbi.pages():
+        for v in visuals:
+            for fields in v.roles.values():
+                for f in fields:
+                    check(f)
+            for flt in v.filters:
+                check(flt["field"])
+    for many, one, *_ in pbi.RELATIONSHIPS:
+        assert tuple(many.split(".")) in columns and tuple(one.split(".")) in columns
+    for x in pbi.measures():
+        for ref in re.findall(r"(?<![\w'\]])\[([^\]]+)\]", x.expr):
+            assert ref in names, (x.name, ref)
+        for table, column in re.findall(r"(\w+|'[^']+')\[([^\]]+)\]", x.expr):
+            assert (table.strip("'"), column) in columns, (x.name, table, column)

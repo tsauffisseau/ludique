@@ -1,0 +1,52 @@
+/// L'intérêt Google en France, mois par mois, en indice Dixit (Dixit à son pic = 100), pour les jeux suivis et les jeux témoins. Un jeu témoin garde sa requête française soignée.
+table fait_recherches
+
+	/// Le jeu.
+	column jeu_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: jeu_id
+
+	/// Le mois.
+	column mois_id
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		summarizeBy: none
+		sourceColumn: mois_id
+
+	/// Intérêt du mois, ramené à l'échelle de Dixit à son pic (= 100).
+	column indice_dixit
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: indice_dixit
+
+	/// Valeur 0-100 rendue par Google pour la requête, avant mise à l'échelle.
+	column valeur_brute
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: valeur_brute
+
+	/// Terme ou sujet (/m/…) demandé à Google.
+	column requete
+		dataType: string
+		summarizeBy: none
+		sourceColumn: requete
+
+	/// jeu (suivi parce que primé) ou témoin.
+	column serie
+		dataType: string
+		summarizeBy: none
+		sourceColumn: serie
+
+	partition fait_recherches = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "fait_recherches.parquet"))
+				in
+					Source

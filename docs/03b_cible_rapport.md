@@ -96,6 +96,10 @@ Classer chaque jeu dans le segment dont il est le plus proche donne une segmenta
 
 ## Décisions à prendre
 
+*Mise à jour du 2026-12-01.*
+- **D3 est validée.** Le code est prêt, mais la collecte attend la relecture des conditions d'utilisation des images BGG.
+- **H10 est testée** ([résultat](06_analyses.md)) : partiellement confirmée, D4 et D5 restent ouvertes.
+
 | | Question | Recommandation |
 |---|---|---|
 | D3 | Analyser la couleur des couvertures ? Cela veut dire télécharger environ 10 000 vignettes BGG et calculer teinte, saturation, luminosité et espace clair en local. Seuls les chiffres seraient gardés et publiés, jamais les images. | Oui, après vérification des conditions d'utilisation des images BGG. C'est la seule mesure directe de l'esthétique. |

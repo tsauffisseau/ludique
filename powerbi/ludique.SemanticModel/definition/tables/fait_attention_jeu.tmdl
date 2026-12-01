@@ -1,0 +1,91 @@
+/// Le résumé de la courbe de recherche de chaque jeu suivi (pic, demi-vie, rétention).
+table fait_attention_jeu
+
+	/// Le jeu.
+	column jeu_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: jeu_id
+
+	/// Faux si la courbe ne mesure pas le jeu (trop faible, homonyme, pic plus d'un an avant la sortie).
+	column mesurable
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: mesurable
+
+	/// Vrai si le pic précède la sortie de plus d'un an (homonyme ou bruit).
+	column pic_avant_sortie
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: pic_avant_sortie
+
+	/// Mois du plus fort intérêt.
+	column mois_pic
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		summarizeBy: none
+		sourceColumn: mois_pic
+
+	/// Indice Dixit au pic.
+	column indice_pic
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: indice_pic
+
+	/// Mois écoulés entre le pic et le premier mois sous la moitié du pic. Vide si l'intérêt n'est pas encore redescendu.
+	column demi_vie_mois
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: demi_vie_mois
+
+	/// Intérêt des 12 derniers mois rapporté au pic.
+	column retention
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: retention
+
+	/// Somme des indices mensuels depuis 2004.
+	column attention_totale
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: attention_totale
+
+	/// Indice moyen des 12 derniers mois.
+	column indice_12_mois
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: indice_12_mois
+
+	/// Comment la requête a été choisie.
+	column strategie_requete
+		dataType: string
+		summarizeBy: none
+		sourceColumn: strategie_requete
+
+	/// Terme ou sujet demandé à Google.
+	column requete
+		dataType: string
+		summarizeBy: none
+		sourceColumn: requete
+
+	/// Vrai si le nom du jeu est aussi un mot courant ou un autre sujet.
+	column ambigu
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: ambigu
+
+	partition fait_attention_jeu = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "fait_attention_jeu.parquet"))
+				in
+					Source

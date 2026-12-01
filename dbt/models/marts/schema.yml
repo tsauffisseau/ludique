@@ -129,6 +129,45 @@ models:
       - name: url_bgg
         description: Lien vers la fiche BGG.
         data_type: string
+      - name: volume_boite_l
+        description: >
+          Volume de la boîte de l'édition française, en litres (médiane des éditions mesurées
+          sur BGG ; hors de 0,05 à 60 litres, erreur de saisie ignorée). Vide si aucune
+          édition française n'est mesurée.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: taille_boite
+        description: Classe de volume de la boîte.
+        data_type: string
+        config: {meta: {phase: 5}}
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['petite (moins d’un litre)', 'moyenne (1 à 5 litres)', 'grande (plus de 5 litres)']
+      - name: nb_illustrateurs
+        description: Nombre d'illustrateurs crédités sur BGG (« (Uncredited) » exclu).
+        data_type: bigint
+        config: {meta: {phase: 5}}
+      - name: est_finance_participatif
+        description: Le jeu appartient à une famille BGG « Crowdfunding » (Kickstarter, Gamefound…).
+        data_type: boolean
+        config: {meta: {phase: 5}}
+      - name: a_figurines
+        description: Le jeu appartient à la famille BGG « Components - Miniatures ».
+        data_type: boolean
+        config: {meta: {phase: 5}}
+      - name: segment_id
+        description: >
+          Public visé, d'après le centre As d'Or le plus proche (complexité, durée, âge). Vide
+          si l'un des trois manque.
+        data_type: int
+        config: {meta: {phase: 5}}
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_segment'), field: segment_id}}
+      - name: est_suivi_recherches
+        description: Le jeu a une courbe Google Trends (fait_attention_jeu), pour la page L'attention du public.
+        data_type: boolean
+        config: {meta: {phase: 5}}
       - name: score_modernite
         description: >
           Ressemblance aux jeux qui percent depuis 2019 plutôt qu'à ceux d'avant, de 0 à 100
@@ -167,6 +206,92 @@ models:
         description: "Phrase affichée dans Society, par exemple « Jeu de l’époque actuelle : 20 minutes, coopératif, As d'Or 2021 ». Vide si le score de vitrine est nul."
         data_type: string
         config: {meta: {phase: 5}}
+
+  - name: dim_segment
+    description: >
+      Les quatre publics de l'As d'Or (Enfant, Jeu de l'année, Initié, Expert), avec le profil
+      médian de leurs lauréats et nommés depuis 2016. Chaque jeu rejoint le plus proche.
+    config:
+      meta:
+        phase: 5
+        grain: un segment
+        sources: palmarès As d'Or, attributs BGG
+    columns:
+      - name: segment_id
+        description: 1 Enfant, 2 Familial, 3 Initié, 4 Expert.
+        data_type: int
+        config: {meta: {phase: 5}}
+        data_tests: [unique, not_null]
+      - name: segment
+        description: Nom affiché du segment.
+        data_type: string
+        config: {meta: {phase: 5}}
+      - name: categorie_as_dor
+        description: Catégorie de l'As d'Or qui définit le segment.
+        data_type: string
+        config: {meta: {phase: 5}}
+      - name: nb_jeux_reference
+        description: Lauréats et nommés qui définissent le centre.
+        data_type: bigint
+        config: {meta: {phase: 5}}
+      - name: centre_complexite
+        description: Complexité médiane des jeux de référence.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: centre_duree_min
+        description: Durée médiane des jeux de référence, en minutes.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: centre_age_min
+        description: Âge minimum médian des jeux de référence.
+        data_type: double
+        config: {meta: {phase: 5}}
+
+  - name: dim_cercle
+    description: >
+      Les cercles de jeux que le rapport compare : catalogue, cœur, primés, meilleures ventes.
+    config:
+      meta:
+        phase: 5
+        grain: un cercle
+        sources: règles du rapport
+    columns:
+      - name: cercle_id
+        description: 1 Catalogue, 2 Cœur, 3 Primés, 4 Meilleures ventes.
+        data_type: int
+        data_tests: [unique, not_null]
+      - name: cercle
+        description: Nom affiché.
+        data_type: string
+      - name: description
+        description: Ce que contient le cercle.
+        data_type: string
+
+  - name: pont_jeu_cercle
+    description: >
+      Les cercles de chaque jeu publié en français. Un jeu primé et vendu a trois lignes
+      (catalogue, cœur, primés, ventes). Filtre les jeux dans les deux sens dans Power BI.
+    config:
+      meta:
+        phase: 5
+        grain: un jeu dans un cercle
+        sources: dim_jeu
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments: {combination_of_columns: [jeu_id, cercle_id]}
+    columns:
+      - name: jeu_id
+        description: Le jeu.
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: cercle_id
+        description: Le cercle.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_cercle'), field: cercle_id}}
 
   - name: dim_epoque
     description: >

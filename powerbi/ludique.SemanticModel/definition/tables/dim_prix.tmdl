@@ -1,0 +1,40 @@
+/// Un prix et sa catégorie (As d'Or Jeu de l'année, Kennerspiel des Jahres…).
+table dim_prix
+
+	/// Code du prix et de la catégorie.
+	column prix_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: prix_id
+
+	/// Nom du prix.
+	column prix
+		dataType: string
+		summarizeBy: none
+		sourceColumn: prix
+
+	/// Nom de la catégorie.
+	column categorie
+		dataType: string
+		summarizeBy: none
+		sourceColumn: categorie
+
+	/// Pays du prix.
+	column pays
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pays
+
+	/// Public visé par la catégorie.
+	column public
+		dataType: string
+		summarizeBy: none
+		sourceColumn: public
+
+	partition dim_prix = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "dim_prix.parquet"))
+				in
+					Source

@@ -1,0 +1,66 @@
+/// Les meilleures ventes de Philibert, capturées par la Wayback Machine. Seules les lignes « jeu » et « extension » sont gardées ; les accessoires et cartes à collectionner sont écartés.
+table fait_ventes
+
+	/// Identifiant technique.
+	column vente_ligne_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: vente_ligne_id
+
+	/// Date de la capture Wayback Machine.
+	column date_capture
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: date_capture
+
+	/// Mois de la capture.
+	column mois_id
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		summarizeBy: none
+		sourceColumn: mois_id
+
+	/// Rang dans le classement du jour (1 = meilleure vente).
+	column rang
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: rang
+
+	/// Le jeu, ou -1 si le rapprochement n'est pas fiable (seuls high et override sont gardés).
+	column jeu_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: jeu_id
+
+	/// Titre nettoyé tel que Philibert l'affiche.
+	column titre_source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: titre_source
+
+	/// jeu ou extension.
+	column type_ligne
+		dataType: string
+		summarizeBy: none
+		sourceColumn: type_ligne
+
+	/// Identifiant produit de Philibert.
+	column produit_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: produit_id
+
+	partition fait_ventes = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "fait_ventes.parquet"))
+				in
+					Source

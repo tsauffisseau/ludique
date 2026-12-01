@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "dd3bbf845adc5a42becf",
+  "position": {
+    "x": 16,
+    "y": 436,
+    "z": 5000,
+    "width": 1248,
+    "height": 268,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_epoque"
+                    }
+                  },
+                  "Property": "nom"
+                }
+              },
+              "queryRef": "dim_epoque.nom",
+              "nativeQueryRef": "nom"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Jeux"
+                }
+              },
+              "queryRef": "Mesures.Jeux",
+              "nativeQueryRef": "Jeux"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Durée médiane"
+                }
+              },
+              "queryRef": "Mesures.Durée médiane",
+              "nativeQueryRef": "Durée médiane"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Part 30 min ou moins"
+                }
+              },
+              "queryRef": "Mesures.Part 30 min ou moins",
+              "nativeQueryRef": "Part 30 min ou moins"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Part coopératifs"
+                }
+              },
+              "queryRef": "Mesures.Part coopératifs",
+              "nativeQueryRef": "Part coopératifs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Part jouables en solo"
+                }
+              },
+              "queryRef": "Mesures.Part jouables en solo",
+              "nativeQueryRef": "Part jouables en solo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Volume de boîte médian"
+                }
+              },
+              "queryRef": "Mesures.Volume de boîte médian",
+              "nativeQueryRef": "Volume de boîte médian"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Part financés en ligne"
+                }
+              },
+              "queryRef": "Mesures.Part financés en ligne",
+              "nativeQueryRef": "Part financés en ligne"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ce qui distingue chaque époque'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Choisir un cercle en haut : catalogue, cœur, primés ou meilleures ventes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
