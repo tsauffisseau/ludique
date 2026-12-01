@@ -1,0 +1,62 @@
+# Projet dbt de « Les époques du jeu de société » (phase 5).
+# Même code SQL sur deux moteurs, choisis par le profil (profiles.yml) :
+#   local      : duckdb lit data/lake/landing/*.parquet, écrit data/lake/gold/*.parquet
+#   databricks : lit les tables bronze (spark/bronze_ingest.py), écrit des tables Delta
+name: ludique
+version: "1.0.0"
+config-version: 2
+profile: ludique
+
+model-paths: ["models"]
+seed-paths: ["../seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: [target, dbt_packages, logs]
+
+vars:
+  premiere_annee: 1900          # avant : jeux antiques, hors de la frise
+  avance_max_edition_fr: 2      # une édition française datée plus tôt est une erreur de saisie
+  votes_complexite_min: 10
+  mecanique_coop: 2023
+  mecanique_solo: 2819
+  annee_fin_calendrier: 2026
+  # scores (définition : docs/05_construction.md, section Les scores)
+  annee_norme_actuelle: 2019    # les jeux « qui percent aujourd'hui » : cœur publié en français depuis 2019
+  annee_classiques: 2005        # publiés en français avant : classiques, hors vitrine
+  hausse_min_points: 5          # mécanique « en forte hausse » : +5 points de part dans le cœur
+  captures_ventes_pleines: 20   # captures de ventes pour un signal de 1 (échelle log ; record : 19)
+  indice_pic_plein: 250         # pic Google pour un signal de 1 (échelle log ; Dixit : 245)
+  demi_vie_prix_ans: 8          # un prix perd la moitié de son poids en 8 ans
+
+models:
+  ludique:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: "{{ 'external' if target.type == 'duckdb' else 'table' }}"
+      +schema: marts
+
+seeds:
+  ludique:
+    +schema: seeds
+    # Corrections lues par les collecteurs Python, pas par dbt
+    award_bgg_overrides: {+enabled: false}
+    trends_overrides: {+enabled: false}
+    trends_controls: {+enabled: false}
+    society_showcase:
+      +column_types: {jeu_id: bigint, en_vitrine_depuis: date}
+    epoques:
+      +column_types: {epoque_id: int, annee_debut: int, annee_fin: int}
+    periodes:
+      +column_types: {periode_id: int, annee_debut: int, annee_fin: int}
+    award_bgg_links:
+      +column_types: {bgg_id: double, name_sim: double}
+    bestseller_bgg_links:
+      +column_types: {bgg_id: double, name_sim: double}
+    bestseller_bgg_rejects:
+      +column_types: {bgg_id: bigint}

@@ -172,7 +172,7 @@ Ce sont des hypothèses, pas des conclusions. Le projet doit pouvoir les casser.
 | 2. Choix et profilage des données | Un rapport par source : volume, couverture, qualité, ce qu'elle rapporte | Fait : [palmarès](02_profilage_sources.md), [ventes et Google Trends](02b_profilage_ventes.md), [cercle élargi](02c_cercle_elargi.md) |
 | 3. Maquette du rapport BI | Les pages du rapport Power BI, dessinées avant d'être construites | Fait : [maquette](03_maquette_rapport.md) |
 | 4. Modèle de données | Schéma en étoile et dictionnaire des colonnes | Fait : [modèle](04_modele_donnees.md), [dictionnaire](04b_dictionnaire.md) |
-| 5. Construction | ELT (Databricks, PySpark, dbt), Parquet sur S3, mesures DAX, Power BI | À faire |
+| 5. Construction | ELT (Databricks, PySpark, dbt), Parquet sur S3, mesures DAX, Power BI | En cours : [ELT et scores](05_construction.md) faits en local ; Power BI et Databricks à venir |
 | 6. Restitution | README en français, publications Instagram et LinkedIn | À faire |
 
 ## 12. Questions encore ouvertes

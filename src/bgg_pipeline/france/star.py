@@ -210,6 +210,12 @@ def _french_names(inp: Inputs) -> pd.Series:
     return aw.combine_first(sa).combine_first(q).combine_first(ctrl)
 
 
+def _publishers(s: object) -> object:
+    """« B | A  | A » -> « A | B » ; vide -> nul."""
+    names = sorted({p.strip() for p in str(s).split(" | ") if p.strip()}) if isinstance(s, str) else []
+    return " | ".join(names) if names else None
+
+
 def dim_jeu(inp: Inputs) -> pd.DataFrame:
     g = inp.games.drop_duplicates("game_id").merge(inp.fr, on="game_id", how="left")
     mech = inp.links[inp.links["link_type"] == "mechanic"]
@@ -224,7 +230,7 @@ def dim_jeu(inp: Inputs) -> pd.DataFrame:
     # Une édition française datée plus de deux ans avant la sortie est une erreur de saisie BGG
     # (Zimbbos!, sorti en 2004 : édition française « en 223 ») : on l'ignore.
     fr_year = g["first_fr_year"].astype("Int64")
-    out["annee_edition_fr"] = fr_year.mask(fr_year < out["annee_sortie"] - MAX_EARLY_FR)
+    out["annee_edition_fr"] = fr_year.mask((fr_year < out["annee_sortie"] - MAX_EARLY_FR).fillna(False))
     out["annee_ref"] = out["annee_edition_fr"].fillna(out["annee_sortie"])
     out["delai_traduction_ans"] = out["annee_edition_fr"] - out["annee_sortie"]
     periodes = dim_periode().set_index("periode_id")["libelle"]
@@ -238,7 +244,7 @@ def dim_jeu(inp: Inputs) -> pd.DataFrame:
     out["est_temoin"] = out["jeu_id"].isin(controls)
     out["duree_min"] = g["playing_time"].where(g["playing_time"] > 0)
     out["duree_classe"] = pd.cut(
-        out["duree_min"], [0, 30, 60, np.inf], labels=["30 min ou moins", "31 à 60 min", "plus d'une heure"]
+        out["duree_min"], [0, 30, 60, np.inf], labels=["30 min ou moins", "31 à 60 min", "plus d’une heure"]
     ).astype("string")
     out["joueurs_min"] = g["min_players"].where(g["min_players"] > 0).astype("Int64")
     out["joueurs_max"] = g["max_players"].where(g["max_players"] > 0).astype("Int64")
@@ -250,7 +256,7 @@ def dim_jeu(inp: Inputs) -> pd.DataFrame:
     out["est_coop"] = out["jeu_id"].isin(mech.loc[mech["link_id"] == COOP, "game_id"])
     out["est_solo"] = out["jeu_id"].isin(mech.loc[mech["link_id"] == SOLO, "game_id"])
     out["nb_langues"] = g["n_languages"].astype("Int64")
-    out["editeurs_fr"] = g["fr_publishers"]
+    out["editeurs_fr"] = g["fr_publishers"].map(_publishers)
     out["url_bgg"] = "https://boardgamegeek.com/boardgame/" + out["jeu_id"].astype(str)
 
     unknown = {c: None for c in out.columns} | {
@@ -411,13 +417,13 @@ def fait_attention_jeu(inp: Inputs) -> pd.DataFrame:
 
 def ref_vitrine_society() -> pd.DataFrame:
     path = SEEDS / "society_showcase.csv"
-    df = (
-        pd.read_csv(path, comment="#", parse_dates=["en_vitrine_depuis"]) if path.exists() else pd.DataFrame()
-    )
+    df = pd.read_csv(path, comment="#") if path.exists() else pd.DataFrame()
     return pd.DataFrame(
         {
             "jeu_id": df.get("jeu_id", pd.Series(dtype="int64")).astype("int64"),
-            "en_vitrine_depuis": df.get("en_vitrine_depuis", pd.Series(dtype="datetime64[ns]")).dt.date,
+            "en_vitrine_depuis": pd.to_datetime(
+                df.get("en_vitrine_depuis", pd.Series(dtype="object"))
+            ).dt.date,
         }
     )
 

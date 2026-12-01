@@ -313,3 +313,71 @@ def test_star_checks_follow_the_dictionary():
     )
     failed = {(c.test, c.column): c.failures for c in checks if not c.ok}
     assert failed == {("unique", "prix_id"): 1, ("accepted_values", "pays"): 1}
+
+
+# ---------------------------------------------------------------------------- phase 5 : ELT
+def test_dbt_project_has_one_model_per_dictionary_table():
+    from bgg_pipeline.config import PROJECT_ROOT
+    from bgg_pipeline.france.star import load_schema
+
+    marts = PROJECT_ROOT / "dbt" / "models" / "marts"
+    assert {p.stem for p in marts.glob("*.sql")} == set(load_schema())
+
+
+def test_bronze_job_reads_every_landing_table():
+    import importlib.util
+
+    from bgg_pipeline.config import PROJECT_ROOT
+    from bgg_pipeline.france.landing import TABLES
+
+    spec = importlib.util.spec_from_file_location("bronze", PROJECT_ROOT / "spark" / "bronze_ingest.py")
+    bronze = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bronze)
+    assert bronze.TABLES == TABLES
+    assert bronze.source_path("s3://b/p/landing/", "bgg_jeux") == "s3://b/p/landing/bgg_jeux/"
+    assert bronze.target_table("ludique", "bgg_jeux") == "ludique.bronze.bgg_jeux"
+
+
+def test_prefix_known_flags_expansions_by_their_base_game():
+    from bgg_pipeline.france.landing import prefix_known
+
+    sales = pd.DataFrame(
+        {
+            "title": [
+                "Les Aventuriers du Rail",
+                "Les Aventuriers du Rail - Europe",
+                "Dune : Imperium",
+                "Trio",
+            ],
+            "kind": ["jeu", "jeu", "jeu", "jeu"],
+        }
+    )
+    assert prefix_known(sales).tolist() == [False, True, False, False]
+
+
+def test_parity_tolerates_rounding_but_not_missing_rows():
+    from bgg_pipeline.france.parity import compare
+
+    model = {"name": "t", "columns": [{"name": "k", "data_tests": ["unique"]}, {"name": "x"}]}
+    proto = pd.DataFrame({"k": [1, 2, 3], "x": [2.78, 1.0, None]})
+    same = compare("t", model, proto, pd.DataFrame({"k": [1, 2, 3], "x": [2.79, 1.0, None], "score": 1}))
+    assert same.ok
+    diff = compare("t", model, proto, pd.DataFrame({"k": [1, 2], "x": [2.78, 1.5]}))
+    assert not diff.ok and diff.missing_keys == 1 and diff.columns == {"x": 1}
+
+
+def test_empty_gold_tables_drops_the_null_row(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from bgg_pipeline.france.elt import empty_gold_tables
+
+    pq.write_table(
+        pa.table({"jeu_id": pa.array([None], pa.int64()), "d": pa.array([None], pa.date32())}),
+        tmp_path / "vide.parquet",
+    )
+    pq.write_table(pa.table({"jeu_id": [1]}), tmp_path / "plein.parquet")
+    assert empty_gold_tables(tmp_path) == ["vide"]
+    t = pq.read_table(tmp_path / "vide.parquet")
+    assert t.num_rows == 0 and t.schema.field("d").type == pa.date32()
+    assert pq.read_table(tmp_path / "plein.parquet").num_rows == 1

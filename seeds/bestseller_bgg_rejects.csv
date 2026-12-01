@@ -1,5 +1,3 @@
-# Liens « medium » à titre identique que la relecture écarte (règle : trusted_links dans bestsellers_profile.py).
-# À relire : ajouter une ligne pour écarter un lien, la supprimer pour l'accepter.
 title,bgg_id,note
 Tracks,2136,BGG propose Pachisi (an 400) : homonyme
 Camarades,28086,BGG propose Age of War : homonyme

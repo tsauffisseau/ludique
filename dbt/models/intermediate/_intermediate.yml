@@ -1,0 +1,46 @@
+version: 2
+
+# Tests de clés des étapes intermédiaires : un doublon ici (un titre rapproché deux fois,
+# un jeu avec deux noms) multiplierait des lignes dans les tables finales.
+
+models:
+  - name: int_prix_rapproches
+    description: Palmarès et jeu BGG rapproché ; fiable = rapprochement retenu.
+    columns:
+      - name: prix_entree_id
+        data_tests: [unique, not_null]
+  - name: int_ventes_rapprochees
+    description: Lignes du classement des ventes, jeu BGG si le lien est sûr, extensions repérées.
+  - name: int_editions_fr
+    description: Résumé des éditions d'un jeu (langues, première édition française, éditeurs).
+    columns:
+      - name: jeu_id
+        data_tests: [unique, not_null]
+  - name: int_noms_fr
+    description: Titre français d'un jeu, par ordre de priorité des sources.
+    columns:
+      - name: jeu_id
+        data_tests: [unique, not_null]
+  - name: int_jeux_retenus
+    columns:
+      - name: jeu_id
+        data_tests: [unique, not_null]
+  - name: int_jeux
+    columns:
+      - name: jeu_id
+        data_tests: [unique, not_null]
+  - name: int_mecaniques_tendance
+    description: Part de chaque mécanique dans le cœur, avant et depuis 2019.
+    columns:
+      - name: mecanique_id
+        data_tests: [unique, not_null]
+  - name: int_modernite_poids
+    description: Poids de chaque classe de critère dans le score de modernité (log du rapport des parts).
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments: {combination_of_columns: [critere, classe]}
+  - name: int_scores_jeu
+    description: Scores de modernité, de visibilité et de vitrine, et la raison affichée.
+    columns:
+      - name: jeu_id
+        data_tests: [unique, not_null]

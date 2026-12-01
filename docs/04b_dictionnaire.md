@@ -16,7 +16,7 @@
 | [`dim_prix`](#dim_prix) | un prix × une catégorie | 11 |
 | [`pont_jeu_mecanique`](#pont_jeu_mecanique) | un jeu × une mécanique | 108 288 |
 | [`pont_jeu_editeur`](#pont_jeu_editeur) | un jeu × un éditeur français | 14 687 |
-| [`fait_sortie_fr`](#fait_sortie_fr) | un jeu publié en français (sa première édition française) | 10 279 |
+| [`fait_sortie_fr`](#fait_sortie_fr) | un jeu publié en français (sa première édition française) | 10 298 |
 | [`fait_prix`](#fait_prix) | une citation d'un jeu à un prix une année (lauréat, nommé, recommandé) | 689 |
 | [`fait_ventes`](#fait_ventes) | une ligne d'un classement capturé (une date × un rang) | 1 592 |
 | [`fait_recherches`](#fait_recherches) | un jeu × un mois | 54 725 |
@@ -61,10 +61,10 @@ Un jeu de société, identifié par son identifiant BoardGameGeek. Réunit le ce
 | `nb_langues` | int | Nombre de langues dans lesquelles BGG recense une édition. | 99 % |  |
 | `editeurs_fr` | string | Éditeurs des éditions françaises, séparés par « | » (affichage ; l'analyse passe par pont_jeu_editeur). | 32 % |  |
 | `url_bgg` | string | Lien vers la fiche BGG. | 100 % |  |
-| `score_modernite` | double | Distance au profil des jeux qui percent depuis 2019, de 0 à 100 (définition en phase 3). | phase 5 |  |
-| `score_visibilite` | double | Le plus fort des signaux français (prix, ventes, recherches), de 0 à 100. | phase 5 |  |
-| `score_vitrine` | double | Combinaison de la modernité et de la visibilité, classiques connus exclus. | phase 5 |  |
-| `raison_vitrine` | string | Phrase affichée dans Society, par exemple « Jeu de l'époque actuelle : 20 minutes, coopératif » | phase 5 |  |
+| `score_modernite` | double | Ressemblance aux jeux qui percent depuis 2019 plutôt qu'à ceux d'avant, de 0 à 100 (50 = neutre). Somme des poids de ses critères (int_modernite_poids), passée dans une sigmoïde. Vide si moins de deux attributs connus. | phase 5 | dbt_utils.accepted_range |
+| `score_visibilite` | double | Le plus fort des trois signaux français, de 0 à 100 : prix (pondéré par le statut, le pays et l'ancienneté), captures de ventes et pic Google (échelle logarithmique). | phase 5 | dbt_utils.accepted_range |
+| `score_vitrine` | double | Moyenne géométrique de la modernité et de la visibilité. Seulement pour les jeux publiés en français depuis 2005 : avant, ce sont des classiques déjà connus. | phase 5 | dbt_utils.accepted_range |
+| `raison_vitrine` | string | Phrase affichée dans Society, par exemple « Jeu de l’époque actuelle : 20 minutes, coopératif, As d'Or 2021 ». Vide si le score de vitrine est nul. | phase 5 |  |
 
 ## dim_epoque
 

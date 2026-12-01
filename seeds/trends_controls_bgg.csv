@@ -1,4 +1,3 @@
-# Identifiant BGG des jeux témoins de Google Trends (seeds/trends_controls.csv), vérifié à la main.
 name,bgg_id,bgg_name
 La Bonne Paye,1797,Pay Day
 Mastermind,2392,Mastermind

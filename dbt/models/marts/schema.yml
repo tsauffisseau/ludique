@@ -1,9 +1,9 @@
-# Dictionnaire des données du schéma en étoile (phase 4).
+# Dictionnaire des données du schéma en étoile.
 #
-# Format dbt : ce fichier sera repris tel quel par le projet dbt en phase 5.
-# En attendant, le prototype pandas (src/bgg_pipeline/france/star.py) construit les tables,
-# vérifie qu'elles ont exactement ces colonnes et exécute ces tests sur la vraie donnée.
-# meta.phase: 5 = colonne prévue, calculée en phase 5 (absente du prototype).
+# Écrit en phase 4, exécuté par dbt depuis la phase 5 (`dbt build` lance ces tests).
+# Le prototype pandas de la phase 4 (src/bgg_pipeline/france/star.py) reste la référence de
+# parité : python -m bgg_pipeline.france.parity compare ses tables à celles de dbt.
+# meta.phase: 5 = colonne calculée par dbt seulement (absente du prototype).
 
 version: 2
 
@@ -88,7 +88,7 @@ models:
         description: Classe de durée.
         data_type: string
         data_tests:
-          - accepted_values: {arguments: {values: ["30 min ou moins", "31 à 60 min", "plus d'une heure"]}}
+          - accepted_values: {arguments: {values: ["30 min ou moins", "31 à 60 min", "plus d’une heure"]}}
       - name: joueurs_min
         description: Nombre minimum de joueurs.
         data_type: int
@@ -130,19 +130,32 @@ models:
         description: Lien vers la fiche BGG.
         data_type: string
       - name: score_modernite
-        description: Distance au profil des jeux qui percent depuis 2019, de 0 à 100 (définition en phase 3).
+        description: >
+          Ressemblance aux jeux qui percent depuis 2019 plutôt qu'à ceux d'avant, de 0 à 100
+          (50 = neutre). Somme des poids de ses critères (int_modernite_poids), passée dans
+          une sigmoïde. Vide si moins de deux attributs connus.
         data_type: double
         config: {meta: {phase: 5}}
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 100}}
       - name: score_visibilite
-        description: Le plus fort des signaux français (prix, ventes, recherches), de 0 à 100.
+        description: >
+          Le plus fort des trois signaux français, de 0 à 100 : prix (pondéré par le statut, le
+          pays et l'ancienneté), captures de ventes et pic Google (échelle logarithmique).
         data_type: double
         config: {meta: {phase: 5}}
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 100}}
       - name: score_vitrine
-        description: Combinaison de la modernité et de la visibilité, classiques connus exclus.
+        description: >
+          Moyenne géométrique de la modernité et de la visibilité. Seulement pour les jeux
+          publiés en français depuis 2005 : avant, ce sont des classiques déjà connus.
         data_type: double
         config: {meta: {phase: 5}}
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 100}}
       - name: raison_vitrine
-        description: "Phrase affichée dans Society, par exemple « Jeu de l'époque actuelle : 20 minutes, coopératif »"
+        description: "Phrase affichée dans Society, par exemple « Jeu de l’époque actuelle : 20 minutes, coopératif, As d'Or 2021 ». Vide si le score de vitrine est nul."
         data_type: string
         config: {meta: {phase: 5}}
 
