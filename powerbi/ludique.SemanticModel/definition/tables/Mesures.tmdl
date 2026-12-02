@@ -77,6 +77,18 @@ table Mesures
 		formatString: 0.0
 		displayFolder: Profil des jeux
 
+	/// Volume médian de la boîte, parmi les jeux entrés dans les meilleures ventes Philibert (depuis 2011). Une seule source, donc des époques comparables entre elles.
+	measure 'Volume de boîte médian (meilleures ventes)' =
+			CALCULATE([Volume de boîte médian], KEEPFILTERS(dim_jeu[est_vendu] = TRUE()))
+		formatString: 0.0
+		displayFolder: Profil des jeux
+
+	/// Boîtes de moins d'un litre, parmi les meilleures ventes dont la boîte est mesurée.
+	measure 'Part petites boîtes (meilleures ventes)' =
+			CALCULATE([Part petites boîtes], KEEPFILTERS(dim_jeu[est_vendu] = TRUE()))
+		formatString: 0%
+		displayFolder: Profil des jeux
+
 	measure 'Part 30 min ou moins' =
 			DIVIDE(
 			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[duree_classe] = "30 min ou moins")),
@@ -138,6 +150,15 @@ table Mesures
 	measure 'Part lancer et déplacer' =
 			DIVIDE(
 			    CALCULATE([Jeux], KEEPFILTERS(dim_mecanique[nom_bgg] = "Roll / Spin and Move")),
+			    [Jeux]
+			)
+		formatString: 0%
+		displayFolder: Profil des jeux
+
+	/// Part des jeux où l'on lance des dés, quel que soit l'usage.
+	measure 'Part avec dés' =
+			DIVIDE(
+			    CALCULATE([Jeux], KEEPFILTERS(dim_mecanique[nom_bgg] = "Dice Rolling")),
 			    [Jeux]
 			)
 		formatString: 0%

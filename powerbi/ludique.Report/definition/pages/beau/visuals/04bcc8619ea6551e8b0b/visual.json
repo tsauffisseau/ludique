@@ -3,10 +3,10 @@
   "name": "04bcc8619ea6551e8b0b",
   "position": {
     "x": 16,
-    "y": 456,
+    "y": 446,
     "z": 4000,
-    "width": 1248,
-    "height": 528,
+    "width": 780,
+    "height": 300,
     "tabOrder": 4000
   },
   "visual": {
@@ -38,13 +38,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fait_couverture"
+                      "Entity": "ref_palette_epoque"
                     }
                   },
                   "Property": "rang"
                 }
               },
-              "queryRef": "fait_couverture.rang",
+              "queryRef": "ref_palette_epoque.rang",
               "nativeQueryRef": "rang"
             }
           ]
@@ -59,27 +59,62 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Couverture"
+                  "Property": "Part de la palette"
                 }
               },
-              "queryRef": "Mesures.Couverture",
-              "nativeQueryRef": "Couverture"
+              "queryRef": "Mesures.Part de la palette",
+              "nativeQueryRef": "Part de la palette"
             }
           ]
         }
       }
     },
     "objects": {
-      "grid": [
+      "values": [
         {
           "properties": {
-            "imageHeight": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesures"
+                        }
+                      },
+                      "Property": "Couleur de palette"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesures"
+                        }
+                      },
+                      "Property": "Couleur de palette"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Mesures.Part de la palette"
           }
         }
       ],
@@ -118,7 +153,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le mur des couvertures'"
+                  "Value": "'La palette de chaque époque'"
                 }
               }
             }
@@ -138,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Les 25 jeux les plus visibles en France de chaque époque (classiques pour la première)'"
+                  "Value": "'Les six couleurs dominantes des 25 couvertures, de la plus présente à la moins présente'"
                 }
               }
             }
@@ -146,62 +181,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "231b92addc705fb1a3c1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "fait_couverture"
-              }
-            },
-            "Property": "est_choix_perso"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "fait_couverture",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "est_choix_perso"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "false"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

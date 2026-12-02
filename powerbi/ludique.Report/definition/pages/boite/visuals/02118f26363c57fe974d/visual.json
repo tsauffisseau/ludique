@@ -59,11 +59,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Part coopératifs"
+                  "Property": "Part avec dés"
                 }
               },
-              "queryRef": "Mesures.Part coopératifs",
-              "nativeQueryRef": "Part coopératifs"
+              "queryRef": "Mesures.Part avec dés",
+              "nativeQueryRef": "Part avec dés"
             }
           ]
         }
@@ -83,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ensemble contre le jeu'"
+                  "Value": "'Les dés'"
                 }
               }
             }
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des jeux coopératifs'"
+                  "Value": "'Part des jeux où l''on lance des dés'"
                 }
               }
             }

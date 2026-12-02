@@ -88,13 +88,25 @@ Il n'y a donc pas une date unique de rupture, mais deux zones : 2016-2018, puis 
 - Le prix est celui d'une seule enseigne.
 - Les époques d'avant 2015 n'apparaissent dans les captures qu'à travers leurs jeux qui se vendent encore : 54 jeux pour 2005-2014, et seulement 6 avant 2005.
 
+## La boîte : comparer sur une seule source
+
+Le cœur ne se compose pas de la même façon selon les époques. Avant 2011, il est fait presque entièrement de jeux primés (95 %), car le classement des ventes n'existe pas encore. Depuis 2015, les trois quarts sont des meilleures ventes. Or les meilleures ventes ont des boîtes plus petites que les jeux primés. Mesurée sur tout le cœur, la boîte rétrécit donc en partie parce que la source change.
+
+| Époque | Boîte médiane, primés | Boîte médiane, meilleures ventes | Meilleures ventes de moins d'un litre |
+|---|---|---|---|
+| Les jeux passerelles (2005-2014) | 5,0 L | 4,0 L | 22 % |
+| Les grosses boîtes (2015-2022) | 4,1 L | 3,5 L | 23 % |
+| Les beaux petits jeux (depuis 2023) | 3,4 L | 1,1 L | 45 % |
+
+La baisse existe dans les deux sources, mais c'est dans les meilleures ventes qu'elle est forte : ce que les gens achètent depuis 2023 tient dans une boîte trois fois plus petite. Le récit et le rapport comparent donc la boîte sur les meilleures ventes seules. La boîte est connue pour environ deux tiers des jeux.
+
 ## Une correction du score de visibilité
 
 Les recherches Google d'un nom ambigu comptaient dans la visibilité. « Fight » renvoyait aux jeux vidéo de combat, « A la carte » et « Linq » à autre chose. Depuis le 2026-12-01, seuls les noms non ambigus comptent. Un jeu comme Trio garde sa visibilité grâce à ses ventes et à ses prix.
 
 ## Le beau : la couleur des couvertures
 
-*Les boîtes ne sont pas devenues plus criardes : elles sont devenues plus claires.*
+*En bref : les couvertures sont plus claires depuis 2015, pas plus colorées. 2023 n'y change presque rien.*
 
 **L'échantillon.** 125 couvertures, 25 par époque, choisies par une règle et non par goût :
 - époques 2 à 5 : les 25 jeux les plus visibles en France (prix, ventes, recherches) ;
@@ -114,7 +126,7 @@ Les images viennent du catalogue Society quand le jeu y est, sinon de la vignett
 | Les grosses boîtes | 68 % | 80 | 48 % |
 | Les beaux petits jeux | 70 % | 74 | 40 % |
 
-**Ce qui tient.** Les boîtes gagnent environ 12 points de luminosité entre la vague allemande et aujourd'hui. L'intervalle à 90 % (bootstrap, 2 000 tirages) va de 0 à 19 points. Depuis 2015, un blanc cassé lumineux occupe environ 16 % de la surface des couvertures ; avant, le bleu nuit et le brun dominaient.
+**Ce qui tient.** Les boîtes gagnent environ 12 points de luminosité entre la vague allemande et aujourd'hui. L'intervalle à 90 % (bootstrap, 2 000 tirages) va de 0 à 19 points. Le saut a lieu en 2015 (58 % → 68 %) ; les beaux petits jeux n'ajoutent que 2 points, ce qui est dans le bruit. La couverture claire est donc un marqueur de l'après-2015, pas de l'époque actuelle seule. Depuis 2015, un blanc cassé lumineux occupe environ 16 % de la surface des couvertures ; avant, le bleu nuit et le brun dominaient.
 
 **Ce qui ne tient pas.** L'indice de couleur (Hasler et Süsstrunk) ne progresse pas de façon nette : les écarts entre époques restent dans le bruit, avec 25 jeux par époque. Le récit qui colle aux données : les jeux de grande surface étaient déjà très colorés, la vague allemande a éteint les couleurs, et elles reviennent depuis, sur des fonds plus clairs.
 

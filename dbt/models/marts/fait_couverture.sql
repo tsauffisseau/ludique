@@ -1,4 +1,4 @@
--- Une couverture mesurée par ligne : l'échantillon « L'ère du beau » (docs/06_analyses.md).
+-- Une couverture mesurée par ligne : l'échantillon de couvertures (docs/06_analyses.md).
 -- est_choix_perso : jeu ajouté à la main, à écarter des comparaisons entre époques.
 select
     jeu_id,

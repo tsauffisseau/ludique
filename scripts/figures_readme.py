@@ -60,8 +60,10 @@ def boite() -> None:
         select a.epoque_id, median(j.volume_boite_l) as litres
         from '{GOLD / 'fait_sortie_fr.parquet'}' s join '{GOLD / 'dim_jeu.parquet'}' j using (jeu_id)
         join '{GOLD / 'dim_annee.parquet'}' a on a.annee = s.annee
-        where j.dans_coeur and j.volume_boite_l is not null group by 1 order by 1
+        where j.est_vendu and a.epoque_id >= 3 and j.volume_boite_l is not null group by 1 order by 1
     """).df()
+    # Une seule source (les meilleures ventes Philibert, depuis 2011) : avant 2011 les jeux retenus
+    # sont surtout des primés, et comparer primés et meilleures ventes gonflerait l'écart.
     noms = dict(epoques())
     fig, ax = plt.subplots(figsize=(9, 4))
     etiquettes = [" ".join(noms[e].split()[:-1]) + "\n" + noms[e].split()[-1] for e in d.epoque_id]
@@ -72,8 +74,8 @@ def boite() -> None:
                 color=ENCRE, fontsize=12, fontweight="bold")
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
-    ax.set_title("La boîte a fondu : volume médian de la boîte, jeux choisis par le public",
-                 loc="left", color=ENCRE, fontsize=13)
+    ax.set_title("Volume médian de la boîte des meilleures ventes Philibert", loc="left", color=ENCRE,
+                 fontsize=13)
     fig.tight_layout()
     fig.savefig(OUT / "readme_boite.png", dpi=150)
 
@@ -92,11 +94,11 @@ def palettes() -> None:
             ax.barh(y, r.part, left=x, color=r.couleur, height=0.72, edgecolor=FOND, linewidth=2)
             x += r.part
         ax.text(-0.02, y, nom, ha="right", va="center", color=ENCRE, fontsize=11.5)
-        ax.text(x + 0.02, y, f"lumière {lum[e]:.0%}".replace("%", " %"), va="center", color=GRIS, fontsize=11)
-    ax.set_xlim(-0.42, 1.22)
+        ax.text(x + 0.02, y, f"luminosité {lum[e]:.0%}".replace("%", " %"), va="center", color=GRIS,
+                fontsize=11)
+    ax.set_xlim(-0.42, 1.26)
     ax.axis("off")
-    ax.set_title("L'ère du beau : la palette des 25 couvertures de chaque époque", loc="left",
-                 color=ENCRE, fontsize=13)
+    ax.set_title("Couleurs dominantes de 25 couvertures par époque", loc="left", color=ENCRE, fontsize=13)
     fig.tight_layout()
     fig.savefig(OUT / "readme_palettes.png", dpi=150)
 

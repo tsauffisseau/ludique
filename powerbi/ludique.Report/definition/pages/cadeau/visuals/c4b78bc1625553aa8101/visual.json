@@ -5,7 +5,7 @@
     "x": 16,
     "y": 120,
     "z": 2000,
-    "width": 820,
+    "width": 1248,
     "height": 290,
     "tabOrder": 2000
   },
@@ -20,14 +20,32 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_mois"
+                      "Entity": "dim_epoque"
                     }
                   },
-                  "Property": "mois"
+                  "Property": "nom"
                 }
               },
-              "queryRef": "dim_mois.mois",
-              "nativeQueryRef": "mois"
+              "queryRef": "dim_epoque.nom",
+              "nativeQueryRef": "nom"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_prix"
+                    }
+                  },
+                  "Property": "categorie"
+                }
+              },
+              "queryRef": "dim_prix.categorie",
+              "nativeQueryRef": "categorie"
             }
           ]
         },
@@ -41,11 +59,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Jeux par mois de pic"
+                  "Property": "Complexité médiane des primés"
                 }
               },
-              "queryRef": "Mesures.Jeux par mois de pic",
-              "nativeQueryRef": "Jeux par mois de pic"
+              "queryRef": "Mesures.Complexité médiane des primés",
+              "nativeQueryRef": "Complexité médiane des primés"
             }
           ]
         }
@@ -65,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le mois où l''on cherche le plus un jeu sur Google'"
+                  "Value": "'Le grand écart de l''As d''Or'"
                 }
               }
             }
@@ -85,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nombre de jeux dont l''intérêt culmine ce mois-là (1 = janvier, 12 = décembre)'"
+                  "Value": "'Complexité médiane des primés (1 simple, 5 expert), selon l''année du palmarès'"
                 }
               }
             }
@@ -93,5 +111,76 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e728056962f05ce89ea7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_prix"
+              }
+            },
+            "Property": "prix_id"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "dim_prix",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "prix_id"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'as_dor__jeu_de_l_annee'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'as_dor__initie'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'as_dor__expert'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

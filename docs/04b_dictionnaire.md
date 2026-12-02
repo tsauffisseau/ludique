@@ -121,7 +121,7 @@ Les cercles de chaque jeu publié en français. Un jeu primé et vendu a trois l
 
 ## fait_couverture
 
-Les couvertures mesurées pour « L'ère du beau » : 25 jeux par époque choisis par une règle (les plus visibles en France ; classiques pour l'époque 1), plus des choix perso à écarter des comparaisons. Image : catalogue Society, sinon vignette BoardGameGeek.
+Les couvertures mesurées : 25 jeux par époque choisis par une règle (les plus visibles en France ; classiques pour l'époque 1), plus des choix perso à écarter des comparaisons. Image : catalogue Society, sinon vignette BoardGameGeek.
 
 *Grain* : une couverture. *Sources* : couvertures Society et BoardGameGeek, mesurées par couvertures.py.
 

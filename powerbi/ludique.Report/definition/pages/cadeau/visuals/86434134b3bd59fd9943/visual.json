@@ -2,36 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
   "name": "86434134b3bd59fd9943",
   "position": {
-    "x": 16,
+    "x": 852,
     "y": 420,
     "z": 4000,
-    "width": 1248,
+    "width": 412,
     "height": 290,
     "tabOrder": 4000
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "card",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_annee"
-                    }
-                  },
-                  "Property": "annee"
-                }
-              },
-              "queryRef": "dim_annee.annee",
-              "nativeQueryRef": "annee"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -41,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Prix médian des meilleures ventes"
+                  "Property": "Part pics de Noël"
                 }
               },
-              "queryRef": "Mesures.Prix médian des meilleures ventes",
-              "nativeQueryRef": "Prix médian des meilleures ventes"
+              "queryRef": "Mesures.Part pics de Noël",
+              "nativeQueryRef": "Part pics de Noël"
             }
           ]
         }
@@ -65,27 +47,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Le prix d''un jeu qui se vend bien'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Prix public médian du classement des meilleures ventes, en euros 2025 (inflation corrigée). Peu de captures certaines années.'"
+                  "Value": "'Pics d''intérêt entre novembre et janvier'"
                 }
               }
             }
@@ -93,81 +55,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ec69c453e5615effb00f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_annee"
-              }
-            },
-            "Property": "annee"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "dim_annee",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "And": {
-                  "Left": {
-                    "Comparison": {
-                      "ComparisonKind": 2,
-                      "Left": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "t"
-                            }
-                          },
-                          "Property": "annee"
-                        }
-                      },
-                      "Right": {
-                        "Literal": {
-                          "Value": "2011L"
-                        }
-                      }
-                    }
-                  },
-                  "Right": {
-                    "Comparison": {
-                      "ComparisonKind": 4,
-                      "Left": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "t"
-                            }
-                          },
-                          "Property": "annee"
-                        }
-                      },
-                      "Right": {
-                        "Literal": {
-                          "Value": "2026L"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }
