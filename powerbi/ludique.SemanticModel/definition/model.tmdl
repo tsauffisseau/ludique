@@ -1,0 +1,33 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table dim_jeu
+ref table dim_segment
+ref table dim_cercle
+ref table pont_jeu_cercle
+ref table fait_couverture
+ref table ref_palette_epoque
+ref table dim_epoque
+ref table dim_annee
+ref table dim_periode
+ref table dim_mois
+ref table dim_mecanique
+ref table dim_editeur
+ref table dim_prix
+ref table pont_jeu_mecanique
+ref table pont_jeu_editeur
+ref table fait_sortie_fr
+ref table fait_prix
+ref table fait_ventes
+ref table fait_recherches
+ref table fait_attention_jeu
+ref table ref_vitrine_society
+ref table param_seuil_notes
+ref table 'Période A'
+ref table 'Période B'
+ref table Mesures

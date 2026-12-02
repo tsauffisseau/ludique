@@ -1,0 +1,63 @@
+# Bundle Databricks (Declarative Automation Bundle) : le job ELT de « Les époques du jeu de société ».
+#
+#   databricks bundle validate
+#   databricks bundle deploy -t dev --var landing_path=s3://<bucket>/ludique/landing --var warehouse_id=<id>
+#   databricks bundle run ludique_elt -t dev
+#
+# Tâche 1 (PySpark) : landing (S3 ou volume Unity Catalog) -> <catalogue>.bronze.*
+# Tâche 2 (dbt)     : bronze -> staging -> intermediate -> marts, avec les tests du dictionnaire.
+# Mode d'emploi complet, accès S3 compris : docs/05_construction.md.
+bundle:
+  name: ludique
+
+variables:
+  catalog:
+    description: Catalogue Unity Catalog qui reçoit bronze, staging, intermediate, seeds et marts.
+    default: ludique
+  landing_path:
+    description: Dossier de la zone d'atterrissage (s3://<bucket>/<prefix>/landing ou /Volumes/<catalogue>/landing/fichiers).
+  warehouse_id:
+    description: Identifiant du SQL warehouse (serverless) sur lequel dbt s'exécute.
+
+sync:
+  include:
+    - seeds/*.csv
+    - seeds/_seeds.yml
+
+resources:
+  jobs:
+    ludique_elt:
+      name: ludique-elt
+      tasks:
+        - task_key: bronze
+          environment_key: spark
+          spark_python_task:
+            python_file: ./spark/bronze_ingest.py
+            parameters: ["--source", "${var.landing_path}", "--catalog", "${var.catalog}"]
+
+        - task_key: dbt
+          depends_on: [{task_key: bronze}]
+          environment_key: dbt
+          dbt_task:
+            project_directory: ./dbt
+            warehouse_id: ${var.warehouse_id}
+            catalog: ${var.catalog}
+            schema: marts
+            commands:
+              - dbt deps
+              - dbt build
+
+      environments:
+        - environment_key: spark
+          spec:
+            client: "2"
+        - environment_key: dbt
+          spec:
+            client: "2"
+            dependencies:
+              - dbt-databricks>=1.10,<2
+
+targets:
+  dev:
+    mode: development
+    default: true

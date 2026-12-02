@@ -1,0 +1,690 @@
+award_entry_id,award,award_year,year_label,category_raw,category,status,title,designers,publishers,players,min_age,source
+1,as_dor,1988,1988,As d’Or (prix du public),autre,winner,Galaxia,Lionel Jacques,auto-édité,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+2,as_dor,1988,1988,As d’Or du Jeu Nouveau,autre,winner,Métamorphose,Jean-Marc Radigois,Jean Marc Jeux,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+3,as_dor,1988,1988,As d’Or du Jeu vidéo,autre,winner,Tecop,,,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+4,as_dor,1988,1988,As d’Or du jeu d’imagination,autre,winner,Tempête sur l'échiquier,"Pierre Cléquin, Bruno Faidutti",Ludodélire,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+5,as_dor,1988,1988,Super As d’Or,jeu_de_l_annee,winner,Super Gang,"Gérard Mathieu, Gérard Delfanti, Marcel Coucho",Ludodélire,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+6,as_dor,1989,1989,Mention spéciale,autre,winner,Cryptease,Gilles Chomel,,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+7,as_dor,1989,1989,As d’Or du Jeu Informatique,autre,winner,Explora II,,Infomedia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+8,as_dor,1989,1989,As d’Or du Jeu de Convivialité,autre,winner,Generic,,Play Bac,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+9,as_dor,1989,1989,As d’Or du Jeu de Stratégie,autre,winner,Gym-Jungle,Christian Pachis,autoédité,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+10,as_dor,1989,1989,Mention spéciale,autre,winner,Magibridge,,Fédération Française de Bridge,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+11,as_dor,1989,1989,As d’Or du Jeu D’aventure,autre,winner,Riviera Quest,Pascal Chinchilla,Riviera Quest,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+12,as_dor,1989,1989,As d’Or du Jeu de Lettres,autre,winner,Scribe Glass,M. Tanniou,autoédité,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+13,as_dor,1989,1989,As d’Or du Jeu de Simulation,autre,winner,Scénario,C. Vanick Mélikian,RN7 Production,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+14,as_dor,1989,1989,Super As d’Or,jeu_de_l_annee,winner,Abalone,Michel Lallet et Laurent Levi,Abalone,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+15,as_dor,1990,1990,As d’Or Espoir,autre,winner,Ex-Pion,Jean-Pierre Cassoli,,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+16,as_dor,1990,1990,As d’Or Du Jeu De Société,autre,winner,Fragrances,Véronique Debroise,Sentosphère,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+17,as_dor,1990,1990,As d’Or Du Jeu De Stratégie,autre,winner,Fully,Robert Sodini,Sandoa,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+18,as_dor,1990,1990,As d’Or Jeu De Lettres,autre,winner,Takemo,Yves Lesclavec,Editac,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+19,as_dor,1990,1990,As d’Or Espoir,autre,winner,Territoire,Roger Cohen,,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+20,as_dor,1990,1990,As d’Or Du Jeu Informatique,autre,winner,Tower of Babel,Pete Cooke,MicroProse,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+21,as_dor,1990,1990,As d’Or Du Jeu Junior,enfant,winner,Kami,Jacques Couvrat,Indice,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+22,as_dor,1990,1990,Super As d’Or,jeu_de_l_annee,winner,Toutankhamon,Stefanie Rohner et Christian Wolf,Jumbo,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+23,as_dor,1992,1992,As d’Or Jeu De Société Interactif,autre,winner,Atmosfear,Brett Clements,Habourdin International,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+24,as_dor,1992,1992,As d’Or Jeu De Stratégie,autre,winner,Connexion (Connex'Oh),Sébastien Sjoholm,Edigames,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+25,as_dor,1992,1992,As d’Or Jeu De Société,autre,winner,Dreams,Société Tendem,Schmidt,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+26,as_dor,1992,1992,As d’Or Joker,autre,winner,La Spirale du Fou,Alain Maynard,,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+27,as_dor,1992,1992,As d’Or Joker,autre,winner,Le Patzam,Jean Georges,,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+28,as_dor,1992,1992,As d’Or Jeu De Lettres,autre,winner,Motspeed,Pierre Daniel,Pierrick Pebel,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+29,as_dor,1992,1992,As d’Or Jeu Junior (13-17 ans),enfant,winner,Droids,Dominique Ehrhard,Eurogames,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+30,as_dor,1992,1992,As d’Or Jeu Benjamin (4-7 ans),enfant,winner,L'Anniversaire des Triplés,Nicole Lambert et Frédéric Réverend (équipes des Jeux Nathan),Jeux Nathan,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+31,as_dor,1992,1992,As d’Or Jeu Cadet (8-12 ans),enfant,winner,Le Paresseux,Dominique Tellier,Eurogames,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+32,as_dor,1992,1992,Super As d’Or,jeu_de_l_annee,winner,Quarto!,Blaise Muller,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+33,as_dor,1993,1993,As d’Or Jeu De Société,autre,winner,Ces années-là…,Richard Borg,MB,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+34,as_dor,1993,1993,As d’Or Jeu De Simulation,autre,winner,Dune,Avalon Hill,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+35,as_dor,1993,1993,As d’Or Jeu De Stratégie,autre,winner,Gymkhana,Tom McNamara,Sentosphère,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+36,as_dor,1993,1993,As d’Or De Convivialité,autre,winner,La course aux Initiales,Gordon Barlow Design,Habourdin International,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+37,as_dor,1993,1993,As d’Or Jeu De Lettres,autre,winner,Le Lauréat,Dominique de Saint-Léger,Delphis,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+38,as_dor,1993,1993,As d’Or Jeu Benjamin (4-7 ans),enfant,winner,Iceberg,Gilbert Lévy,Jeux Nathan,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+39,as_dor,1993,1993,As d’Or Jeu Cadet,enfant,winner,Montgolfière,Dominique Ehrhard,Eurogames,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+40,as_dor,1993,1993,As d’Or Jeu Junior,enfant,winner,Showtime,Jeffrey D. Breslow et Howard J. Morrison,Kenner-Parker,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+41,as_dor,1993,1993,Super As d’Or,jeu_de_l_annee,winner,S.O.S. Plombier,John LaBelle,Habourdin International (réédité par Tactic),,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+42,as_dor,1994,1994,As d’Or Jeu De Convivialité,autre,winner,A Vos Marques,Pascal Thoniel et Pierre Bellet,Jeux Nathan,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+43,as_dor,1994,1994,As d’Or Jeu De Simulation,autre,winner,Barbe Noire,Richard Berg,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+44,as_dor,1994,1994,As d’Or Jeu De Stratégie,autre,winner,Breakout,Wolfgang Riedesser,Habourdin,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+45,as_dor,1994,1994,As d’Or Jeu de Société,autre,winner,Terrain Vague,"Franck Parcabe, Roland Scaron",Ludodelire,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+46,as_dor,1994,1994,As d’Or Jeu Benjamin (4-7 ans),enfant,winner,Le Jeu des Chaises Musicales,Anthony J. Vadaz,Habourdin,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+47,as_dor,1994,1994,As d’Or Jeu Junior,enfant,winner,Leader Foot,Christian Delcourt et Philippe Delcourt,L.D.F. Sport,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+48,as_dor,1994,1994,As d’Or Jeu Benjamin (4-7 ans),enfant,winner,Petits Pieds… Partez !,Corinne Biegeleisen et Rachel Penguin,Jeux Nathan,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+49,as_dor,1994,1994,Super As d’Or,jeu_de_l_annee,winner,Pusher,Werner Falkhof,Peri,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+50,as_dor,1995,1995,As d’Or Jeu de Stratégie,autre,winner,Arcanor,Michaël Aguilar,Grand V,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+51,as_dor,1995,1995,As d’Or Jeu de Société,autre,winner,Bermude,Franck Mannoury,Mannoury Algo,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+52,as_dor,1995,1995,As d’Or Jeu de Lettres et de Connaissances,autre,winner,Category,Spartaco Albertarelli,Editrice Giochi,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+53,as_dor,1995,1995,As d’Or Jeu de Dés,autre,winner,Perudo,Richard Borg,Kenner Parker,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+54,as_dor,1995,1995,As d’Or Jeu de Stratégie,autre,winner,Quixo,Thierry Chapeau,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+55,as_dor,1995,1995,As d’Or Jeu de Convivialité,autre,winner,Soirée de Meurtre,Pentalpha Games Corp,Jeux Spear,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+56,as_dor,1995,1995,As d’Or de l’Innovation,autre,winner,Tribalance,Michael Sohre,Theta,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+57,as_dor,1995,1995,As d’Or Jeu Junior,enfant,winner,Charade Puzzle,Don Scott Associates,MB,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+58,as_dor,1995,1995,As d’Or Jeu Cadet,enfant,winner,Spirou et les Champignons Géants,"Philippe des Pallières, Patrice Pillet, avec le concours de Los Rodriguez",Jeux Nathan,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+59,as_dor,1995,1995,Super As d’Or,jeu_de_l_annee,winner,Condottiere,Dominique Ehrhard,"Jeux Descartes, Eurogames",,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+60,as_dor,1996,1996,As d’Or Jeu de Stratégie,autre,winner,Avalam Bitaka,Philippe Deweys,Fils Fils International,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+61,as_dor,1996,1996,As d’Or Convivialité,autre,winner,Kaléidos,Spartaco Albertarelli,Editrice Giochi,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+62,as_dor,1996,1996,As d’Or Jeu Tactique,autre,winner,K’dor,José Mellina,PBM,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+63,as_dor,1996,1996,As d’Or Jeu de Lettres et de Connaissances,autre,winner,Topword,Elliot Rudell,Hasbro,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+64,as_dor,1996,1996,As d’Or Jeu de Société,autre,winner,Triolet,José Mellina,PBM,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+65,as_dor,1996,1996,As d’Or Jeu Cadet,enfant,winner,Obélix Contre Hattack,Dominique Tellier,Jeux Nathan,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+66,as_dor,1996,1996,As d’Or Jeu Junior,enfant,winner,Power,Monte B. Young,Mattel et Jeux Spear,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+67,as_dor,1996,1996,Super As d’Or,jeu_de_l_annee,winner,Magic : L'Assemblée,Richard Garfield,Wizards of the Coast,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+68,as_dor,1997,1997,As d’Or Jeu de Convivialité,autre,winner,Elixir,"Sylvie Barc (Sylvie Rodriguez), Frédéric Leygonie et Jean-Charles Rodriguez",Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+69,as_dor,1997,1997,As d’Or Jeu de Vocabulaire,autre,winner,Enigmo,Haim Shafir,Jeux Nathan,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+70,as_dor,1997,1997,As d’Or Simulation,autre,winner,Méditerranée,Dominique Ehrhard,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+71,as_dor,1997,1997,As d’Or Jeu de Cartes à Collectionner,autre,winner,Netrunner,Richard Garfield,Wizards of the Coast,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+72,as_dor,1997,1997,As d’Or Jeu de Lettres,autre,winner,Rummikub Lettres,Hasbro France,Hasbro France,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+73,as_dor,1997,1997,As d’Or Jeu de Stratégie,autre,winner,"Zen, L’initié",Claude Soucie,Dj Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+74,as_dor,1997,1997,As d’Or Jeu Cadet,enfant,winner,Bataclan,,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+75,as_dor,1997,1997,As d’Or Jeu Benjamin (4-7 ans),enfant,winner,Batik,Kris Burm,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+76,as_dor,1997,1997,As d’Or Jeu Junior,enfant,winner,Speed,Reinhard Staupe et Adlung-Spiele,Fils Fils International,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+77,as_dor,1997,1997,Super As d’Or,jeu_de_l_annee,winner,Gang of Four,Lee Yih,Dargaud (réédité par Days of Wonder),,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+78,as_dor,1998,1998,As d’Or de la Décennie,autre,winner,Abalone,Michel Lallet et Laurent Lévi,Abalone,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+79,as_dor,1998,1998,As d’Or Jeu de Stratégie,autre,winner,Crescendo,Claude Jonette,J.P. Filsfils,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+80,as_dor,1998,1998,As d’Or Jeu de Convivialité,autre,winner,Planet Genius,Gilles Monnet,Spot Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+81,as_dor,1998,1998,As d’Or Jeu Familial,autre,winner,Tic Tac Boum,Juan Rodriguez et Sylvie Barc (Sylvie Rodriguez),Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+82,as_dor,1998,1998,As d’Or Jeu Junior,enfant,winner,Le Défi du Sphinx,Richard Bourrelly,Ludotech SARL,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+83,as_dor,1998,1998,Super As d’Or,jeu_de_l_annee,winner,Zatre,Manfred Schüling,Perner Publishing Group AG,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+84,as_dor,1999,1999,As d’Or Jeu Convivialité,autre,winner,Bunker Poker,Philippe Aucagos,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+85,as_dor,1999,1999,As d’Or Jeu Familial,autre,winner,Patamania,Agnès Quintin et Véronique Debroise,Sentosphère,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+86,as_dor,1999,1999,As d’Or Jeu Tactique,autre,winner,Ying Yang,Claude Jonette,J.P. Filsfils,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+87,as_dor,1999,1999,As d’Or Jeu Junior,enfant,winner,Fits,"Charle B. Phillips, Ronald Wiecek",Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+88,as_dor,1999,1999,Super As d’Or,jeu_de_l_annee,winner,La Route des Epices,Véronique Debroise avec la collaboration de Victor Lucas,Sentosphère,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+89,as_dor,2000,2000,As d’Or Du Jeu Familial,autre,winner,Dérive,Catherine et Olivier Gibaud,Couleur Voyelles,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+90,as_dor,2000,2000,As d’Or Du Jeu De Réflexion,autre,winner,Jeu de Lices,Christian Galzin,A.E.M.T,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+91,as_dor,2000,2000,As d’Or Du Jeu De Stratégie,autre,winner,"Vinci, apogée et déclin des civilisations",Philippe Keyaerts,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+92,as_dor,2000,2000,As d’Or Du Jeu Junior,enfant,winner,Trap surprise,Sébastien Sjoholm,Edigames,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+93,as_dor,2000,2000,Super As d’Or,jeu_de_l_annee,winner,Kahuna,Günter Cornett,Tilsit Editions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+94,as_dor,2001,2001,As d’Or Du Jeu Tactique,autre,winner,Cartagena,Leo Colovini,Venice Connection,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+95,as_dor,2001,2001,As d’Or Du Jeu De Cartes,autre,winner,Conquistador,Victor Lucas,Sentosphère,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+96,as_dor,2001,2001,As d’Or Du Jeu De Stratégie,autre,winner,Jericho,Jean-Louis Roubira,Startis,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+97,as_dor,2001,2001,As d’Or Du Jeu Familial,autre,winner,Les Dragons du Mékong,Roberto Fraga,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+98,as_dor,2001,2001,As d’Or Du Jeu De Pions,autre,winner,Quits,Loris Immordino,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+99,as_dor,2001,2001,As d’Or Du Jeu Junior,enfant,winner,Croques-Carottes,David Kremer,Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+100,as_dor,2001,2001,Super As d’Or,jeu_de_l_annee,winner,Blokus,Bernard Tavitian,Sekkoïa,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+101,as_dor,2002,2002,As d’Or Du Jeu De Cartes,autre,winner,Collection Particulière,Véronique Debroise et Michel Deprade,Sentosphère,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+102,as_dor,2002,2002,As d’Or Du Jeu De Lettres,autre,winner,Composio,Jean Fin,TF1 Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+103,as_dor,2002,2002,As d’Or Du Jeu D’ambiance,autre,winner,Hitstory,Denis Bulot et Jérôme Dutel,BD2 Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+104,as_dor,2002,2002,As d’Or Du Jeu D’animation,autre,winner,Les Loups-Garous de Thiercelieux,Philippe des Pallières et Hervé Marly,Lui-même,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+105,as_dor,2002,2002,As d’Or Du Jeu Tactique,autre,winner,Shendao,Valéry Fourcade,La Mèche Rebelle,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+106,as_dor,2002,2002,As d’Or Du Jeu Familial,autre,winner,Tic Tac Troll,Klaus Zoch,Gigamic et Zoch,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+107,as_dor,2002,2002,As d’Or Du Jeu De Simulation,autre,winner,XIII le Complot,Pascal Bernard,Week End Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+108,as_dor,2002,2002,As d’Or Du Jeu Enfant,enfant,winner,Pique Plume,Klaus Zoch,Gigamic et Zoch,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+109,as_dor,2002,2002,Super As d’Or,jeu_de_l_annee,winner,Bakari,Bar David Licencing,Tactic France,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+110,as_dor,2003,2003,As d’Or,as_dor_2003_2005,winner,Alhambra,Dirk Henn,Tilsit Editions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+111,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,Comme des Mouches,Philippe des Pallières,Lui-même,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+112,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,Crazy Circus,Dominique Ehrhard,Foxmind Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+113,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,Délir'phone,Agnès de Lestrade et Emmanuel de Lestrade,"Week End Games, Ravensburger",,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+114,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,La Città,Gerd Fenchel,Tilsit Editions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+115,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,La Vache Amoureuse,Yves Renou,Paille éditions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+116,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,Le Collier de la Reine,Bruno Cathala et Bruno Faidutti,Days of Wonder,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+117,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,Mare Nostrum,Serge Laget,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+118,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,Meli Melo,Jacques Zeimet,Gigamic / Zoch,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+119,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,Plouf Plouf Grenouille,Steffen Schulz,Tilsit Editions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+120,as_dor,2003,2003,As d'Or,as_dor_2003_2005,nominee,Unanimo,"Theo Coster, Ora Coster",Cocktail Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+121,as_dor,2003,2003,Jeu de l’année,jeu_de_l_annee,winner,La Guerre des moutons,Philippe des Pallières,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+122,as_dor,2003,2003,Jeu de l'année,jeu_de_l_annee,nominee,Evo,Philippe Keyaerts,Eurogames,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+123,as_dor,2003,2003,Jeu de l'année,jeu_de_l_annee,nominee,Les Loups-garous de Thiercelieux,Philippe des Pallières et Hervé Marly,Lui-même,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+124,as_dor,2003,2003,Jeu de l'année,jeu_de_l_annee,nominee,Medina,Stefan Dorra,Hans im Glück,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+125,as_dor,2003,2003,Jeu de l'année,jeu_de_l_annee,nominee,Mexica,Michael Kiesling et Wolfgang Kramer,Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+126,as_dor,2003,2003,Jeu de l'année,jeu_de_l_annee,nominee,San Marco,Alan R. Moon et Aaron Weissblum,Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+127,as_dor,2004,2004/2005,As d’Or,as_dor_2003_2005,winner,Les Aventuriers du Rail,Alan R. Moon,Days of Wonder,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+128,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,Atlas & Zeus,Bruno Cathala,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+129,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,Coyote,Spartaco Albertarelli,Tilsit Editions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+130,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,Diam,Alain Couchot et Bernard Klein,Ferti,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+131,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,Habana Taxi,Dominique Ehrhard,Erudia jeux,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+132,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,L'Escalier Hanté,Michelle Schannen,Drei Magier,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+133,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,Maka Bana,François Haffner,Tilsit Editions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+134,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,O zoo le mio,Corné van Moorsel,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+135,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,Shazamm !,François Bruel et Philippe des Pallières,Lui-même,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+136,as_dor,2004,2004/2005,As d'Or,as_dor_2003_2005,nominee,Yinsh,Kris Burm,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+137,as_dor,2004,2004,Jeu de l’année,jeu_de_l_annee,winner,Squad Seven,Roberto Fraga,TF1 Games/Fox Mind Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+138,as_dor,2004,2004,Jeu de l'année,jeu_de_l_annee,nominee,Composio,Jean Fin,TF1 Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+139,as_dor,2004,2004,Jeu de l'année,jeu_de_l_annee,nominee,Crazy Circus,Dominique Ehrhard,Fox Mind Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+140,as_dor,2004,2004,Jeu de l'année,jeu_de_l_annee,nominee,Gobblet,Thierry Denoual,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+141,as_dor,2004,2004,Jeu de l'année,jeu_de_l_annee,nominee,Le Collier de la Reine,Bruno Cathala et Bruno Faidutti,Days of Wonder,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+142,as_dor,2004,2004,Jeu de l'année,jeu_de_l_annee,nominee,Mare Nostrum,Serge Laget,Jeux Descartes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+143,as_dor,2004,2004,Jeu de l'année,jeu_de_l_annee,nominee,Serengeti,Michael Schacht,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+144,as_dor,2005,2005,Jeu de l’année,jeu_de_l_annee,winner,Les Aventuriers du Rail,Alan R. Moon,Days of Wonder,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+145,as_dor,2006,2006,As d’Or – Jeu de l’année Enfant,enfant,winner,Splash attack,Thierry Chapeau,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+146,as_dor,2006,2006,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Time’s Up !,Peter Sarrett,"Repos Production, R&R Games et Asmodée",,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+147,as_dor,2006,2006,non précisée,non_precisee,nominee,Akaba,Guido Hoffmann,Haba,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+148,as_dor,2006,2006,non précisée,non_precisee,nominee,Bug Bluff,Jacques Zeimet,"Drei Magier, Schmidt",,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+149,as_dor,2006,2006,non précisée,non_precisee,nominee,Diaballik,Philippe Lefrançois,Territoires d'Outre-Mondes,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+150,as_dor,2006,2006,non précisée,non_precisee,nominee,Dungeon Twister,Christophe Boelinger,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+151,as_dor,2006,2006,non précisée,non_precisee,nominee,Les Chevaliers de la Table Ronde,Serge Laget et Bruno Cathala,Days of Wonder,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+152,as_dor,2006,2006,non précisée,non_precisee,nominee,Manilla,Franz-Benno Delonge,"Zoch, Gigamic",,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+153,as_dor,2006,2006,non précisée,non_precisee,nominee,No merci,Thorsten Gimmler,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+154,as_dor,2006,2006,non précisée,non_precisee,nominee,Puerto Rico,Andreas Seyfarth,Tilsit Editions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+155,as_dor,2007,2007,As d’Or – Jeu de l’année Enfant,enfant,winner,La Nuit des Magiciens,Jens-Peter Schliemann et Kirsten Becker,Drei Magier Spiele et Oya,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+156,as_dor,2007,2007,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Du Balai !,Bruno Cathala et Serge Laget,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+157,as_dor,2007,2007,non précisée,non_precisee,nominee,Ca$h'n Gun$,Ludovic Maublanc,Repos Production,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+158,as_dor,2007,2007,non précisée,non_precisee,nominee,Caylus,William Attia,Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+159,as_dor,2007,2007,non précisée,non_precisee,nominee,Fight!,James Ernest,Eclipse vis Comica,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+160,as_dor,2007,2007,non précisée,non_precisee,nominee,La Course des Tortues,Reiner Knizia,Winning Move France,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+161,as_dor,2007,2007,non précisée,non_precisee,nominee,La Traversée du désert,Reiner Knizia,Ubik,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+162,as_dor,2007,2007,non précisée,non_precisee,nominee,Objets Trouvés,Philippe des Pallières,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+163,as_dor,2007,2007,non précisée,non_precisee,nominee,Siam,Didier Dhorbait,Ferti,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+164,as_dor,2007,2007,non précisée,non_precisee,nominee,Vitrail,Dominique Bodin,Cocktail Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+165,as_dor,2008,2008,As d’Or – Jeu de l’année Enfant,enfant,winner,Les Chevaliers de la Tour,Christian Tiggemann,Haba,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+166,as_dor,2008,2008,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Marrakech,Dominique Ehrhard,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+167,as_dor,2008,2008,non précisée,non_precisee,nominee,Exxit,Vincent Everaert,Jactalea,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+168,as_dor,2008,2008,non précisée,non_precisee,nominee,Kiproko,Claude Weber,Cocktail Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+169,as_dor,2008,2008,non précisée,non_precisee,nominee,Les Piliers de la Terre,Michael Rieneck et Stefan Stadler,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+170,as_dor,2008,2008,non précisée,non_precisee,nominee,Les Pêcheurs de Trésors,Reiner Knizia,Schmidt,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+171,as_dor,2008,2008,non précisée,non_precisee,nominee,Mr. Jack,Bruno Cathala et Ludovic Maublanc,Hurrican Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+172,as_dor,2008,2008,non précisée,non_precisee,nominee,Petits meurtres et faits divers,Hervé Marly,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+173,as_dor,2008,2008,non précisée,non_precisee,nominee,Yspahan,Sébastien Pauchon,Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+174,as_dor,2008,2008,Prix spécial du jury,prix_du_jury,winner,Les Princes de Florence,Wolfgang Kramer et Richard Ulrich,Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+175,as_dor,2009,2009,As d’Or – Jeu de l’année Enfant,enfant,winner,Château Roquefort,Jens-Peter Schliemann et Bernhard Weber,Zoch et Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+176,as_dor,2009,2009,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Dixit,Jean-Louis Roubira,Libellud,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+177,as_dor,2009,2009,non précisée,non_precisee,nominee,Beppo,"Arthur Drescher, Peter Schackert, Klaus Zoch",Oberschwäbische Magnetspiel et Huch & Friends,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+178,as_dor,2009,2009,non précisée,non_precisee,nominee,Dominion,Donald X. Vaccarino,Filosophia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+179,as_dor,2009,2009,non précisée,non_precisee,nominee,Jamaica,"Malcolm Braff, Bruno Cathala et Sébastien Pauchon",GameWorks,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+180,as_dor,2009,2009,non précisée,non_precisee,nominee,Kaleidos,"Angelo Lucca, Spartacco Albertarelli, Elena Prette et Marianna Fulvi",Cocktail Games et Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+181,as_dor,2009,2009,non précisée,non_precisee,nominee,Mow,Bruno Cathala,Hurrican,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+182,as_dor,2009,2009,non précisée,non_precisee,nominee,Pandemic,Matt Leacock,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+183,as_dor,2009,2009,non précisée,non_precisee,nominee,Tzaar,Kris Burm,Don & Co,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+184,as_dor,2009,2009,Prix du jury,prix_du_jury,winner,Agricola,Uwe Rosenberg,Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+185,as_dor,2010,2010,As d’Or – Jeu de l’année Enfant,enfant,winner,Cache Moutons,Frédéric Moyersoen,Zoch et Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+186,as_dor,2010,2010,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Identik,William P. Jacobson et Amanda A. Kohout,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+187,as_dor,2010,2010,non précisée,non_precisee,nominee,A dos de Chameau !,Hajo Bücken,HABA,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+188,as_dor,2010,2010,non précisée,non_precisee,nominee,Battlestar Galactica,Corey Koniecska,Fantasy Flight Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+189,as_dor,2010,2010,non précisée,non_precisee,nominee,Endeavor,Carl de Visser et Jarratt Gray,Z-Man Games et Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+190,as_dor,2010,2010,non précisée,non_precisee,nominee,Le Havre,Uwe Rosenberg,Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+191,as_dor,2010,2010,non précisée,non_precisee,nominee,Linq,Erik Nielsen et Andrea Meyer,KOSMOS,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+192,as_dor,2010,2010,non précisée,non_precisee,nominee,Piou-Piou,Thierry Chapeau,Djeco,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+193,as_dor,2010,2010,non précisée,non_precisee,nominee,Shadow Hunters,Yasukata Ikeda,Matagot,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+194,as_dor,2010,2010,non précisée,non_precisee,nominee,Tobago,Bruce Allen,Zoch Zum Spiel,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+195,as_dor,2010,2010,Prix du jury,prix_du_jury,winner,Small World,Philippe Keyaerts,Days of Wonder,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+196,as_dor,2011,2011,As d’Or – Jeu de l’année Enfant,enfant,winner,SOS Octopus,Oliver Igelhaut,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+197,as_dor,2011,2011,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Skull & Roses,Hervé Marly,Lui-même,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+198,as_dor,2011,2011,non précisée,non_precisee,nominee,Cyclades,Bruno Cathala et Ludovic Maublanc,Matagot,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+199,as_dor,2011,2011,non précisée,non_precisee,nominee,Djam,William Attia,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+200,as_dor,2011,2011,non précisée,non_precisee,nominee,Fresko,Marco Ruskowski et Marcel Süßelbeck,Queen Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+201,as_dor,2011,2011,non précisée,non_precisee,nominee,Qwirkle,Susan McKinley Ross,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+202,as_dor,2011,2011,non précisée,non_precisee,nominee,Razzo Raketo,Steffen Bogen,Selecta Spiel,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+203,as_dor,2011,2011,non précisée,non_precisee,nominee,Troyes,"Sébastien Dujardin, Xavier Georges et Alain Orban",Pearl Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+204,as_dor,2011,2011,non précisée,non_precisee,nominee,Water Lily,Dominique Ehrhard,GameWorks,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+205,as_dor,2011,2011,Prix du jury,prix_du_jury,winner,7 Wonders,Antoine Bauza,Repos Production,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+206,as_dor,2012,2012,Grand Prix,autre,winner,Olympos,Philippe Keyaerts,Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+207,as_dor,2012,2012,As d’Or – Jeu de l’année Enfant,enfant,winner,Rick le géant,Marco Teubner,Haba,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+208,as_dor,2012,2012,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Takenoko,Antoine Bauza,Bombyx et Matagot,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+209,as_dor,2012,2012,non précisée,non_precisee,nominee,Cubulus,Sylvain Ménager,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+210,as_dor,2012,2012,non précisée,non_precisee,nominee,Fame Us,Christophe Hermier,Moonster Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+211,as_dor,2012,2012,non précisée,non_precisee,nominee,King of Tokyo,Richard Garfield,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+212,as_dor,2012,2012,non précisée,non_precisee,nominee,Les Châteaux de Bourgogne,Stefan Feld,Alea et Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+213,as_dor,2012,2012,non précisée,non_precisee,nominee,Les Demeures de l'Epouvante,Corey Konieczka,Edge et Fantasy Flight Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+214,as_dor,2012,2012,non précisée,non_precisee,nominee,Pirates !,Alain Rivollet,Djeco,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+215,as_dor,2012,2012,non précisée,non_precisee,nominee,Pyramide d'Animaux la Grande Aventure,Klaus Miltenberger,Haba,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+216,as_dor,2012,2012,non précisée,non_precisee,nominee,Sandwich,Christophe Raimbault,Le Joueur,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+217,as_dor,2012,2012,non précisée,non_precisee,nominee,Tournay,"Sébastien Dujardin, Xavier Georges et Alain Orban",Pearl Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+218,as_dor,2012,2012,Prix du jury,prix_du_jury,winner,Sherlock Holmes Détective Conseil,Suzanne Goldberg,Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+219,as_dor,2013,2013,Grand Prix,autre,winner,Myrmes,Yoann Levet,Ystari,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+220,as_dor,2013,2013,As d’Or – Jeu de l’année Enfant,enfant,winner,Tino Topini,Karim Helting,Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+221,as_dor,2013,2013,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Andor,Michael Menzel,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+222,as_dor,2013,2013,non précisée,non_precisee,nominee,CardLine Animaux,Frédéric Henry,Bombyx & Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+223,as_dor,2013,2013,non précisée,non_precisee,nominee,Croc,Dave Shalker,Bombyx,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+224,as_dor,2013,2013,non précisée,non_precisee,nominee,Indigo,Reiner Knizia,Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+225,as_dor,2013,2013,non précisée,non_precisee,nominee,Merlin Zinzin,Annick Lobet,Fragames & Blackrock Edition,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+226,as_dor,2013,2013,non précisée,non_precisee,nominee,Mito,Emily et Lukas Brand,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+227,as_dor,2013,2013,non précisée,non_precisee,nominee,Seasons,Régis Bonnessée,Libellud,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+228,as_dor,2013,2013,non précisée,non_precisee,nominee,Strike,Dieter Nüssle,Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+229,as_dor,2013,2013,non précisée,non_precisee,nominee,Zombicide,"Jean-Baptiste Lullien, Nicolas Raoult et Raphaël Guiton","Guillotine Games, CoolMiniOrNot et Edge",,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+230,as_dor,2013,2013,Prix du jury,prix_du_jury,winner,Star Wars : X-Wing - Le Jeu de figurines,Jason Little,Edge,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+231,as_dor,2014,2014,Grand Prix,autre,winner,Bruxelles 1893,Étienne Espreman,Pearl Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+232,as_dor,2014,2014,As d’Or – Jeu de l’année Enfant,enfant,winner,Riff Raff,Christophe Cantzler,Zoch,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+233,as_dor,2014,2014,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Concept,"Alain Rivollet, Gaëtan Beaujannot",Repos Production,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+234,as_dor,2014,2014,non précisée,non_precisee,nominee,Augustus,Paolo Mori,Hurrican,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+235,as_dor,2014,2014,non précisée,non_precisee,nominee,Crazy Time,Alex et sa Guitare,In Ludo Veritas,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+236,as_dor,2014,2014,non précisée,non_precisee,nominee,Koryo,Gary Kim,Moonster Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+237,as_dor,2014,2014,non précisée,non_precisee,nominee,Krosmaster Arena,Tot,Ankama,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+238,as_dor,2014,2014,non précisée,non_precisee,nominee,Les 3 Petits Cochons,Laurent Pouchain,Purple Brain,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+239,as_dor,2014,2014,non précisée,non_precisee,nominee,Lewis & Clark,Cédrick Chaboussit,Ludonaute,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+240,as_dor,2014,2014,non précisée,non_precisee,nominee,Love Letter,Seiji Kanai,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+241,as_dor,2014,2014,non précisée,non_precisee,nominee,Mascarade,Bruno Faidutti,Repos Production,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+242,as_dor,2014,2014,non précisée,non_precisee,nominee,Mice & Mystics,Jerry Hawthorne,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+243,as_dor,2014,2014,non précisée,non_precisee,nominee,Panic Cafard,Peter-Paul Joopen,Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+244,as_dor,2014,2014,Prix du jury,prix_du_jury,winner,Les Bâtisseurs,Frédéric Henry,Bombyx,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+245,as_dor,2015,2015,Grand Prix,autre,winner,Five Tribes,Bruno Cathala,Days of Wonders,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+246,as_dor,2015,2015,As d’Or – Jeu de l’année Enfant,enfant,winner,La Chasse aux Gigamons,Karim Aouidad et Johann Roussel,Elemon Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+247,as_dor,2015,2015,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Colt Express,Christophe Raimbault,Ludonaute,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+248,as_dor,2015,2015,non précisée,non_precisee,nominee,Abyss,Bruno Cathala et Charles Chevallier,Bombyx,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+249,as_dor,2015,2015,non précisée,non_precisee,nominee,Dead of Winter,Isaac Vega et Jon Gilmour,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+250,as_dor,2015,2015,non précisée,non_precisee,nominee,Deus,Sébastien Dujardin,Pearl Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+251,as_dor,2015,2015,non précisée,non_precisee,nominee,Héros à Louer,Yasushi Kuroda,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+252,as_dor,2015,2015,non précisée,non_precisee,nominee,Le Lièvre et la Tortue,Gary Kim,Purple Brain,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+253,as_dor,2015,2015,non précisée,non_precisee,nominee,Minivilles,Masao Suganuma,Moonster Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+254,as_dor,2015,2015,non précisée,non_precisee,nominee,Parade,Naoki Homma,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+255,as_dor,2015,2015,non précisée,non_precisee,nominee,Perlin Pinpin,"Miranda, Madeleine, Denise et Max Evarts",Cocktail Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+256,as_dor,2015,2015,non précisée,non_precisee,nominee,Splendor,Marc André,Space Cowboys,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+257,as_dor,2015,2015,Prix du jury,prix_du_jury,winner,Loony Quest,Laurent Escoffier et David Franck,Libellud,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+258,as_dor,2016,2016,As d’Or – Jeu de l’année Enfant,enfant,winner,Maître Renard,Frédéric Vuagnat,Superlude,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+259,as_dor,2016,2016,As d’Or – Jeu de l’année Enfant,enfant,nominee,Animal Mystère,Emely Brand,Haba,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+260,as_dor,2016,2016,As d’Or – Jeu de l’année Enfant,enfant,nominee,Le jeu aux mille titres,Pampuk,Oya,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+261,as_dor,2016,2016,As d’Or – Jeu de l’année Expert,expert,winner,Pandemic Legacy,Matt Leacock et Rob Daviau,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+262,as_dor,2016,2016,As d’Or – Jeu de l’année Expert,expert,nominee,7 Wonders Duel,Antoine Bauza et Bruno Cathala,Repos Production,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+263,as_dor,2016,2016,As d’Or – Jeu de l’année Expert,expert,nominee,T.I.M.E Stories,Manuel Rozoy,Space Cowboys,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+264,as_dor,2016,2016,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Mysterium,Oleg Sidorenko et Oleksandr Nevskiy,Libellud,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+265,as_dor,2016,2016,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Mafia de Cuba,Philippe des Pallières et Loïc Lamy,Lui-même,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+266,as_dor,2016,2016,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Qui paire gagne,Stephen Glenn,Le Scorpion masqué,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+267,as_dor,2017,2017,As d’Or – Jeu de l’année Enfant,enfant,winner,Kikou le Coucou,Josep Maria Allué et Víktor Bautista i Roca,Haba,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+268,as_dor,2017,2017,As d’Or – Jeu de l’année Enfant,enfant,nominee,Animouv,Martin Nedergaard Andersen,Djeco,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+269,as_dor,2017,2017,As d’Or – Jeu de l’année Enfant,enfant,nominee,L’âge de pierre junior,Marco Teubner,Filosofia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+270,as_dor,2017,2017,As d’Or – Jeu de l’année Expert,expert,winner,Scythe,Jamey Stegmaier,Matagot,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+271,as_dor,2017,2017,As d’Or – Jeu de l’année Expert,expert,nominee,Conan,Frédéric Henry,Monolith,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+272,as_dor,2017,2017,As d’Or – Jeu de l’année Expert,expert,nominee,Star Realms,Robert Dougherty et Darwin Kastle,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+273,as_dor,2017,2017,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Unlock! Escape adventure,"Cyril Demaegd, Thomas Cauët et Alice Carroll",Space Cowboys,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+274,as_dor,2017,2017,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Codenames,Vlaada Chvátil,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+275,as_dor,2017,2017,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Imagine,"Shintaro Ono, Shingo Fujita, Motoyuki Ohki, Hiromi Oikawa et Shotaro Nakashima",Cocktail Games et Moonstar Games Asia,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+276,as_dor,2017,2017,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Kingdomino,Bruno Cathala,Blue Orange,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+277,as_dor,2018,2018,As d’Or – Jeu de l’année Enfant,enfant,winner,Nom d’un renard,"Marisa Peña, Shanon Lyon et Colt Tipton-Johnson",Game Factory (distribué par Atalia),,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+278,as_dor,2018,2018,As d’Or – Jeu de l’année Enfant,enfant,nominee,Booum !,Alexandre Emerit,Haba,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+279,as_dor,2018,2018,As d’Or – Jeu de l’année Enfant,enfant,nominee,Perlatette,Marco Teubner,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+280,as_dor,2018,2018,As d’Or – Jeu de l’année Expert,expert,winner,Terraforming Mars,Jacob Fryxelius,FryxGames et Intrafin,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+281,as_dor,2018,2018,As d’Or – Jeu de l’année Expert,expert,nominee,Great Western,Alexander Pfister,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+282,as_dor,2018,2018,As d’Or – Jeu de l’année Expert,expert,nominee,Horreur à Arkham : Le Jeu de cartes,Nate french et Matthew Newman,Asmodée,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+283,as_dor,2018,2018,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Azul,Michael Kiesling,Plan B Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+284,as_dor,2018,2018,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Dice Forge,Régis Bonnessée,Libellud,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+285,as_dor,2018,2018,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Flamme rouge,Asger Harding Granerud,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+286,as_dor,2018,2018,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Twin it,"Thomas Vuarchex, Nathalie Saunier et Rémi Saunier",Cocktail Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+287,as_dor,2019,2019,As d’Or – Jeu de l’année Enfant,enfant,winner,Mr Wolf,Marie et Wilfried Fort,Blue Orange,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+288,as_dor,2019,2019,As d’Or – Jeu de l’année Enfant,enfant,nominee,Kikafé?,Jonathan Favre-Godal,Blue Orange,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+289,as_dor,2019,2019,As d’Or – Jeu de l’année Enfant,enfant,nominee,Le Monstre des couleurs,Josep M. Allué et Dani Gómez,Purple Brain,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+290,as_dor,2019,2019,As d’Or – Jeu de l’année Enfant,enfant,nominee,Zombie Kidz Evolution,Annick Lobet,Le Scorpion masqué,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+291,as_dor,2019,2019,As d’Or – Jeu de l’année Expert,expert,winner,Detective,Ignacy Trzewiczek,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+292,as_dor,2019,2019,As d’Or – Jeu de l’année Expert,expert,nominee,KeyForge,Richard Garfield,Fantasy Flight Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+293,as_dor,2019,2019,As d’Or – Jeu de l’année Expert,expert,nominee,Spirit Island,R. Eric Reuss,Intrafin,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+294,as_dor,2019,2019,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,The Mind,Wolfgang Warsch,Oya,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+295,as_dor,2019,2019,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,L'île au trésor,Marc Paquien,Matagot,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+296,as_dor,2019,2019,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Shadows Amsterdam,Mathieu Aubert,Libellud,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+297,as_dor,2019,2019,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Solenia,Sébastien Dujardin,Pearl Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+298,as_dor,2020,2020,As d’Or – Jeu de l’année Enfant,enfant,winner,Attrape-rêves,Laurent Escoffier et David Franck,Space Cowboys,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+299,as_dor,2020,2020,As d’Or – Jeu de l’année Enfant,enfant,nominee,La Vallée des Vikings,Marie Fort et Wilfried Fort,Haba,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+300,as_dor,2020,2020,As d’Or – Jeu de l’année Enfant,enfant,nominee,Roulapik,Urtis Šulinskas,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+301,as_dor,2020,2020,As d’Or – Jeu de l’année Enfant,enfant,nominee,Yum Yum Island,Laurent Escoffier,Space Cowboys,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+302,as_dor,2020,2020,As d’Or – Jeu de l’année Expert,expert,winner,Res Arcana,Thomas Lehmann,Sand Castle Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+303,as_dor,2020,2020,As d’Or – Jeu de l’année Expert,expert,nominee,Gloomhaven,Isaac Childres,Cephalofair Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+304,as_dor,2020,2020,As d’Or – Jeu de l’année Expert,expert,nominee,It’s A Wonderful World,Frédéric Guérard,La Boîte de jeu,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+305,as_dor,2020,2020,As d’Or – Jeu de l’année Expert,expert,nominee,Root,Cole Wehrle,Matagot,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+306,as_dor,2020,2020,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,Oriflamme,Adrien et Axel Hesling,Studio H,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+307,as_dor,2020,2020,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Draftosaurus,"Corentin Lebrat, Théo Rivière, Antoine Bauza et Ludovic Maublanc",Ankama,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+308,as_dor,2020,2020,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Fiesta de los Muertos,Antonin Boccara,Oldchap,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+309,as_dor,2020,2020,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Little Town,Aya Taguchi et Shun Taguchi,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+310,as_dor,2021,2021,As d’Or – Jeu de l’année Enfant,enfant,winner,Dragomino,"Bruno Cathala, Marie Fort et Wilfried Fort",Blue Orange,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+311,as_dor,2021,2021,As d’Or – Jeu de l’année Enfant,enfant,nominee,Détective Charlie,Théo Rivière,Loki,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+312,as_dor,2021,2021,As d’Or – Jeu de l’année Enfant,enfant,nominee,Kraken Attack !,Esteban et Antoine Bauza,Loki,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+313,as_dor,2021,2021,As d’Or – Jeu de l’année Enfant,enfant,nominee,La Maison des souris,Élodie Clément et Théo Rivière,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+314,as_dor,2021,2021,As d’Or – Jeu de l’année Expert,expert,winner,The Crew,Thomas Sing,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+315,as_dor,2021,2021,As d’Or – Jeu de l’année Expert,expert,nominee,Le Dilemme du roi,Hjalmar Hach et Lorenzo Silva,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+316,as_dor,2021,2021,As d’Or – Jeu de l’année Expert,expert,nominee,Paleo,Peter Rustemeyer,Zman Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+317,as_dor,2021,2021,As d’Or – Jeu de l’année Expert,expert,nominee,Tainted Grail : La Chute d'Avalon,Krzysztof Piskorski et Marcin Świerkot,Edge,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+318,as_dor,2021,2021,As d’Or – Jeu de l’année,jeu_de_l_annee,winner,MicroMacro: Crime City,Johannes Sich,Blackrock,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+319,as_dor,2021,2021,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Carro Combo,Katja Stremmel,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+320,as_dor,2021,2021,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Ghost Adventure,Wlad Watine,Buzzy Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+321,as_dor,2021,2021,As d’Or – Jeu de l’année,jeu_de_l_annee,nominee,Top Ten,Aurélien Picolet,Cocktail Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+322,as_dor,2022,2022,As d’Or — Jeu de l’année Enfant,enfant,winner,Bubble Stories,Matthew Dunstan,Blue Orange,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+323,as_dor,2022,2022,As d’Or — Jeu de l’année Enfant,enfant,nominee,Attrape-Monstres,Justin de Witt,Space Cowboys,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+324,as_dor,2022,2022,As d’Or — Jeu de l’année Enfant,enfant,nominee,Pin Pon !,Julie Bregeot,Djeco,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+325,as_dor,2022,2022,As d’Or — Jeu de l’année Expert,expert,winner,Dune: Imperium,Paul Dennen,Lucky Duck Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+326,as_dor,2022,2022,As d’Or — Jeu de l’année Expert,expert,nominee,Iki,Koota Yamada,Sorry We Are French,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+327,as_dor,2022,2022,As d’Or — Jeu de l’année Expert,expert,nominee,Les Ruines Perdues de Narak,Min et Elwen,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+328,as_dor,2022,2022,As d’Or — Jeu de l’année Initié,initie,winner,Living Forest,Aske Christiansen,Ludonaute,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+329,as_dor,2022,2022,As d’Or — Jeu de l’année Initié,initie,nominee,Nouvelles Contrées,Germain Winzenschtark,Olibrius,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+330,as_dor,2022,2022,As d’Or — Jeu de l’année Initié,initie,nominee,Oltréé,Antoine Bauza et John Grümph,Studio H,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+331,as_dor,2022,2022,As d’Or — Jeu de l’année,jeu_de_l_annee,winner,7 Wonders Architects,Antoine Bauza,Repos Production,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+332,as_dor,2022,2022,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,Cartaventura : Lhassa,Thomas Dupont et Arnaud Ladagnous,Blam!,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+333,as_dor,2022,2022,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,Happy City,Airu Sato et Toshiki Sato,Cocktail Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+334,as_dor,2023,2023,As d’Or — Jeu de l’année Enfant,enfant,winner,Flashback Zombie Kids,Baptiste Derrez et Marc Antoine Doyon,Le Scorpion masqué,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+335,as_dor,2023,2023,As d’Or — Jeu de l’année Enfant,enfant,nominee,La Colline aux feux follets,Bernhard Weber et Jens-Peter Schliemann,Gigamic et Amigo,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+336,as_dor,2023,2023,As d’Or — Jeu de l’année Enfant,enfant,nominee,La Planche des pirates,Benoît Turpin et Florian Sirieix,The Flying Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+337,as_dor,2023,2023,As d’Or — Jeu de l’année Expert,expert,winner,Ark Nova,Mathias Wigge,"Capstone Games, Feuerland Spiele et Super Meeple",,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+338,as_dor,2023,2023,As d’Or — Jeu de l’année Expert,expert,nominee,Carnegie,Xavier Georges,Quined Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+339,as_dor,2023,2023,As d’Or — Jeu de l’année Expert,expert,nominee,Fédération,Dimitri Perrier et Matthieu Verdier,Explor8,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+340,as_dor,2023,2023,As d’Or — Jeu de l’année Initié,initie,winner,Challengers !,Markus Slawitscheck et Johannes Krenner,Z-Man Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+341,as_dor,2023,2023,As d’Or — Jeu de l’année Initié,initie,nominee,Alice Is Missing,Spenser Starke,Renegade Game Studios,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+342,as_dor,2023,2023,As d’Or — Jeu de l’année Initié,initie,nominee,Turing Machine,Fabien Gridel et Yoann Levet,Le Scorpion masqué,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+343,as_dor,2023,2023,As d’Or — Jeu de l’année,jeu_de_l_annee,winner,Akropolis,Jules Messaud,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+344,as_dor,2023,2023,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,District noir,Nao Shimamura et Nobutake Dogen,Spiral Éditions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+345,as_dor,2023,2023,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,That's Not a Hat,Kasper Lapp,Ravensburger,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+346,as_dor,2024,2024,As d’Or — Jeu de l’année Enfant,enfant,winner,Mon puzzle aventure,Antonin Boccarra et Romaric Galonnier,Game Flow,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+347,as_dor,2024,2024,As d’Or — Jeu de l’année Enfant,enfant,nominee,Morris le dodo,Émilie Soleil et Jérôme Soleil,Blue Orange,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+348,as_dor,2024,2024,As d’Or — Jeu de l’année Enfant,enfant,nominee,Super Miaou,Guillaume Desportes,Space Cow,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+349,as_dor,2024,2024,As d’Or — Jeu de l’année Expert,expert,winner,La Famiglia,Maximilian Maria Thiel,Super Meeple,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+350,as_dor,2024,2024,As d’Or — Jeu de l’année Expert,expert,nominee,Darwin's Journey,Simone Luciani et Nestore Mangone,Thundergryph Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+351,as_dor,2024,2024,As d’Or — Jeu de l’année Expert,expert,nominee,Le Château blanc,Isra C. et Shei S.,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+352,as_dor,2024,2024,As d’Or — Jeu de l’année Initié,initie,winner,Faraway,Johannes Goupy et Corentin Lebrat,Catch Up Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+353,as_dor,2024,2024,As d’Or — Jeu de l’année Initié,initie,nominee,Cat in the Box,Muneyuki Yokouchi,Matagot,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+354,as_dor,2024,2024,As d’Or — Jeu de l’année Initié,initie,nominee,Eila et l'Éclat de la montagne,Jeffrey CCH,Iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+355,as_dor,2024,2024,As d’Or — Jeu de l’année,jeu_de_l_annee,winner,Trio,Kaya Miyano,Cocktail Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+356,as_dor,2024,2024,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,Perfect Words,Paul-Henri Argiot,Tiki Éditions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+357,as_dor,2024,2024,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,Sur les traces de Darwin,Grégory Grard et Matthieu Verdier,Sorry We Are French,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+358,as_dor,2025,2025,As d’Or — Jeu de l’année Enfant,enfant,winner,Opération Noisettes,Jérôme Soleil et Émilie Soleil,Auzou,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+359,as_dor,2025,2025,As d’Or — Jeu de l’année Enfant,enfant,nominee,Les Éclairtout,Hjalmar Hach et Lorenzo Silva,Loki et iello,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+360,as_dor,2025,2025,As d’Or — Jeu de l’année Enfant,enfant,nominee,Mimose et Sam et le voleur de fruits,Thomas Dagenais-Lespérance,Locomuse,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+361,as_dor,2025,2025,As d’Or — Jeu de l’année Expert,expert,winner,Kutná Hora,"Ondřej Bystron, Pavel Jarosch et Petr Caslava",Czech Games Editions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+362,as_dor,2025,2025,As d’Or — Jeu de l’année Expert,expert,nominee,Daybreak,Matteo Menapace et Matt Leacock,CMYK,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+363,as_dor,2025,2025,As d’Or — Jeu de l’année Expert,expert,nominee,Sankoré,"Fabio Lopiano, Mandela Fernandez-Grandon",Super Meeple,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+364,as_dor,2025,2025,As d’Or — Jeu de l’année Initié,initie,winner,Behind,Cédric Millet,KYF Éditions,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+365,as_dor,2025,2025,As d’Or — Jeu de l’année Initié,initie,nominee,Harmonies,Johan Benvenuto,Libellud,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+366,as_dor,2025,2025,As d’Or — Jeu de l’année Initié,initie,nominee,Kronologic : Paris 1920,Fabien Gridel et Yoann Levet,Origames et Super Meeple,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+367,as_dor,2025,2025,As d’Or — Jeu de l’année,jeu_de_l_annee,winner,Odin,"Gary Kim, Hope S. Hwang et Yohan Goh",Helvetiq,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+368,as_dor,2025,2025,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,Captain Flip,Remo Conzadori et Paolo Mori,Playpunk,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+369,as_dor,2025,2025,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,For a Crown,Maxime Rambourg,Repos Production,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+370,as_dor,2026,2026,As d’Or — Jeu de l’année Enfant,enfant,winner,L'ile des Mookies,Florian Sirieix,Le Scorpion masqué,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+371,as_dor,2026,2026,As d’Or — Jeu de l’année Enfant,enfant,nominee,Archéo,Thomas Favrelière & Adrien Pédron,Gigamic,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+372,as_dor,2026,2026,As d’Or — Jeu de l’année Enfant,enfant,nominee,La Valse des Fantômes,Wolfgang Dirscherl & Wolfgang Lehmann,Drei Magier & Schmidt Spiele,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+373,as_dor,2026,2026,As d’Or — Jeu de l’année Expert,expert,winner,Civolution,Stefan Feld,Grail Games & Deep Print Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+374,as_dor,2026,2026,As d’Or — Jeu de l’année Expert,expert,nominee,Arcs: Guerre et Déclin dans les Confins,Cole Wehrle,Leder Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+375,as_dor,2026,2026,As d’Or — Jeu de l’année Expert,expert,nominee,Fourmis,Renato Ciervo & Andrea Robbiani,Cranio Creation & Intrafin Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+376,as_dor,2026,2026,As d’Or — Jeu de l’année Initié,initie,winner,Zénith,Grégory Grard & Mathieu Roussel,PlayPunk,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+377,as_dor,2026,2026,As d’Or — Jeu de l’année Initié,initie,nominee,First Rat,Gabriele Ausiello & Virginio Gigli,Pegasus Spiele,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+378,as_dor,2026,2026,As d’Or — Jeu de l’année Initié,initie,nominee,Take Time,Alexi Piovesan & Julien Prothière,Libellud,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+379,as_dor,2026,2026,As d’Or — Jeu de l’année,jeu_de_l_annee,winner,Toy Battle,Alessandro Zucchini & Paolo Mori,Asmodee,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+380,as_dor,2026,2026,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,Flip 7,Eric Olsen,Catch Up Games,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+381,as_dor,2026,2026,As d’Or — Jeu de l’année,jeu_de_l_annee,nominee,Rebirth,Reiner Knizia,Lucky Duck Games & Mighty Boards,,,https://fr.wikipedia.org/wiki/As_d'or_Jeu_de_l'année
+382,kennerspiel,2011,2011,kennerspiel,kennerspiel,winner,7 Wonders,Antoine Bauza,Repos Production,2–7,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+383,kennerspiel,2011,2011,kennerspiel,kennerspiel,nominee,Lancaster,Matthias Cramer,Queen Games,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+384,kennerspiel,2011,2011,kennerspiel,kennerspiel,nominee,Strasbourg,Stefan Feld,Pegasus Spiele,3–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+385,kennerspiel,2012,2012,kennerspiel,kennerspiel,winner,Village,"Inka Brand, Markus Brand",Eggertspiele/Pegasus Spiele,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+386,kennerspiel,2012,2012,kennerspiel,kennerspiel,nominee,K2,Adam Kałuża,Rebel.pl/Heidelberger Spieleverlag,1–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+387,kennerspiel,2012,2012,kennerspiel,kennerspiel,nominee,Targi,Andreas Steiger,Kosmos,2,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+388,kennerspiel,2012,2012,kennerspiel,kennerspiel,recommended,Freitag,Friedemann Friese,2F,1,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+389,kennerspiel,2012,2012,kennerspiel,kennerspiel,recommended,Hawaii,Gregory Daigle,Hans im Glück,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+390,kennerspiel,2012,2012,kennerspiel,kennerspiel,recommended,Ora et Labora,Uwe Rosenberg,Lookout Spiele,1–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+391,kennerspiel,2013,2013,kennerspiel,kennerspiel,winner,Die Legenden von Andor,Michael Menzel,Kosmos,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+392,kennerspiel,2013,2013,kennerspiel,kennerspiel,nominee,Brügge,Stefan Feld,Hans im Glück,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+393,kennerspiel,2013,2013,kennerspiel,kennerspiel,nominee,Die Paläste von Carrara,"Wolfgang Kramer, Michael Kiesling",Hans im Glück,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+394,kennerspiel,2013,2013,kennerspiel,kennerspiel,recommended,Terra Mystica,"Helge Ostertag, Jens Drögemüller",Feuerland,2–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+395,kennerspiel,2013,2013,kennerspiel,kennerspiel,recommended,Tzolk'in: Der Maya-Kalender,"Daniele Tascini, Simone Luciani",Czech Games Edition (CGE),2–4,13,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+396,kennerspiel,2014,2014,kennerspiel,kennerspiel,winner,Istanbul,Rüdiger Dorn,Pegasus Spiele,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+397,kennerspiel,2014,2014,kennerspiel,kennerspiel,nominee,Concordia,Walther „Mac“ Gerdts,PD-Verlag/Heidelberger Spieleverlag,2–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+398,kennerspiel,2014,2014,kennerspiel,kennerspiel,nominee,Rokoko,"Matthias Cramer, Louis Malz, Stefan Malz",Eggertspiele/Pegasus Spiele,2–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+399,kennerspiel,2014,2014,kennerspiel,kennerspiel,recommended,Amerigo,Stefan Feld,Queen Games,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+400,kennerspiel,2014,2014,kennerspiel,kennerspiel,recommended,Blood Bound,Kalle Krenzer,Fantasy Flight/Heidelberger Spieleverlag,6–12,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+401,kennerspiel,2014,2014,kennerspiel,kennerspiel,recommended,Guildhall,Hope S. Hwang,AEG/Pegasus Spiele,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+402,kennerspiel,2014,2014,kennerspiel,kennerspiel,recommended,Russian Railroads,"Helmut Ohley, Leonhard Orgler",Hans im Glück,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+403,kennerspiel,2015,2015,kennerspiel,kennerspiel,winner,Broom Service,"Andreas Pelikan, Alexander Pfister",Alea/Ravensburger,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+404,kennerspiel,2015,2015,kennerspiel,kennerspiel,nominee,Elysium,"Brett J. Gilbert, Matthew Dunstan",Space Cowboys,2–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+405,kennerspiel,2015,2015,kennerspiel,kennerspiel,nominee,Orléans,Reiner Stockhausen,dlp games,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+406,kennerspiel,2015,2015,kennerspiel,kennerspiel,recommended,Arler Erde,Uwe Rosenberg,Feuerland,1–2,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+407,kennerspiel,2015,2015,kennerspiel,kennerspiel,recommended,Auf den Spuren von Marco Polo,"Daniele Tascini, Simone Luciani",Hans im Glück,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+408,kennerspiel,2015,2015,kennerspiel,kennerspiel,recommended,Deus,Sébastien Dujardin,Pearl Games,2–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+409,kennerspiel,2016,2016,kennerspiel,kennerspiel,winner,Isle of Skye,"Alexander Pfister, Andreas Pelikan",Lookout Spiele,2–5,8,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+410,kennerspiel,2016,2016,kennerspiel,kennerspiel,nominee,Pandemic Legacy - Season 1,"Matt Leacock, Rob Daviau",Z-Man,2–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+411,kennerspiel,2016,2016,kennerspiel,kennerspiel,nominee,T.I.M.E Stories,Manuel Rozoy,Space Cowboys,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+412,kennerspiel,2016,2016,kennerspiel,kennerspiel,recommended,7 Wonders: Duel,"Antoine Bauza, Bruno Cathala",Repos Production,2,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+413,kennerspiel,2016,2016,kennerspiel,kennerspiel,recommended,Blood Rage,Eric M. Lang,Cool Mini or not/Guillotine Games/Mcvey,2–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+414,kennerspiel,2016,2016,kennerspiel,kennerspiel,recommended,Mombasa,Alexander Pfister,Eggertspiele/Pegasus Spiele,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+415,kennerspiel,2017,2017,kennerspiel,kennerspiel,winner,Exit,"Inka Brand, Markus Brand",Kosmos,1–6,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+416,kennerspiel,2017,2017,kennerspiel,kennerspiel,nominee,Räuber der Nordsee,Shem Phillips,Schwerkraft,2–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+417,kennerspiel,2017,2017,kennerspiel,kennerspiel,nominee,Terraforming Mars,Jacob Fryxelius,Schwerkraft,1–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+418,kennerspiel,2017,2017,kennerspiel,kennerspiel,recommended,Captain Sonar,"Roberto Fraga, Yohan Lemonnier",Pegasus Spiele,4–8,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+419,kennerspiel,2017,2017,kennerspiel,kennerspiel,recommended,Das Grimoire des Wahnsinns,Maxime Rambourg,Iello/Heidelberger Spieleverlag,2–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+420,kennerspiel,2017,2017,kennerspiel,kennerspiel,recommended,Great Western Trail,Alexander Pfister,Eggertspiele/Pegasus Spiele,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+421,kennerspiel,2017,2017,kennerspiel,kennerspiel,recommended,Les Poilus,"Fabien Riffaud, Juan Rodríguez",Sweet Games,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+422,kennerspiel,2018,2018,kennerspiel,kennerspiel,winner,Die Quacksalber von Quedlinburg,Wolfgang Warsch,Schmidt,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+423,kennerspiel,2018,2018,kennerspiel,kennerspiel,special,Pandemic Legacy – Season 2,"Matt Leacock, Rob Daviau",Z-Man,2–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+424,kennerspiel,2018,2018,kennerspiel,kennerspiel,nominee,Ganz schön clever,Wolfgang Warsch,Schmidt,1–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+425,kennerspiel,2018,2018,kennerspiel,kennerspiel,nominee,Heaven & Ale,"Michael Kiesling, Andreas Schmidt",Eggertspiele/Pegasus Spiele,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+426,kennerspiel,2018,2018,kennerspiel,kennerspiel,recommended,Klong!,Paul Dennen,Schwerkraft,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+427,kennerspiel,2018,2018,kennerspiel,kennerspiel,recommended,Pioneers,Emanuele Ornella,Queen Games,2–4,8,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+428,kennerspiel,2019,2019,kennerspiel,kennerspiel,winner,Flügelschlag,Elizabeth Hargrave,Feuerland,1–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+429,kennerspiel,2019,2019,kennerspiel,kennerspiel,nominee,Carpe Diem,Stefan Feld,Alea/Ravensburger,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+430,kennerspiel,2019,2019,kennerspiel,kennerspiel,nominee,Detective,"Ignacy Trzewiczek, Przemysław Rymer, Jakub Łapot",Portal Games/Pegasus Spiele,1–5,16,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+431,kennerspiel,2019,2019,kennerspiel,kennerspiel,recommended,Architekten des Westfrankenreichs,"Shem Phillips, Sam Macdonald",Schwerkraft,1–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+432,kennerspiel,2019,2019,kennerspiel,kennerspiel,recommended,Das tiefe Land,"Claudia Partenheimer, Ralf Partenheimer",Feuerland,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+433,kennerspiel,2019,2019,kennerspiel,kennerspiel,recommended,Newton,"Simone Luciani, Nestore Mangone",Cranio Creations,1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+434,kennerspiel,2019,2019,kennerspiel,kennerspiel,recommended,Paper Tales,Masato Uesugi,Frosted Games/Pegasus Spiele,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+435,kennerspiel,2020,2020,kennerspiel,kennerspiel,winner,Die Crew,Thomas Sing,Kosmos Spiele,3–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+436,kennerspiel,2020,2020,kennerspiel,kennerspiel,nominee,Der Kartograph,Jordy Adan,Pegasus Spiele,1–8,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+437,kennerspiel,2020,2020,kennerspiel,kennerspiel,nominee,The King’s Dilemma,"Lorenzo Silva, Hjalmar Hach, Carlo Burelli",HG/Heidelbär Games,4–5,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+438,kennerspiel,2020,2020,kennerspiel,kennerspiel,recommended,Paladine des Westfrankenreichs,"Shem Phillips, Sam Macdonald",Schwerkraft,1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+439,kennerspiel,2020,2020,kennerspiel,kennerspiel,recommended,Res Arcana,Tom Lehmann,Sand Castle Games,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+440,kennerspiel,2020,2020,kennerspiel,kennerspiel,recommended,Underwater Cities,Vladimír Suchý,Delicious Games,1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+441,kennerspiel,2021,2021,kennerspiel,kennerspiel,winner,Paleo,Peter Rustemeyer,Hans im Glück,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+442,kennerspiel,2021,2021,kennerspiel,kennerspiel,nominee,Die verlorenen Ruinen von Arnak,"Michaela Štachová, Michal Štach",Czech Games Edition (CGE)/Heidelbär Games,1–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+443,kennerspiel,2021,2021,kennerspiel,kennerspiel,nominee,Fantastische Reiche,Bruce Glassco,Strohmann Games,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+444,kennerspiel,2021,2021,kennerspiel,kennerspiel,recommended,Aeon’s End,Kevin Riley,Indie Boards & Cards/Frosted Games/Pegasus Spiele,1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+445,kennerspiel,2021,2021,kennerspiel,kennerspiel,recommended,Gloomhaven: Die Pranken des Löwen,Isaac Childres,Cephalofair Games/Feuerland,1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+446,kennerspiel,2021,2021,kennerspiel,kennerspiel,recommended,Riftforce,Carlo Bortolini,1 More Time Games,2,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+447,kennerspiel,2021,2021,kennerspiel,kennerspiel,recommended,Wasserkraft,"Tommaso Battista, Simone Luciani",Cranio Creations/Feuerland,1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+448,kennerspiel,2022,2022,kennerspiel,kennerspiel,winner,Living Forest,Aske Christiansen,Pegasus Spiele,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+449,kennerspiel,2022,2022,kennerspiel,kennerspiel,nominee,Cryptid,"Hal Duncan, Ruth Veevers",Osprey Games/Skellig Games,3–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+450,kennerspiel,2022,2022,kennerspiel,kennerspiel,nominee,Dune: Imperium,Paul Dennen,Dire Wolf,3–4,13,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+451,kennerspiel,2022,2022,kennerspiel,kennerspiel,recommended,Arche Nova,Mathias Wigge,Feuerland,1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+452,kennerspiel,2022,2022,kennerspiel,kennerspiel,recommended,Khôra,Head Quarter Simulation Game Club,Iello,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+453,kennerspiel,2022,2022,kennerspiel,kennerspiel,recommended,Witchstone,"Martino Chiacchiera, Reiner Knizia",R&R/Huch,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+454,kennerspiel,2023,2023,kennerspiel,kennerspiel,winner,Challengers!,"Johannes Krenner, Markus Slawitscheck",1 More Time Games/Z-Man Games,1–8,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+455,kennerspiel,2023,2023,kennerspiel,kennerspiel,nominee,Iki,Koota Yamada,Giant Roc / Sorry We Are French,2–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+456,kennerspiel,2023,2023,kennerspiel,kennerspiel,nominee,Planet Unknown,"Ryan Lambert, Adam Rehberg",Strohmann Games / Adam’s Apple Games,1–6,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+457,kennerspiel,2023,2023,kennerspiel,kennerspiel,recommended,Council of Shadows,"Martin Kallenborn, Jochen Scherer",Alea,1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+458,kennerspiel,2023,2023,kennerspiel,kennerspiel,recommended,Mindbug,"Christian Kudahl, Marvin Hegen, Richard Garfield, Skaff Elias",Nerdlab,2,8,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+459,kennerspiel,2024,2024,kennerspiel,kennerspiel,winner,e-Mission,"Matt Leacock, Matteo Menapace",Schmidt Spiele,1–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+460,kennerspiel,2024,2024,kennerspiel,kennerspiel,nominee,Die Gilde der fahrenden Händler,"Matthew Dunstan, Brett J. Gilbert",Skellig Games / AEG,1–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+461,kennerspiel,2024,2024,kennerspiel,kennerspiel,nominee,Zug um Zug Legacy: Legenden des Westens,"Rob Daviau, Matt Leacock, Alan R. Moon",Days of Wonder,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+462,kennerspiel,2024,2024,kennerspiel,kennerspiel,recommended,Bier Pioniere,Thomas Spitzer,Spielefaible,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+463,kennerspiel,2024,2024,kennerspiel,kennerspiel,recommended,Botanicus,"Vieri Masseini, Samuele Tabellini",Hans im Glück,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+464,kennerspiel,2024,2024,kennerspiel,kennerspiel,recommended,Mischwald,Kosch,Lookout Spiele,2–5,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+465,kennerspiel,2024,2024,kennerspiel,kennerspiel,recommended,Ritual,Tomás Tarragón,Strohmann Games,2–6,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+466,kennerspiel,2025,2025,kennerspiel,kennerspiel,winner,Endeavor: Die Tiefsee,"Carl de Vissser, Laurent Escoffier","Frosted Games, Board Game Circus",1–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+467,kennerspiel,2025,2025,kennerspiel,kennerspiel,nominee,Faraway,"Johannes Goupy, Corentin Lebrat",Kosmos,2–6,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+468,kennerspiel,2025,2025,kennerspiel,kennerspiel,nominee,Neuland,"Charles Chevalier, Laurent Escoffier",Game Factory,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+469,kennerspiel,2025,2025,kennerspiel,kennerspiel,recommended,Kauri,Charlec Couronnaud,"Koalla Spiele, Débâcle Jeux",2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+470,kennerspiel,2025,2025,kennerspiel,kennerspiel,recommended,Medical Mysteries: New York,"Nicholas Cravotta, Rebecca Bleau","Kosmos, Identity Games",1–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+471,kennerspiel,2025,2025,kennerspiel,kennerspiel,recommended,The Gang,"John Cooper, Cory Heath",Kosmos,3–6,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+472,kennerspiel,2025,2025,kennerspiel,kennerspiel,recommended,Zenith,"Grégory Grard, Mathieu Roussel",PlayPunk,2–4,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+473,kennerspiel,2026,2026,kennerspiel,kennerspiel,winner,Rebirth: Aufbruch in eine neue Zeit,Reiner Knizia,Frosted Games / Mighty Boards,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+474,kennerspiel,2026,2026,kennerspiel,kennerspiel,nominee,Boss Fighters QR,"Michael Palm, Lukas Zach",Pegasus Spiele,2–4,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+475,kennerspiel,2026,2026,kennerspiel,kennerspiel,nominee,Moon Colony Bloodbath,Donald X. Vaccarino,Alea,1–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+476,kennerspiel,2026,2026,kennerspiel,kennerspiel,recommended,Artengarten,Mathias Wigge,Feuerland,1–5,12,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+477,kennerspiel,2026,2026,kennerspiel,kennerspiel,recommended,Frosted Blooms,"Bruno Cathala, Ludovic Maublanc",Elznir Games / Synapses Games,1–4,8,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+478,kennerspiel,2026,2026,kennerspiel,kennerspiel,recommended,Grundstein von Metropolis,Emerson Matsuuchi,Kobold Spieleverlag,2–4,14,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+479,kennerspiel,2026,2026,kennerspiel,kennerspiel,recommended,Tag Team,"Gricha German, Corentin Lebrat",Kosmos / Scorpion Masqué,2,10,https://de.wikipedia.org/wiki/Kennerspiel_des_Jahres
+480,kinderspiel,2001,2001,kinderspiel,kinderspiel,winner,Klondike,"Stefanie Rohner, Christian Wolf",Haba,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+481,kinderspiel,2001,2001,kinderspiel,kinderspiel,nominee,Im Märchenwald,Markus Nikisch,Adlung-Spiele,1–8,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+482,kinderspiel,2001,2001,kinderspiel,kinderspiel,nominee,Rüsselbande,Alex Randolph,Drei Magier Spiele,2–7,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+483,kinderspiel,2002,2002,kinderspiel,kinderspiel,winner,Maskenball der Käfer,Peter-Paul Joopen,Selecta,2 oder mehr,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+484,kinderspiel,2002,2002,kinderspiel,kinderspiel,nominee,Bärenstark,Heinz Meister,Goldsieber,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+485,kinderspiel,2002,2002,kinderspiel,kinderspiel,nominee,Höchst verdächtig!,Manfred Ludwig,Haba,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+486,kinderspiel,2003,2003,kinderspiel,kinderspiel,winner,Viva Topo!,Manfred Ludwig,Selecta,2–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+487,kinderspiel,2003,2003,kinderspiel,kinderspiel,nominee,Lauras Sternenspiel,"Kai Haferkamp, Rüdiger Husmeier",Amigo,2–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+488,kinderspiel,2003,2003,kinderspiel,kinderspiel,nominee,Robbys Rutschpartie,"Wolfgang Kramer, Jürgen P.K. Grunau, Hans Raggan",Kosmos,2–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+489,kinderspiel,2004,2004,kinderspiel,kinderspiel,winner,Geistertreppe,Michelle Schanen,Drei Magier Spiele,2–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+490,kinderspiel,2004,2004,kinderspiel,kinderspiel,nominee,"Macius – Achtung, fertig, los","Wolfgang Kramer, Jürgen P.K. Grunau, Hans Raggan",Kosmos,1–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+491,kinderspiel,2004,2004,kinderspiel,kinderspiel,nominee,Mare polare,Roberto Fraga,Selecta,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+492,kinderspiel,2004,2004,kinderspiel,kinderspiel,nominee,Schatz der Drachen,Reiner Knizia,Winning Moves,2–5,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+493,kinderspiel,2004,2004,kinderspiel,kinderspiel,nominee,Schnelle Welle,"Dirk Hanneforth, Hajo Bücken",Ravensburger,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+494,kinderspiel,2005,2005,kinderspiel,kinderspiel,winner,Das kleine Gespenst,Kai Haferkamp,Kosmos,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+495,kinderspiel,2005,2005,kinderspiel,kinderspiel,nominee,Daddy Cool,Heinz Meister,Huch & friends,2–6,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+496,kinderspiel,2005,2005,kinderspiel,kinderspiel,nominee,Mago Magino,Reiner Knizia,Selecta,2–5,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+497,kinderspiel,2005,2005,kinderspiel,kinderspiel,nominee,Schildi Schildkröte,Ronald Hofstätter,Haba,2–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+498,kinderspiel,2005,2005,kinderspiel,kinderspiel,nominee,Schildkrötenrennen,Reiner Knizia,Winning Moves,2–5,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+499,kinderspiel,2006,2006,kinderspiel,kinderspiel,winner,Der schwarze Pirat,Guido Hoffmann,Haba,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+500,kinderspiel,2006,2006,kinderspiel,kinderspiel,nominee,Giro Galoppo,Jürgen P. K. Grunau,Selecta,2–5,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+501,kinderspiel,2006,2006,kinderspiel,kinderspiel,nominee,Los Mampfos,"Rüdiger Dorn, Maja Dorn",Zoch,2–5,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+502,kinderspiel,2006,2006,kinderspiel,kinderspiel,nominee,Nacht der Magier,"Kirsten Becker, Jens-Peter Schliemann",Drei Magier Spiele,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+503,kinderspiel,2006,2006,kinderspiel,kinderspiel,nominee,Piratissimo,Manfred Ludwig,Selecta,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+504,kinderspiel,2007,2007,kinderspiel,kinderspiel,winner,Beppo der Bock,"Peter Schackert, Klaus Zoch",Oberschwäbische Magnetspiele,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+505,kinderspiel,2007,2007,kinderspiel,kinderspiel,nominee,Burg-Ritter,Christian Tiggemann,Haba,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+506,kinderspiel,2007,2007,kinderspiel,kinderspiel,nominee,Gesagt – getan!,Roberto Fraga,Haba,2–6,7,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+507,kinderspiel,2007,2007,kinderspiel,kinderspiel,nominee,"Hüpf hüpf, Hurra!",Heinz Meister,Ravensburger,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+508,kinderspiel,2007,2007,kinderspiel,kinderspiel,nominee,Rettet den Märchenschatz,Kai Haferkamp,Selecta,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+509,kinderspiel,2008,2008,kinderspiel,kinderspiel,winner,Wer war’s?,Reiner Knizia,Ravensburger,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+510,kinderspiel,2008,2008,kinderspiel,kinderspiel,nominee,Capt’n Sharky – Abenteuer auf der Schatzinsel,Kai Haferkamp,Die Spiegelburg,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+511,kinderspiel,2008,2008,kinderspiel,kinderspiel,nominee,Didi Dotter,Ariel Laden,Zoch,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+512,kinderspiel,2008,2008,kinderspiel,kinderspiel,nominee,Fluss der Drachen,"Inka Brand, Markus Brand",Kosmos,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+513,kinderspiel,2008,2008,kinderspiel,kinderspiel,nominee,Geisterjäger,"Andreas Frei, Ueli Frei, Lukas Frei",Haba,3–5,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+514,kinderspiel,2009,2009,kinderspiel,kinderspiel,winner,Das magische Labyrinth,Dirk Baumann,Drei Magier Spiele,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+515,kinderspiel,2009,2009,kinderspiel,kinderspiel,nominee,Curli Kuller,Marco Teubner,Selecta,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+516,kinderspiel,2009,2009,kinderspiel,kinderspiel,nominee,Land in Sicht,Stefan Dorra,Ravensburger,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+517,kinderspiel,2009,2009,kinderspiel,kinderspiel,nominee,Nicht zu fassen,Frédéric Moyersoen,Zoch,2–6,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+518,kinderspiel,2009,2009,kinderspiel,kinderspiel,nominee,Zoowaboo,Carlo A. Rossi,Selecta,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+519,kinderspiel,2010,2010,kinderspiel,kinderspiel,winner,Diego Drachenzahn,Manfred Ludwig,Haba,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+520,kinderspiel,2010,2010,kinderspiel,kinderspiel,nominee,Kraken-Alarm,Oliver Igelhaut,Kosmos,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+521,kinderspiel,2010,2010,kinderspiel,kinderspiel,nominee,Panic Tower!,"Andrew Lawson, Jack Lawson",Goliath,2–8,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+522,kinderspiel,2010,2010,kinderspiel,kinderspiel,nominee,Turi-Tour,Alessandro Zucchini,Selecta,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+523,kinderspiel,2010,2010,kinderspiel,kinderspiel,nominee,Vampire der Nacht,"Kirsten Becker, Jens-Peter Schliemann",Drei Magier Spiele,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+524,kinderspiel,2011,2011,kinderspiel,kinderspiel,winner,Da ist der Wurm drin,Carmen Kleinert,Zoch,2–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+525,kinderspiel,2011,2011,kinderspiel,kinderspiel,nominee,Die kleinen Zauberlehrlinge,"Thomas Daum, Violetta Leitner",Drei Magier Spiele,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+526,kinderspiel,2011,2011,kinderspiel,kinderspiel,nominee,Monsterfalle,"Inka Brand, Markus Brand",Kosmos,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+527,kinderspiel,2012,2012,kinderspiel,kinderspiel,winner,Schnappt Hubi!,Steffen Bogen,Ravensburger,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+528,kinderspiel,2012,2012,kinderspiel,kinderspiel,nominee,Die kleinen Drachenritter,Marco Teubner,Huch & friends,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+529,kinderspiel,2012,2012,kinderspiel,kinderspiel,nominee,Spinnengift und Krötenschleim,Klaus Teuber,Kosmos,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+530,kinderspiel,2013,2013,kinderspiel,kinderspiel,winner,Der verzauberte Turm,"Inka Brand, Markus Brand",Drei Magier Spiele,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+531,kinderspiel,2013,2013,kinderspiel,kinderspiel,nominee,Gold am Orinoko,Bernhard Weber,Haba,2–4,7,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+532,kinderspiel,2013,2013,kinderspiel,kinderspiel,nominee,Mucca Pazza,Iris Rossbach,Zoch,2–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+533,kinderspiel,2014,2014,kinderspiel,kinderspiel,winner,"Geister, Geister, Schatzsuchmeister!",Brian Yu,Mattel,2–4,8,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+534,kinderspiel,2014,2014,kinderspiel,kinderspiel,nominee,Flizz & Miez,"Klemens Franz, Hanno Girke, Dale Yu",Stadlbauer,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+535,kinderspiel,2014,2014,kinderspiel,kinderspiel,nominee,Richard Ritterschlag,Johannes Zirm,Haba,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+536,kinderspiel,2015,2015,kinderspiel,kinderspiel,winner,Spinderella,Roberto Fraga,Zoch,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+537,kinderspiel,2015,2015,kinderspiel,kinderspiel,nominee,Push a Monster,"Wolfgang Dirscherl, Manfred Reindl",Queen Games,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+538,kinderspiel,2015,2015,kinderspiel,kinderspiel,nominee,Schatz-Rabatz,Karin Hetling,Noris,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+539,kinderspiel,2016,2016,kinderspiel,kinderspiel,winner,Stone Age Junior,Marco Teubner,Hans im Glück,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+540,kinderspiel,2016,2016,kinderspiel,kinderspiel,nominee,Leo muss zum Friseur,Leo Colovini,Abacusspiele,2–5,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+541,kinderspiel,2016,2016,kinderspiel,kinderspiel,nominee,Mmm!,Reiner Knizia,Pegasus Spiele,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+542,kinderspiel,2017,2017,kinderspiel,kinderspiel,winner,Icecool,Brian Gomez,Amigo,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+543,kinderspiel,2017,2017,kinderspiel,kinderspiel,nominee,Captain Silver,"Wolfgang Dirscherl, Manfred Reindl",Queen Games,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+544,kinderspiel,2017,2017,kinderspiel,kinderspiel,nominee,Der Mysteriöse Wald,Carlo A. Rossi,Iello,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+545,kinderspiel,2018,2018,kinderspiel,kinderspiel,winner,Funkelschatz,"Lena Burkhardt, Günter Burkhardt",Haba,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+546,kinderspiel,2018,2018,kinderspiel,kinderspiel,nominee,Emojito!,Urtis Šulinskas,Huch & friends,2–14,7,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+547,kinderspiel,2018,2018,kinderspiel,kinderspiel,nominee,Panic Mansion,"Asger Sams Granerud, Daniel Skjold Pedersen",Blue Orange Games,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+548,kinderspiel,2019,2019,kinderspiel,kinderspiel,winner,Tal der Wikinger,"Wilfried Fort, Marie Fort",Haba,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+549,kinderspiel,2019,2019,kinderspiel,kinderspiel,nominee,Fabulantica,Marco Teubner,Pegasus Spiele,2–5,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+550,kinderspiel,2019,2019,kinderspiel,kinderspiel,nominee,Go Gecko Go!,Jürgen Adams,Zoch,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+551,kinderspiel,2020,2020,kinderspiel,kinderspiel,winner,Speedy Roll,Urtis Šulinskas,"Lifestyle Boardgames, Piatnik",1–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+552,kinderspiel,2020,2020,kinderspiel,kinderspiel,nominee,Foto Fish,Michael Kallauch,Logis,2–4,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+553,kinderspiel,2020,2020,kinderspiel,kinderspiel,nominee,Wir sind die Roboter,Reinhard Staupe,Nürnberger-Spielkarten-Verlag,2–6,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+554,kinderspiel,2021,2021,kinderspiel,kinderspiel,winner,Dragomino,"Bruno Cathala, Marie Fort, Wilfried Fort",Pegasus Spiele,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+555,kinderspiel,2021,2021,kinderspiel,kinderspiel,nominee,Fabelwelten,"Marie Fort, Wilfried Fort",Lifestyle Boardgames,2–6,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+556,kinderspiel,2021,2021,kinderspiel,kinderspiel,nominee,Mia London,"Antoine Bauza, Corentin Lebrat",Scorpion Masqué,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+557,kinderspiel,2022,2022,kinderspiel,kinderspiel,winner,Zauberberg,"Jens-Peter Schliemann, Bernhard Weber",Amigo,1–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+558,kinderspiel,2022,2022,kinderspiel,kinderspiel,nominee,Auch schon clever,Wolfgang Warsch,Schmidt,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+559,kinderspiel,2022,2022,kinderspiel,kinderspiel,nominee,Mit Quacks & Co. nach Quedlinburg,Wolfgang Warsch,Schmidt,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+560,kinderspiel,2023,2023,kinderspiel,kinderspiel,winner,Mysterium Kids,"Antonin Boccara, Yves Hirschfeld","Libellud, Space Cow",2–6,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+561,kinderspiel,2023,2023,kinderspiel,kinderspiel,nominee,Carla Caramel,Sara Zarian,Loki,1–6,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+562,kinderspiel,2023,2023,kinderspiel,kinderspiel,nominee,Gigamon,"Johann Roussel, Karim Aouidad","Mirakulus, Studio H",2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+563,kinderspiel,2024,2024,kinderspiel,kinderspiel,winner,Die magischen Schlüssel,"Markus Slawitscheck, Arno Steinwender","Game Factory, Happy Baobab",2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+564,kinderspiel,2024,2024,kinderspiel,kinderspiel,nominee,Große kleine Edelsteine,Wolfgang Warsch,Schmidt,2–4,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+565,kinderspiel,2024,2024,kinderspiel,kinderspiel,nominee,Taco Katze Pizza Junior,"Dave Campbell, Thierry Denoual",Blue Orange,2–6,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+566,kinderspiel,2025,2025,kinderspiel,kinderspiel,winner,Topp die Torte,Wolfgang Warsch,Schmidt Spiele,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+567,kinderspiel,2025,2025,kinderspiel,kinderspiel,nominee,Cascadia Junior,"Allyse Fertessa, Randy Flynn","Kosmos, Alderac Entertainment Group (AEG), Flatout Games",2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+568,kinderspiel,2025,2025,kinderspiel,kinderspiel,nominee,Die Mäusebande,Christophe Lauras,Game Factory,2–5,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+569,kinderspiel,2026,2026,kinderspiel,kinderspiel,winner,Die Insel der Mookies,Florian Sirieix,Kosmos / Scorpion Masqué,2,4,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+570,kinderspiel,2026,2026,kinderspiel,kinderspiel,nominee,Buh Party,"Florian Sirieix, Benoit Turpin",Loki,2–6,5,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+571,kinderspiel,2026,2026,kinderspiel,kinderspiel,nominee,Verflixt verzaubert,Thomas Dagenais-Lespérance,Game Factory,2–4,6,https://de.wikipedia.org/wiki/Kinderspiel_des_Jahres
+572,spiel_des_jahres,1979,1979,spiel_des_jahres,spiel_des_jahres,winner,Hase und Igel,David Parlett,Ravensburger,2–6,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+573,spiel_des_jahres,1980,1980,spiel_des_jahres,spiel_des_jahres,winner,Rummikub,Ephraim Hertzano,Intelli/Arxon,2–4,7,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+574,spiel_des_jahres,1981,1981,spiel_des_jahres,spiel_des_jahres,winner,Focus,Sid Sackson,Parker,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+575,spiel_des_jahres,1982,1982,spiel_des_jahres,spiel_des_jahres,winner,Sagaland,"Alex Randolph, Michel Matschoss",Ravensburger,2–6,6,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+576,spiel_des_jahres,1983,1983,spiel_des_jahres,spiel_des_jahres,winner,Scotland Yard,Werner Schlegel u. a.,Ravensburger,2–6,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+577,spiel_des_jahres,1984,1984,spiel_des_jahres,spiel_des_jahres,winner,Dampfross,David Watts,Schmidt,2–6,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+578,spiel_des_jahres,1985,1985,spiel_des_jahres,spiel_des_jahres,winner,Sherlock Holmes Criminal-Cabinet,Anthony Uruburu,Franckh-Kosmos,1–6,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+579,spiel_des_jahres,1986,1986,spiel_des_jahres,spiel_des_jahres,winner,Heimlich & Co.,Wolfgang Kramer,Ravensburger,2–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+580,spiel_des_jahres,1987,1987,spiel_des_jahres,spiel_des_jahres,winner,Auf Achse,Wolfgang Kramer,F.X. Schmid,2–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+581,spiel_des_jahres,1988,1988,spiel_des_jahres,spiel_des_jahres,winner,Barbarossa und die Rätselmeister,Klaus Teuber,ASS,3–4,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+582,spiel_des_jahres,1989,1989,spiel_des_jahres,spiel_des_jahres,winner,Café International,Rudi Hoffmann,Mattel,2–4,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+583,spiel_des_jahres,1990,1990,spiel_des_jahres,spiel_des_jahres,winner,Adel verpflichtet,Klaus Teuber,F.X. Schmid,2–5,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+584,spiel_des_jahres,1991,1991,spiel_des_jahres,spiel_des_jahres,winner,Drunter & Drüber,Klaus Teuber,Hans im Glück,2–4,9,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+585,spiel_des_jahres,1992,1992,spiel_des_jahres,spiel_des_jahres,winner,Um Reifenbreite,Rob Bontenbal,Jumbo,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+586,spiel_des_jahres,1993,1993,spiel_des_jahres,spiel_des_jahres,winner,Bluff,Richard Borg,F.X. Schmid,2–6,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+587,spiel_des_jahres,1994,1994,spiel_des_jahres,spiel_des_jahres,winner,Manhattan,Andreas Seyfarth,Hans im Glück,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+588,spiel_des_jahres,1995,1995,spiel_des_jahres,spiel_des_jahres,winner,Die Siedler von Catan,Klaus Teuber,Kosmos,3–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+589,spiel_des_jahres,1996,1996,spiel_des_jahres,spiel_des_jahres,winner,El Grande,"Wolfgang Kramer, Richard Ulrich",Hans im Glück,2–5,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+590,spiel_des_jahres,1997,1997,spiel_des_jahres,spiel_des_jahres,winner,Mississippi Queen,Werner Hodel,Goldsieber,3–5,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+591,spiel_des_jahres,1998,1998,spiel_des_jahres,spiel_des_jahres,winner,Elfenland,Alan R. Moon,Amigo,2–6,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+592,spiel_des_jahres,1999,1999,spiel_des_jahres,spiel_des_jahres,winner,Tikal,"Wolfgang Kramer, Michael Kiesling",Ravensburger,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+593,spiel_des_jahres,1999,1999,spiel_des_jahres,spiel_des_jahres,nominee,Giganten,Wilko Manz,Kosmos,3–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+594,spiel_des_jahres,1999,1999,spiel_des_jahres,spiel_des_jahres,nominee,Union Pacific,Alan R. Moon,Amigo,2–6,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+595,spiel_des_jahres,2000,2000,spiel_des_jahres,spiel_des_jahres,winner,Torres,"Wolfgang Kramer, Michael Kiesling",F.X. Schmid,2–4,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+596,spiel_des_jahres,2000,2000,spiel_des_jahres,spiel_des_jahres,nominee,Carolus Magnus,Leo Colovini,Winning Moves,2–4,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+597,spiel_des_jahres,2000,2000,spiel_des_jahres,spiel_des_jahres,nominee,Ohne Furcht und Adel,Bruno Faidutti,Hans im Glück,2–7,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+598,spiel_des_jahres,2001,2001,spiel_des_jahres,spiel_des_jahres,winner,Carcassonne,Klaus-Jürgen Wrede,Hans im Glück,2–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+599,spiel_des_jahres,2001,2001,spiel_des_jahres,spiel_des_jahres,nominee,Das Amulett,"Alan R. Moon, Aaron Weissblum",Goldsieber,3–6,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+600,spiel_des_jahres,2001,2001,spiel_des_jahres,spiel_des_jahres,nominee,Zapp Zerapp,"Heinz Meister, Klaus Zoch",Zoch,2–4,7,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+601,spiel_des_jahres,2002,2002,spiel_des_jahres,spiel_des_jahres,winner,Villa Paletti,Bill Payne,Zoch,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+602,spiel_des_jahres,2002,2002,spiel_des_jahres,spiel_des_jahres,nominee,Puerto Rico,Andreas Seyfarth,Alea/Ravensburger,2–5,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+603,spiel_des_jahres,2002,2002,spiel_des_jahres,spiel_des_jahres,nominee,Trans America,Franz-Benno Delonge,Winning Moves,2–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+604,spiel_des_jahres,2003,2003,spiel_des_jahres,spiel_des_jahres,winner,Alhambra,Dirk Henn,Queen Games,2–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+605,spiel_des_jahres,2003,2003,spiel_des_jahres,spiel_des_jahres,nominee,Clans,Leo Colovini,Winning Moves,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+606,spiel_des_jahres,2003,2003,spiel_des_jahres,spiel_des_jahres,nominee,Die Dracheninsel,Tom Schoeps,Amigo,3–5,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+607,spiel_des_jahres,2004,2004,spiel_des_jahres,spiel_des_jahres,winner,Zug um Zug,Alan R. Moon,Days of Wonder,2–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+608,spiel_des_jahres,2004,2004,spiel_des_jahres,spiel_des_jahres,nominee,Dicke Luft in der Gruft,Norbert Proena,Zoch,2–4,6,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+609,spiel_des_jahres,2004,2004,spiel_des_jahres,spiel_des_jahres,nominee,Einfach Genial,Reiner Knizia,Kosmos,1–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+610,spiel_des_jahres,2004,2004,spiel_des_jahres,spiel_des_jahres,nominee,Raja,"Wolfgang Kramer, Michael Kiesling",Phalanx,2–5,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+611,spiel_des_jahres,2004,2004,spiel_des_jahres,spiel_des_jahres,nominee,Sankt Petersburg,Michael Tummelhofer,Hans im Glück,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+612,spiel_des_jahres,2005,2005,spiel_des_jahres,spiel_des_jahres,winner,Niagara,Thomas Liesching,Zoch,3–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+613,spiel_des_jahres,2005,2005,spiel_des_jahres,spiel_des_jahres,nominee,Himalaya,Régis Bonnessée,Tilsit,3–4,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+614,spiel_des_jahres,2005,2005,spiel_des_jahres,spiel_des_jahres,nominee,In 80 Tagen um die Welt,Michael Rieneck,Kosmos,2–6,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+615,spiel_des_jahres,2005,2005,spiel_des_jahres,spiel_des_jahres,nominee,Jambo,Rüdiger Dorn,Kosmos,2,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+616,spiel_des_jahres,2005,2005,spiel_des_jahres,spiel_des_jahres,nominee,Verflixxt!,"Wolfgang Kramer, Michael Kiesling",Ravensburger,2–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+617,spiel_des_jahres,2006,2006,spiel_des_jahres,spiel_des_jahres,winner,Thurn und Taxis,"Andreas Seyfarth, Karen Seyfarth",Hans im Glück,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+618,spiel_des_jahres,2006,2006,spiel_des_jahres,spiel_des_jahres,nominee,Aqua Romana,Martin Schlegel,Queen Games,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+619,spiel_des_jahres,2006,2006,spiel_des_jahres,spiel_des_jahres,nominee,Blue Moon City,Reiner Knizia,Kosmos,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+620,spiel_des_jahres,2006,2006,spiel_des_jahres,spiel_des_jahres,nominee,Just 4 Fun,Jürgen P. K. Grunau,Kosmos,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+621,spiel_des_jahres,2006,2006,spiel_des_jahres,spiel_des_jahres,nominee,Seeräuber,Stefan Dorra,Queen Games,3–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+622,spiel_des_jahres,2007,2007,spiel_des_jahres,spiel_des_jahres,winner,Zooloretto,Michael Schacht,Abacusspiele,3–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+623,spiel_des_jahres,2007,2007,spiel_des_jahres,spiel_des_jahres,nominee,Der Dieb von Bagdad,Thorsten Gimmler,Queen Games,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+624,spiel_des_jahres,2007,2007,spiel_des_jahres,spiel_des_jahres,nominee,Die Baumeister von Arkadia,Rüdiger Dorn,Ravensburger,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+625,spiel_des_jahres,2007,2007,spiel_des_jahres,spiel_des_jahres,nominee,Jenseits von Theben,Peter Prinz,Queen Games,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+626,spiel_des_jahres,2007,2007,spiel_des_jahres,spiel_des_jahres,nominee,Yspahan,Sébastien Pauchon,Ystari/Huch & Friends,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+627,spiel_des_jahres,2008,2008,spiel_des_jahres,spiel_des_jahres,winner,Keltis,Reiner Knizia,Kosmos,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+628,spiel_des_jahres,2008,2008,spiel_des_jahres,spiel_des_jahres,nominee,Blox,"Wolfgang Kramer, Jürgen P. K. Grunau, Hans Raggan",Ravensburger,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+629,spiel_des_jahres,2008,2008,spiel_des_jahres,spiel_des_jahres,nominee,Stone Age,Michael Tummelhofer,Hans im Glück,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+630,spiel_des_jahres,2008,2008,spiel_des_jahres,spiel_des_jahres,nominee,Suleika,Dominique Ehrhard,Zoch,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+631,spiel_des_jahres,2008,2008,spiel_des_jahres,spiel_des_jahres,nominee,Wie verhext,Andreas Pelikan,Alea/Ravensburger,3–5,9,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+632,spiel_des_jahres,2009,2009,spiel_des_jahres,spiel_des_jahres,winner,Dominion,Donald X. Vaccarino,Hans im Glück,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+633,spiel_des_jahres,2009,2009,spiel_des_jahres,spiel_des_jahres,nominee,Fauna,Friedemann Friese,Huch & Friends,2–6,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+634,spiel_des_jahres,2009,2009,spiel_des_jahres,spiel_des_jahres,nominee,Finca,"Ralf zur Linde, Wolfgang Sentker",Hans im Glück,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+635,spiel_des_jahres,2009,2009,spiel_des_jahres,spiel_des_jahres,nominee,Fits,Reiner Knizia,Ravensburger,1–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+636,spiel_des_jahres,2009,2009,spiel_des_jahres,spiel_des_jahres,nominee,Pandemie,Matt Leacock,Pegasus Spiele,2–4,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+637,spiel_des_jahres,2010,2010,spiel_des_jahres,spiel_des_jahres,winner,Dixit,Jean-Louis Roubira,Libellud,3–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+638,spiel_des_jahres,2010,2010,spiel_des_jahres,spiel_des_jahres,nominee,A la carte,Karl-Heinz Schmiel,Moskito/Heidelberger Spieleverlag,3–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+639,spiel_des_jahres,2010,2010,spiel_des_jahres,spiel_des_jahres,nominee,Fresko,"Marco Ruskowski, Marcel Süßelbeck",Queen Games,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+640,spiel_des_jahres,2010,2010,spiel_des_jahres,spiel_des_jahres,nominee,Identik,"William P. Jacobson, Amanda A. Kohout",Asmodée,3–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+641,spiel_des_jahres,2010,2010,spiel_des_jahres,spiel_des_jahres,nominee,Im Wandel der Zeiten – Das Würfelspiel – Bronzezeit,Matt Leacock,Pegasus Spiele,1–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+642,spiel_des_jahres,2011,2011,spiel_des_jahres,spiel_des_jahres,winner,Qwirkle,Susan McKinley Ross,Schmidt,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+643,spiel_des_jahres,2011,2011,spiel_des_jahres,spiel_des_jahres,nominee,Asara,"Wolfgang Kramer, Michael Kiesling",Ravensburger,2–4,9,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+644,spiel_des_jahres,2011,2011,spiel_des_jahres,spiel_des_jahres,nominee,Die verbotene Insel,Matt Leacock,Schmidt,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+645,spiel_des_jahres,2012,2012,spiel_des_jahres,spiel_des_jahres,winner,Kingdom Builder,Donald X. Vaccarino,Queen Games,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+646,spiel_des_jahres,2012,2012,spiel_des_jahres,spiel_des_jahres,nominee,Eselsbrücke,"Stefan Dorra, Ralf zur Linde",Schmidt,3–12,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+647,spiel_des_jahres,2012,2012,spiel_des_jahres,spiel_des_jahres,nominee,Vegas,Rüdiger Dorn,Alea/Ravensburger,2–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+648,spiel_des_jahres,2013,2013,spiel_des_jahres,spiel_des_jahres,winner,Hanabi,Antoine Bauza,Abacusspiele,2–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+649,spiel_des_jahres,2013,2013,spiel_des_jahres,spiel_des_jahres,nominee,Augustus,Paolo Mori,Hurrican,2–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+650,spiel_des_jahres,2013,2013,spiel_des_jahres,spiel_des_jahres,nominee,Qwixx,Steffen Benndorf,Nürnberger-Spielkarten-Verlag,2–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+651,spiel_des_jahres,2014,2014,spiel_des_jahres,spiel_des_jahres,winner,Camel Up,Steffen Bogen,Eggertspiele/Pegasus Spiele,2–8,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+652,spiel_des_jahres,2014,2014,spiel_des_jahres,spiel_des_jahres,nominee,Concept,"Gaëtan Beaujannot, Alain Rivollet",Repos Production,4–16,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+653,spiel_des_jahres,2014,2014,spiel_des_jahres,spiel_des_jahres,nominee,Splendor,Marc André,Space Cowboys,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+654,spiel_des_jahres,2015,2015,spiel_des_jahres,spiel_des_jahres,winner,Colt Express,Christophe Raimbault,Ludonaute,2–6,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+655,spiel_des_jahres,2015,2015,spiel_des_jahres,spiel_des_jahres,nominee,Machi Koro,Masao Suganuma,Kosmos,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+656,spiel_des_jahres,2015,2015,spiel_des_jahres,spiel_des_jahres,nominee,The Game,Steffen Benndorf,Nürnberger-Spielkarten-Verlag,1–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+657,spiel_des_jahres,2016,2016,spiel_des_jahres,spiel_des_jahres,winner,Codenames,Vlaada Chvátil,Czech Games Edition/Heidelberger Spieleverlag,2–8,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+658,spiel_des_jahres,2016,2016,spiel_des_jahres,spiel_des_jahres,nominee,Imhotep,Phil Walker-Harding,Kosmos,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+659,spiel_des_jahres,2016,2016,spiel_des_jahres,spiel_des_jahres,nominee,Karuba,Rüdiger Dorn,Haba,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+660,spiel_des_jahres,2017,2017,spiel_des_jahres,spiel_des_jahres,winner,Kingdomino,Bruno Cathala,Pegasus Spiele,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+661,spiel_des_jahres,2017,2017,spiel_des_jahres,spiel_des_jahres,nominee,Magic Maze,Kasper Lapp,Pegasus Spiele/Sit down,2–8,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+662,spiel_des_jahres,2017,2017,spiel_des_jahres,spiel_des_jahres,nominee,Wettlauf nach El Dorado,Reiner Knizia,Ravensburger,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+663,spiel_des_jahres,2018,2018,spiel_des_jahres,spiel_des_jahres,winner,Azul,Michael Kiesling,Next Move/Plan B Games,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+664,spiel_des_jahres,2018,2018,spiel_des_jahres,spiel_des_jahres,nominee,Luxor,Rüdiger Dorn,Queen Games,2–8,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+665,spiel_des_jahres,2018,2018,spiel_des_jahres,spiel_des_jahres,nominee,The Mind,Wolfgang Warsch,Nürnberger-Spielkarten-Verlag,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+666,spiel_des_jahres,2019,2019,spiel_des_jahres,spiel_des_jahres,winner,Just One,"Ludovic Roudy, Bruno Sautter",Repos Production,3–7,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+667,spiel_des_jahres,2019,2019,spiel_des_jahres,spiel_des_jahres,nominee,Lama,Reiner Knizia,Amigo,2–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+668,spiel_des_jahres,2019,2019,spiel_des_jahres,spiel_des_jahres,nominee,Werwörter,Ted Alspach,Ravensburger,4–10,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+669,spiel_des_jahres,2020,2020,spiel_des_jahres,spiel_des_jahres,winner,Pictures,"Daniela Stöhr, Christian Stöhr",PD-Verlag,3–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+670,spiel_des_jahres,2020,2020,spiel_des_jahres,spiel_des_jahres,nominee,My City,Reiner Knizia,Kosmos,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+671,spiel_des_jahres,2020,2020,spiel_des_jahres,spiel_des_jahres,nominee,Nova Luna,"Uwe Rosenberg, Corné van Moorsel",Edition Spielwiese/Pegasus Spiele,1–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+672,spiel_des_jahres,2021,2021,spiel_des_jahres,spiel_des_jahres,winner,MicroMacro: Crime City,Johannes Sich,Edition Spielwiese/Pegasus Spiele,1–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+673,spiel_des_jahres,2021,2021,spiel_des_jahres,spiel_des_jahres,nominee,Die Abenteuer des Robin Hood,Michael Menzel,Kosmos,2–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+674,spiel_des_jahres,2021,2021,spiel_des_jahres,spiel_des_jahres,nominee,Zombie Teenz Evolution,Annick Lobet,Scorpion Masqué,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+675,spiel_des_jahres,2022,2022,spiel_des_jahres,spiel_des_jahres,winner,Cascadia,Randy Flynn,Flatout Games/AEG/Kosmos,1–4,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+676,spiel_des_jahres,2022,2022,spiel_des_jahres,spiel_des_jahres,nominee,Scout,Kei Kajino,Oink Games,3–5,9,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+677,spiel_des_jahres,2022,2022,spiel_des_jahres,spiel_des_jahres,nominee,Top Ten,Aurélien Picolet,Cocktail Games,4–9,12,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+678,spiel_des_jahres,2023,2023,spiel_des_jahres,spiel_des_jahres,winner,Dorfromantik – Das Brettspiel,"Lukas Zach, Michael Palm",Pegasus Spiele,1–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+679,spiel_des_jahres,2023,2023,spiel_des_jahres,spiel_des_jahres,nominee,Fun Facts,Kasper Lapp,Repos Production,4–8,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+680,spiel_des_jahres,2023,2023,spiel_des_jahres,spiel_des_jahres,nominee,Next Station: London,Matthew Dunstan,HCM Kinzel,1–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+681,spiel_des_jahres,2024,2024,spiel_des_jahres,spiel_des_jahres,winner,Sky Team,Luc Rémond,Kosmos/Scorpion Masqué,2,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+682,spiel_des_jahres,2024,2024,spiel_des_jahres,spiel_des_jahres,nominee,Auf den Wegen von Darwin,"Grégory Grard, Matthieu Verdier",Sorry We Are French,2–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+683,spiel_des_jahres,2024,2024,spiel_des_jahres,spiel_des_jahres,nominee,Captain Flip,"Paolo Mori, Remo Conzadori",PlayPunk,2–5,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+684,spiel_des_jahres,2025,2025,spiel_des_jahres,spiel_des_jahres,winner,Bomb Busters,Hisashi Hayashi,Pegasus Spiele,2–5,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+685,spiel_des_jahres,2025,2025,spiel_des_jahres,spiel_des_jahres,nominee,Flip 7,Eric Olsen,Kosmos/The Op Games,3–18,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+686,spiel_des_jahres,2025,2025,spiel_des_jahres,spiel_des_jahres,nominee,Krakel Orakel,7 Bazis,Topp,2–8,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+687,spiel_des_jahres,2026,2026,spiel_des_jahres,spiel_des_jahres,winner,Dito!,Martin Ang,Game Factory,3–7,10,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+688,spiel_des_jahres,2026,2026,spiel_des_jahres,spiel_des_jahres,nominee,Cozy Stickerville,Corey Konieczka,Unexpected Games,1–6,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres
+689,spiel_des_jahres,2026,2026,spiel_des_jahres,spiel_des_jahres,nominee,Morty Sorty Magic Shop,Markus Slawitscheck,Schmidt,2–4,8,https://de.wikipedia.org/wiki/Spiel_des_Jahres

@@ -22,37 +22,37 @@ _Generated 2026-11-22 21:28 UTC by `bgg_pipeline.data_quality`._
 
 | Status | Layer | Check | Description | Failing rows |
 |---|---|---|---|---:|
-| ⚠️ WARN | gold | `warn_extreme_playing_time` | playing time above 24 h (monster wargames or data entry errors - review before averaging) | 7 |
-| ⚠️ WARN | gold | `warn_future_year` | games announced for a future year (not yet released, excluded from market marts) | 26 |
-| ⚠️ WARN | gold | `warn_reliable_game_without_mechanic` | well-rated games (>= 30 ratings) with no mechanic assigned - invisible in mechanic marts | 53 |
-| ⚠️ WARN | silver | `silver_min_gt_max_playtime` | min_playtime > max_playtime | 3 |
-| ⚠️ WARN | silver | `silver_no_mechanic` | game without any mechanic link | 570 |
-| ⚠️ WARN | silver | `silver_playtime_over_24h` | playing_time > 24 h | 7 |
-| ⚠️ WARN | silver | `silver_rated_without_weight` | >= 30 ratings but no complexity vote | 23 |
-| ⚠️ WARN | silver | `silver_year_before_1900` | year_published < 1900 (traditional/ancient games) | 38 |
-| ⚠️ WARN | silver | `silver_year_in_future` | year_published > 2026 | 26 |
-| ✅ PASS | gold | `accepted_range_metrics` | ratings in [1, 10], weight in [1, 5], counters non-negative | 0 |
-| ✅ PASS | gold | `assert_tables_not_empty` | every star-schema table is populated | 0 |
-| ✅ PASS | gold | `bridge_weights_sum_to_one` | allocation weights sum to 1 per game, so allocated measures never double count | 0 |
-| ✅ PASS | gold | `games_have_a_snapshot` | every game of dim_game has at least one row in the snapshot fact | 0 |
-| ✅ PASS | gold | `rating_requires_votes` | a snapshot with zero ratings must not carry an average rating | 0 |
-| ✅ PASS | gold | `relationships_bridges` | every bridge row points to an existing game and dimension member | 0 |
-| ✅ PASS | gold | `relationships_fact` | every fact row points to an existing game, snapshot date and year (referential integrity) | 0 |
-| ✅ PASS | gold | `unique_bridge_pairs` | bridge tables contain no duplicated (game, member) pair | 0 |
-| ✅ PASS | gold | `unique_dimension_keys` | dimension keys are unique (also enforced by PRIMARY KEY constraints) | 0 |
-| ✅ PASS | gold | `unique_fact_grain` | fact_game_snapshot has exactly one row per game per snapshot date (declared grain) | 0 |
-| ✅ PASS | gold | `warn_player_count_inconsistent` | min_players greater than max_players (source data entry error on BGG) | 0 |
-| ✅ PASS | gold | `warn_rank_jump` | rank moved by more than 5 000 places between two consecutive snapshots (re-check the source) | 0 |
-| ✅ PASS | silver | `silver_completeness_game_id` | game_id filled for >= 100% of games (actual 100.0%) | 0 |
-| ✅ PASS | silver | `silver_completeness_game_name` | game_name filled for >= 100% of games (actual 100.0%) | 0 |
-| ✅ PASS | silver | `silver_completeness_max_players` | max_players filled for >= 90% of games (actual 96.2%) | 0 |
-| ✅ PASS | silver | `silver_completeness_min_players` | min_players filled for >= 90% of games (actual 98.5%) | 0 |
-| ✅ PASS | silver | `silver_completeness_playing_time` | playing_time filled for >= 75% of games (actual 80.3%) | 0 |
-| ✅ PASS | silver | `silver_completeness_users_rated` | users_rated filled for >= 100% of games (actual 100.0%) | 0 |
-| ✅ PASS | silver | `silver_completeness_year_published` | year_published filled for >= 90% of games (actual 92.4%) | 0 |
-| ✅ PASS | silver | `silver_min_gt_max_players` | min_players > max_players | 0 |
-| ✅ PASS | silver | `silver_quarantine` | records rejected by the Pydantic contract (see rejected_records.parquet) | 0 |
-| ✅ PASS | silver | `silver_unique_game_id` | game_id is unique | 0 |
+| WARN | gold | `warn_extreme_playing_time` | playing time above 24 h (monster wargames or data entry errors - review before averaging) | 7 |
+| WARN | gold | `warn_future_year` | games announced for a future year (not yet released, excluded from market marts) | 26 |
+| WARN | gold | `warn_reliable_game_without_mechanic` | well-rated games (>= 30 ratings) with no mechanic assigned - invisible in mechanic marts | 53 |
+| WARN | silver | `silver_min_gt_max_playtime` | min_playtime > max_playtime | 3 |
+| WARN | silver | `silver_no_mechanic` | game without any mechanic link | 570 |
+| WARN | silver | `silver_playtime_over_24h` | playing_time > 24 h | 7 |
+| WARN | silver | `silver_rated_without_weight` | >= 30 ratings but no complexity vote | 23 |
+| WARN | silver | `silver_year_before_1900` | year_published < 1900 (traditional/ancient games) | 38 |
+| WARN | silver | `silver_year_in_future` | year_published > 2026 | 26 |
+| PASS | gold | `accepted_range_metrics` | ratings in [1, 10], weight in [1, 5], counters non-negative | 0 |
+| PASS | gold | `assert_tables_not_empty` | every star-schema table is populated | 0 |
+| PASS | gold | `bridge_weights_sum_to_one` | allocation weights sum to 1 per game, so allocated measures never double count | 0 |
+| PASS | gold | `games_have_a_snapshot` | every game of dim_game has at least one row in the snapshot fact | 0 |
+| PASS | gold | `rating_requires_votes` | a snapshot with zero ratings must not carry an average rating | 0 |
+| PASS | gold | `relationships_bridges` | every bridge row points to an existing game and dimension member | 0 |
+| PASS | gold | `relationships_fact` | every fact row points to an existing game, snapshot date and year (referential integrity) | 0 |
+| PASS | gold | `unique_bridge_pairs` | bridge tables contain no duplicated (game, member) pair | 0 |
+| PASS | gold | `unique_dimension_keys` | dimension keys are unique (also enforced by PRIMARY KEY constraints) | 0 |
+| PASS | gold | `unique_fact_grain` | fact_game_snapshot has exactly one row per game per snapshot date (declared grain) | 0 |
+| PASS | gold | `warn_player_count_inconsistent` | min_players greater than max_players (source data entry error on BGG) | 0 |
+| PASS | gold | `warn_rank_jump` | rank moved by more than 5 000 places between two consecutive snapshots (re-check the source) | 0 |
+| PASS | silver | `silver_completeness_game_id` | game_id filled for >= 100% of games (actual 100.0%) | 0 |
+| PASS | silver | `silver_completeness_game_name` | game_name filled for >= 100% of games (actual 100.0%) | 0 |
+| PASS | silver | `silver_completeness_max_players` | max_players filled for >= 90% of games (actual 96.2%) | 0 |
+| PASS | silver | `silver_completeness_min_players` | min_players filled for >= 90% of games (actual 98.5%) | 0 |
+| PASS | silver | `silver_completeness_playing_time` | playing_time filled for >= 75% of games (actual 80.3%) | 0 |
+| PASS | silver | `silver_completeness_users_rated` | users_rated filled for >= 100% of games (actual 100.0%) | 0 |
+| PASS | silver | `silver_completeness_year_published` | year_published filled for >= 90% of games (actual 92.4%) | 0 |
+| PASS | silver | `silver_min_gt_max_players` | min_players > max_players | 0 |
+| PASS | silver | `silver_quarantine` | records rejected by the Pydantic contract (see rejected_records.parquet) | 0 |
+| PASS | silver | `silver_unique_game_id` | game_id is unique | 0 |
 
 ## Completeness of Silver `games`
 

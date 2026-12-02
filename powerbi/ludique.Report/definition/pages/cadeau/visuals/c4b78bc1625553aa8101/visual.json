@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "c4b78bc1625553aa8101",
+  "position": {
+    "x": 16,
+    "y": 120,
+    "z": 2000,
+    "width": 820,
+    "height": 290,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_mois"
+                    }
+                  },
+                  "Property": "mois"
+                }
+              },
+              "queryRef": "dim_mois.mois",
+              "nativeQueryRef": "mois"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Jeux par mois de pic"
+                }
+              },
+              "queryRef": "Mesures.Jeux par mois de pic",
+              "nativeQueryRef": "Jeux par mois de pic"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Le mois où l''on cherche le plus un jeu sur Google'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nombre de jeux dont l''intérêt culmine ce mois-là (1 = janvier, 12 = décembre)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

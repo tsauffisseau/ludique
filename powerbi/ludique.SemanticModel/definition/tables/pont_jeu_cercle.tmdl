@@ -1,0 +1,26 @@
+/// Les cercles de chaque jeu publié en français. Un jeu primé et vendu a trois lignes (catalogue, cœur, primés, ventes). Filtre les jeux dans les deux sens dans Power BI.
+table pont_jeu_cercle
+
+	/// Le jeu.
+	column jeu_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: jeu_id
+
+	/// Le cercle.
+	column cercle_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: cercle_id
+
+	partition pont_jeu_cercle = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "pont_jeu_cercle.parquet"))
+				in
+					Source

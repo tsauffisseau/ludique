@@ -1,0 +1,888 @@
+# Dictionnaire des données du schéma en étoile.
+#
+# Écrit en phase 4, exécuté par dbt depuis la phase 5 (`dbt build` lance ces tests).
+# Le prototype pandas de la phase 4 (src/bgg_pipeline/france/star.py) reste la référence de
+# parité : python -m bgg_pipeline.france.parity compare ses tables à celles de dbt.
+# meta.phase: 5 = colonne calculée par dbt seulement (absente du prototype).
+
+version: 2
+
+models:
+  # ---------------------------------------------------------------- dimensions
+  - name: dim_jeu
+    description: >
+      Un jeu de société, identifié par son identifiant BoardGameGeek. Réunit le cercle élargi
+      (jeux classés sur BGG), le cœur (jeux primés ou vendus en France) et les jeux témoins de
+      Google Trends. Une ligne -1 « Jeu non rapproché » reçoit les faits sans jeu identifié.
+    config:
+      meta:
+        grain: un jeu BGG
+        sources: BGG XML API (thing, versions), palmarès, meilleures ventes, Google Trends
+    columns:
+      - name: jeu_id
+        description: Identifiant BGG du jeu. -1 pour le membre inconnu.
+        data_type: bigint
+        data_tests: [unique, not_null]
+      - name: nom_bgg
+        description: Nom principal sur BGG, souvent anglais.
+        data_type: string
+        data_tests: [not_null]
+      - name: nom_fr
+        description: >
+          Titre français tel que les sources françaises l'écrivent : As d'Or le plus récent,
+          sinon meilleures ventes, sinon requête Google Trends. Vide hors du cœur et pour
+          les jeux primés seulement en Allemagne.
+        data_type: string
+      - name: nom_affiche
+        description: Le nom français s'il existe, sinon le nom BGG. C'est le nom montré dans le rapport.
+        data_type: string
+        data_tests: [not_null]
+      - name: annee_sortie
+        description: Année de première publication, tous pays confondus (BGG).
+        data_type: int
+      - name: annee_edition_fr
+        description: >
+          Année de la première édition française connue de BGG (versions en français). Une année
+          plus de deux ans avant la sortie est tenue pour une erreur de saisie et ignorée.
+        data_type: int
+      - name: annee_ref
+        description: >
+          Année de référence pour le public français : l'édition française si elle est connue,
+          sinon l'année de sortie (note de cadrage, « L'année qui compte »).
+        data_type: int
+      - name: delai_traduction_ans
+        description: Années entre la sortie et la première édition française. Négatif ou nul si le jeu est sorti d'abord en France.
+        data_type: int
+      - name: periode_naissance
+        description: >
+          Période d'analyse de l'année de référence, en texte (fiche jeu). Attribut descriptif :
+          les visuels par période passent par dim_annee et l'année de chaque fait.
+        data_type: string
+      - name: epoque_naissance
+        description: Époque nommée de l'année de référence, en texte (fiche jeu, score de vitrine).
+        data_type: string
+      - name: a_edition_fr
+        description: Vrai si BGG recense au moins une édition en français. Définit le catalogue en français.
+        data_type: boolean
+        data_tests: [not_null]
+      - name: est_prime
+        description: Vrai si le jeu est lauréat, nommé ou recommandé à l'As d'Or ou à un prix allemand (rapprochement fiable).
+        data_type: boolean
+        data_tests: [not_null]
+      - name: est_vendu
+        description: Vrai si le jeu apparaît au moins une fois dans les meilleures ventes capturées (rapprochement fiable).
+        data_type: boolean
+        data_tests: [not_null]
+      - name: dans_coeur
+        description: Primé ou vendu. Le cœur = les jeux que le public français a vus.
+        data_type: boolean
+        data_tests: [not_null]
+      - name: est_temoin
+        description: Jeu témoin de Google Trends (classiques et repères modernes).
+        data_type: boolean
+        data_tests: [not_null]
+      - name: duree_min
+        description: Durée de partie annoncée par l'éditeur, en minutes (BGG playing_time).
+        data_type: double
+      - name: duree_classe
+        description: Classe de durée.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: ["30 min ou moins", "31 à 60 min", "plus d’une heure"]}}
+      - name: joueurs_min
+        description: Nombre minimum de joueurs.
+        data_type: int
+      - name: joueurs_max
+        description: Nombre maximum de joueurs.
+        data_type: int
+      - name: age_min
+        description: Âge minimum annoncé.
+        data_type: int
+      - name: complexite
+        description: >
+          Complexité moyenne votée sur BGG (1 à 5), seulement si au moins 10 votes. Un vote de
+          passionnés, tiré vers le haut : à comparer entre jeux, pas à lire dans l'absolu.
+        data_type: double
+      - name: nb_votes_complexite
+        description: Nombre de votes de complexité sur BGG.
+        data_type: int
+      - name: nb_notes_bgg
+        description: Nombre de notes BGG. Sert au filtre de seuil (30, 100, 500) du cercle élargi, pas à juger le jeu.
+        data_type: int
+      - name: rang_bgg
+        description: Rang BGG du jour de collecte. Comparaison seulement (H5), jamais une mesure de qualité.
+        data_type: int
+      - name: est_coop
+        description: Mécanique BGG « Cooperative Game ».
+        data_type: boolean
+        data_tests: [not_null]
+      - name: est_solo
+        description: Mécanique BGG « Solo / Solitaire Game ».
+        data_type: boolean
+        data_tests: [not_null]
+      - name: nb_langues
+        description: Nombre de langues dans lesquelles BGG recense une édition.
+        data_type: int
+      - name: editeurs_fr
+        description: Éditeurs des éditions françaises, séparés par « | » (affichage ; l'analyse passe par pont_jeu_editeur).
+        data_type: string
+      - name: url_bgg
+        description: Lien vers la fiche BGG.
+        data_type: string
+      - name: volume_boite_l
+        description: >
+          Volume de la boîte de l'édition française, en litres (médiane des éditions mesurées
+          sur BGG ; hors de 0,05 à 60 litres, erreur de saisie ignorée). Vide si aucune
+          édition française n'est mesurée.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: taille_boite
+        description: Classe de volume de la boîte.
+        data_type: string
+        config: {meta: {phase: 5}}
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['petite (moins d’un litre)', 'moyenne (1 à 5 litres)', 'grande (plus de 5 litres)']
+      - name: nb_illustrateurs
+        description: Nombre d'illustrateurs crédités sur BGG (« (Uncredited) » exclu).
+        data_type: bigint
+        config: {meta: {phase: 5}}
+      - name: est_finance_participatif
+        description: Le jeu appartient à une famille BGG « Crowdfunding » (Kickstarter, Gamefound…).
+        data_type: boolean
+        config: {meta: {phase: 5}}
+      - name: a_figurines
+        description: Le jeu appartient à la famille BGG « Components - Miniatures ».
+        data_type: boolean
+        config: {meta: {phase: 5}}
+      - name: segment_id
+        description: >
+          Public visé, d'après le centre As d'Or le plus proche (complexité, durée, âge). Vide
+          si l'un des trois manque.
+        data_type: int
+        config: {meta: {phase: 5}}
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_segment'), field: segment_id}}
+      - name: est_suivi_recherches
+        description: Le jeu a une courbe Google Trends (fait_attention_jeu), pour la page L'attention du public.
+        data_type: boolean
+        config: {meta: {phase: 5}}
+      - name: prix_median_constant
+        description: >
+          Prix public médian du jeu dans les captures des meilleures ventes, en euros 2025 (corrigé
+          de l'inflation, indice INSEE). Vide si le jeu n'est jamais apparu avec un prix lisible.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: score_modernite
+        description: >
+          Ressemblance aux jeux qui percent depuis 2019 plutôt qu'à ceux d'avant, de 0 à 100
+          (50 = neutre). Somme des poids de ses critères (int_modernite_poids), passée dans
+          une sigmoïde. Vide si moins de deux attributs connus.
+        data_type: double
+        config: {meta: {phase: 5}}
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 100}}
+      - name: score_visibilite
+        description: >
+          Le plus fort des trois signaux français, de 0 à 100 : prix (pondéré par le statut, le
+          pays et l'ancienneté), captures de ventes et pic Google (échelle logarithmique).
+        data_type: double
+        config: {meta: {phase: 5}}
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 100}}
+      - name: score_fraicheur
+        description: >
+          Récence de l'année de référence, de 0 à 100 : 100 pour l'année en cours, divisée par
+          deux tous les 6 ans (2020 : 50, 2014 : 25).
+        data_type: double
+        config: {meta: {phase: 5}}
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 100}}
+      - name: score_vitrine
+        description: >
+          Moyenne géométrique de la modernité et de la visibilité, multipliée par un bonus de
+          fraîcheur continu (0,6 + 0,4 x fraîcheur / 100). Seulement pour les jeux publiés en
+          français depuis 2005 : avant, ce sont des classiques déjà connus.
+        data_type: double
+        config: {meta: {phase: 5}}
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 100}}
+      - name: raison_vitrine
+        description: "Phrase affichée dans Society, par exemple « Jeu de l’époque actuelle : 20 minutes, coopératif, As d'Or 2021 ». Vide si le score de vitrine est nul."
+        data_type: string
+        config: {meta: {phase: 5}}
+
+  - name: dim_segment
+    description: >
+      Les quatre publics de l'As d'Or (Enfant, Jeu de l'année, Initié, Expert), avec le profil
+      médian de leurs lauréats et nommés depuis 2016. Chaque jeu rejoint le plus proche.
+    config:
+      meta:
+        phase: 5
+        grain: un segment
+        sources: palmarès As d'Or, attributs BGG
+    columns:
+      - name: segment_id
+        description: 1 Enfant, 2 Familial, 3 Initié, 4 Expert.
+        data_type: int
+        config: {meta: {phase: 5}}
+        data_tests: [unique, not_null]
+      - name: segment
+        description: Nom affiché du segment.
+        data_type: string
+        config: {meta: {phase: 5}}
+      - name: categorie_as_dor
+        description: Catégorie de l'As d'Or qui définit le segment.
+        data_type: string
+        config: {meta: {phase: 5}}
+      - name: nb_jeux_reference
+        description: Lauréats et nommés qui définissent le centre.
+        data_type: bigint
+        config: {meta: {phase: 5}}
+      - name: centre_complexite
+        description: Complexité médiane des jeux de référence.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: centre_duree_min
+        description: Durée médiane des jeux de référence, en minutes.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: centre_age_min
+        description: Âge minimum médian des jeux de référence.
+        data_type: double
+        config: {meta: {phase: 5}}
+
+  - name: dim_cercle
+    description: >
+      Les cercles de jeux que le rapport compare : catalogue, cœur, primés, meilleures ventes.
+    config:
+      meta:
+        phase: 5
+        grain: un cercle
+        sources: règles du rapport
+    columns:
+      - name: cercle_id
+        description: 1 Catalogue, 2 Cœur, 3 Primés, 4 Meilleures ventes.
+        data_type: int
+        data_tests: [unique, not_null]
+      - name: cercle
+        description: Nom affiché.
+        data_type: string
+      - name: description
+        description: Ce que contient le cercle.
+        data_type: string
+
+  - name: pont_jeu_cercle
+    description: >
+      Les cercles de chaque jeu publié en français. Un jeu primé et vendu a trois lignes
+      (catalogue, cœur, primés, ventes). Filtre les jeux dans les deux sens dans Power BI.
+    config:
+      meta:
+        phase: 5
+        grain: un jeu dans un cercle
+        sources: dim_jeu
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments: {combination_of_columns: [jeu_id, cercle_id]}
+    columns:
+      - name: jeu_id
+        description: Le jeu.
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: cercle_id
+        description: Le cercle.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_cercle'), field: cercle_id}}
+
+  - name: fait_couverture
+    description: >
+      Les couvertures mesurées pour « L'ère du beau » : 25 jeux par époque choisis par une règle
+      (les plus visibles en France ; classiques pour l'époque 1), plus des choix perso à écarter
+      des comparaisons. Image : catalogue Society, sinon vignette BoardGameGeek.
+    config:
+      meta:
+        phase: 5
+        grain: une couverture
+        sources: couvertures Society et BoardGameGeek, mesurées par couvertures.py
+    columns:
+      - name: jeu_id
+        description: Identifiant BGG du jeu (pas toujours dans dim_jeu pour les choix perso récents).
+        data_type: bigint
+        data_tests: [unique, not_null]
+      - name: epoque_id
+        description: Époque du jeu dans l'échantillon.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_epoque'), field: epoque_id}}
+      - name: rang
+        description: Rang dans l'époque (visibilité décroissante ; ordre de la liste pour les classiques).
+        data_type: int
+      - name: nom_affiche
+        description: Nom du jeu.
+        data_type: string
+      - name: est_choix_perso
+        description: Jeu ajouté à la main, hors de la règle de choix.
+        data_type: boolean
+      - name: image_url
+        description: Adresse de l'image de la couverture.
+        data_type: string
+      - name: luminosite
+        description: Luminosité moyenne des pixels visibles, de 0 à 1.
+        data_type: double
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 1}}
+      - name: saturation
+        description: Saturation moyenne des pixels visibles, de 0 à 1.
+        data_type: double
+      - name: indice_couleur
+        description: Indice de couleur de Hasler et Süsstrunk (0 = gris, plus de 100 = très vif).
+        data_type: double
+      - name: part_claire
+        description: Part des pixels presque blancs.
+        data_type: double
+      - name: part_sombre
+        description: Part des pixels presque noirs.
+        data_type: double
+
+  - name: ref_palette_epoque
+    description: >
+      La palette de chaque époque : les six couleurs dominantes des 25 couvertures de la règle,
+      chacune pesant autant, de la plus présente à la moins présente.
+    config:
+      meta:
+        phase: 5
+        grain: une couleur d'une époque
+        sources: fait_couverture (images)
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments: {combination_of_columns: [epoque_id, rang]}
+    columns:
+      - name: epoque_id
+        description: L'époque.
+        data_type: int
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_epoque'), field: epoque_id}}
+      - name: rang
+        description: 1 = la couleur la plus présente.
+        data_type: int
+      - name: couleur
+        description: Code hexadécimal de la couleur.
+        data_type: string
+      - name: part
+        description: Part des pixels de l'époque proche de cette couleur.
+        data_type: double
+
+  - name: dim_epoque
+    description: >
+      Les époques nommées. Dates et noms provisoires (note de cadrage, section 12) : la
+      détection de ruptures (H1) remplacera les dates, sans changer la structure.
+    config:
+      meta:
+        grain: une époque
+        sources: seed (à la main)
+    columns:
+      - name: epoque_id
+        description: Identifiant, dans l'ordre chronologique.
+        data_type: int
+        data_tests: [unique, not_null]
+      - name: nom
+        description: Nom de l'époque.
+        data_type: string
+        data_tests: [unique, not_null]
+      - name: annee_debut
+        description: Première année incluse. Vide pour la première époque (« avant 1995 »).
+        data_type: int
+      - name: annee_fin
+        description: Dernière année incluse.
+        data_type: int
+        data_tests: [not_null]
+      - name: jeux_typiques
+        description: Exemples pour les légendes.
+        data_type: string
+      - name: statut
+        description: provisoire, ou validée par un test de rupture (H1, H10).
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [provisoire, validée]}}
+      - name: pourquoi
+        description: Une phrase sur ce qui explique l'époque (marché, distribution, format). Récit, à étayer par des sources.
+        data_type: string
+        config: {meta: {phase: 5}}
+      - name: annees
+        description: Les années en clair (« 1995-2004 », « depuis 2023 »), pour les cartes du rapport.
+        data_type: string
+        config: {meta: {phase: 5}}
+
+  - name: dim_annee
+    description: >
+      Le calendrier annuel commun à tous les faits. Chaque fait relie sa propre année
+      (parution française, palmarès, capture des ventes, mois de recherche) à cette table, ce qui
+      permet de comparer les sources période par période sans chemin de filtre ambigu.
+    config:
+      meta:
+        grain: une année
+        sources: généré
+    columns:
+      - name: annee
+        description: L'année.
+        data_type: int
+        data_tests: [unique, not_null]
+      - name: periode_id
+        description: Période d'analyse.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_periode'), field: periode_id}}
+      - name: epoque_id
+        description: Époque nommée.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_epoque'), field: epoque_id}}
+
+  - name: dim_periode
+    description: Les périodes d'analyse, plus fines que les époques, communes à toutes les sources.
+    config:
+      meta:
+        grain: une période
+        sources: seed (à la main)
+    columns:
+      - name: periode_id
+        description: Identifiant, dans l'ordre chronologique (sert au tri dans Power BI).
+        data_type: int
+        data_tests: [unique, not_null]
+      - name: libelle
+        description: Libellé court, par exemple « 2019-22 ».
+        data_type: string
+        data_tests: [unique, not_null]
+      - name: annee_debut
+        description: Première année incluse. Vide pour « avant 1970 ».
+        data_type: int
+      - name: annee_fin
+        description: Dernière année incluse.
+        data_type: int
+        data_tests: [not_null]
+
+  - name: dim_mois
+    description: Calendrier mensuel, de janvier 2004 (début de Google Trends) à décembre 2026.
+    config:
+      meta:
+        grain: un mois
+        sources: généré
+    columns:
+      - name: mois_id
+        description: Premier jour du mois.
+        data_type: date
+        data_tests: [unique, not_null]
+      - name: annee
+        description: Année (relie le mois au calendrier annuel).
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_annee'), field: annee}}
+      - name: mois
+        description: Numéro du mois (1 à 12).
+        data_type: int
+        data_tests: [not_null]
+      - name: libelle
+        description: Libellé court, par exemple « déc. 2024 ».
+        data_type: string
+        data_tests: [not_null]
+      - name: saison_fetes
+        description: Vrai de novembre à janvier, quand tombent 76 % des pics de recherche.
+        data_type: boolean
+        data_tests: [not_null]
+
+  - name: dim_mecanique
+    description: Les mécaniques de jeu de BGG, avec un nom français pour les plus fréquentes.
+    config:
+      meta:
+        grain: une mécanique BGG
+        sources: BGG (liens mechanic), seed mecaniques_fr.csv
+    columns:
+      - name: mecanique_id
+        description: Identifiant BGG de la mécanique.
+        data_type: bigint
+        data_tests: [unique, not_null]
+      - name: nom_bgg
+        description: Nom anglais sur BGG.
+        data_type: string
+        data_tests: [not_null]
+      - name: nom_affiche
+        description: Nom français s'il est traduit, sinon le nom BGG.
+        data_type: string
+        data_tests: [not_null]
+
+  - name: dim_editeur
+    description: Les éditeurs des éditions françaises recensées sur BGG.
+    config:
+      meta:
+        grain: un éditeur (nom tel qu'écrit sur BGG)
+        sources: BGG (versions en français)
+    columns:
+      - name: editeur_id
+        description: Identifiant technique, attribué par ordre alphabétique.
+        data_type: int
+        data_tests: [unique, not_null]
+      - name: nom
+        description: Nom de l'éditeur.
+        data_type: string
+        data_tests: [unique, not_null]
+
+  - name: dim_prix
+    description: Un prix et sa catégorie (As d'Or Jeu de l'année, Kennerspiel des Jahres…).
+    config:
+      meta:
+        grain: un prix × une catégorie
+        sources: seeds/awards.csv
+    columns:
+      - name: prix_id
+        description: Code du prix et de la catégorie.
+        data_type: string
+        data_tests: [unique, not_null]
+      - name: prix
+        description: Nom du prix.
+        data_type: string
+        data_tests: [not_null]
+      - name: categorie
+        description: Nom de la catégorie.
+        data_type: string
+        data_tests: [not_null]
+      - name: pays
+        description: Pays du prix.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [France, Allemagne]}}
+      - name: public
+        description: Public visé par la catégorie.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [famille, initié, expert, enfant, non classé]}}
+
+  # ---------------------------------------------------------------- ponts
+  - name: pont_jeu_mecanique
+    description: Les mécaniques de chaque jeu (un jeu en a plusieurs).
+    config:
+      meta:
+        grain: un jeu × une mécanique
+        sources: BGG (liens mechanic)
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [jeu_id, mecanique_id]
+    columns:
+      - name: jeu_id
+        description: Le jeu.
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: mecanique_id
+        description: La mécanique.
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_mecanique'), field: mecanique_id}}
+
+  - name: pont_jeu_editeur
+    description: Les éditeurs français de chaque jeu.
+    config:
+      meta:
+        grain: un jeu × un éditeur français
+        sources: BGG (versions en français)
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [jeu_id, editeur_id]
+    columns:
+      - name: jeu_id
+        description: Le jeu.
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: editeur_id
+        description: L'éditeur.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_editeur'), field: editeur_id}}
+      - name: premiere_annee
+        description: Année de sa première édition française de ce jeu.
+        data_type: int
+      - name: edition_fr_seule
+        description: Vrai si l'éditeur a publié une édition uniquement en français (localisation), pas une boîte multilingue.
+        data_type: boolean
+        data_tests: [not_null]
+
+  # ---------------------------------------------------------------- faits
+  - name: fait_sortie_fr
+    description: >
+      La parution en français : une ligne par jeu du catalogue en français, datée de sa première
+      édition française. C'est le fait qui compte « ce que les éditeurs ont proposé » chaque année.
+    config:
+      meta:
+        grain: un jeu publié en français (sa première édition française)
+        sources: BGG (versions en français)
+    columns:
+      - name: jeu_id
+        description: Le jeu.
+        data_type: bigint
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: annee
+        description: Année de la première édition française, à défaut année de sortie.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_annee'), field: annee}}
+      - name: annee_connue_par
+        description: D'où vient l'année.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [édition française, sortie]}}
+
+  - name: fait_prix
+    description: Les palmarès de l'As d'Or et des prix allemands, une ligne par jeu cité.
+    config:
+      meta:
+        grain: une citation d'un jeu à un prix une année (lauréat, nommé, recommandé)
+        sources: seeds/awards.csv, seeds/award_bgg_links.csv
+    columns:
+      - name: prix_entree_id
+        description: Identifiant de la citation (seed).
+        data_type: int
+        data_tests: [unique, not_null]
+      - name: prix_id
+        description: Le prix et sa catégorie.
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_prix'), field: prix_id}}
+      - name: jeu_id
+        description: Le jeu, ou -1 si le rapprochement n'est pas fiable (confiance low ou none).
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: annee
+        description: Année du palmarès.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_annee'), field: annee}}
+      - name: statut
+        description: Rang obtenu.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [lauréat, nommé, recommandé, prix spécial]}}
+      - name: titre_source
+        description: Titre tel qu'écrit dans le palmarès.
+        data_type: string
+        data_tests: [not_null]
+      - name: confiance_rapprochement
+        description: Confiance du rapprochement titre → BGG.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [high, medium, override, low, none]}}
+
+  - name: fait_ventes
+    description: >
+      Les meilleures ventes de Philibert, capturées par la Wayback Machine. Seules les lignes
+      « jeu » et « extension » sont gardées ; les accessoires et cartes à collectionner sont écartés.
+    config:
+      meta:
+        grain: une ligne d'un classement capturé (une date × un rang)
+        sources: data/france/bestsellers.parquet, seeds/bestseller_bgg_links.csv
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [date_capture, rang]
+    columns:
+      - name: vente_ligne_id
+        description: Identifiant technique.
+        data_type: bigint
+        data_tests: [unique, not_null]
+      - name: date_capture
+        description: Date de la capture Wayback Machine.
+        data_type: date
+        data_tests: [not_null]
+      - name: mois_id
+        description: Mois de la capture.
+        data_type: date
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_mois'), field: mois_id}}
+      - name: rang
+        description: Rang dans le classement du jour (1 = meilleure vente).
+        data_type: int
+        data_tests: [not_null]
+      - name: jeu_id
+        description: Le jeu, ou -1 si le rapprochement n'est pas fiable (seuls high et override sont gardés).
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: titre_source
+        description: Titre nettoyé tel que Philibert l'affiche.
+        data_type: string
+        data_tests: [not_null]
+      - name: type_ligne
+        description: jeu ou extension.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [jeu, extension]}}
+      - name: produit_id
+        description: Identifiant produit de Philibert.
+        data_type: bigint
+      - name: prix_public
+        description: Prix affiché avant remise, en euros courants (le plus haut du bloc produit). Vide si illisible ou sous 5 €.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: prix_paye
+        description: Prix remisé s'il y en a un, sinon le prix public, en euros courants.
+        data_type: double
+        config: {meta: {phase: 5}}
+      - name: prix_public_constant
+        description: Prix public en euros 2025, corrigé de l'inflation (indice INSEE de l'année de capture).
+        data_type: double
+        config: {meta: {phase: 5}}
+
+  - name: fait_recherches
+    description: >
+      L'intérêt Google en France, mois par mois, en indice Dixit (Dixit à son pic = 100), pour
+      les jeux suivis et les jeux témoins. Un jeu témoin garde sa requête française soignée.
+    config:
+      meta:
+        grain: un jeu × un mois
+        sources: data/france/trends_monthly.parquet, data/france/trends_controls.parquet
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [jeu_id, mois_id]
+    columns:
+      - name: jeu_id
+        description: Le jeu.
+        data_type: bigint
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: mois_id
+        description: Le mois.
+        data_type: date
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_mois'), field: mois_id}}
+      - name: indice_dixit
+        description: Intérêt du mois, ramené à l'échelle de Dixit à son pic (= 100).
+        data_type: double
+        data_tests: [not_null]
+      - name: valeur_brute
+        description: Valeur 0-100 rendue par Google pour la requête, avant mise à l'échelle.
+        data_type: double
+      - name: requete
+        description: Terme ou sujet (/m/…) demandé à Google.
+        data_tests: [not_null]
+        data_type: string
+      - name: serie
+        description: jeu (suivi parce que primé) ou témoin.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [jeu, témoin]}}
+
+  - name: fait_attention_jeu
+    description: Le résumé de la courbe de recherche de chaque jeu suivi (pic, demi-vie, rétention).
+    config:
+      meta:
+        grain: un jeu suivi dans Google Trends
+        sources: data/france/trends_game_metrics.parquet
+    columns:
+      - name: jeu_id
+        description: Le jeu.
+        data_type: bigint
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: mesurable
+        description: Faux si la courbe ne mesure pas le jeu (trop faible, homonyme, pic plus d'un an avant la sortie).
+        data_type: boolean
+        data_tests: [not_null]
+      - name: pic_avant_sortie
+        description: Vrai si le pic précède la sortie de plus d'un an (homonyme ou bruit).
+        data_type: boolean
+        data_tests: [not_null]
+      - name: mois_pic
+        description: Mois du plus fort intérêt.
+        data_type: date
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_mois'), field: mois_id}}
+      - name: indice_pic
+        description: Indice Dixit au pic.
+        data_type: double
+      - name: demi_vie_mois
+        description: Mois écoulés entre le pic et le premier mois sous la moitié du pic. Vide si l'intérêt n'est pas encore redescendu.
+        data_type: double
+      - name: retention
+        description: Intérêt des 12 derniers mois rapporté au pic.
+        data_type: double
+      - name: attention_totale
+        description: Somme des indices mensuels depuis 2004.
+        data_type: double
+      - name: indice_12_mois
+        description: Indice moyen des 12 derniers mois.
+        data_type: double
+      - name: strategie_requete
+        description: Comment la requête a été choisie.
+        data_type: string
+        data_tests:
+          - accepted_values: {arguments: {values: [topic, term, term_jeu, override]}}
+      - name: requete
+        description: Terme ou sujet demandé à Google.
+        data_type: string
+      - name: ambigu
+        description: Vrai si le nom du jeu est aussi un mot courant ou un autre sujet.
+        data_type: boolean
+
+  # ---------------------------------------------------------------- référence et paramètre
+  - name: ref_vitrine_society
+    description: Les jeux que Society met déjà en vitrine (case showcase de l'app). Fourni par l'app ; vide en attendant.
+    config:
+      meta:
+        grain: un jeu en vitrine
+        sources: seeds/society_showcase.csv
+    columns:
+      - name: jeu_id
+        description: Le jeu.
+        data_type: bigint
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {arguments: {to: ref('dim_jeu'), field: jeu_id}}
+      - name: en_vitrine_depuis
+        description: Date de mise en vitrine, si connue.
+        data_type: date
+
+  - name: param_seuil_notes
+    description: Les seuils de notes BGG proposés par le filtre du cercle élargi (table déconnectée dans Power BI).
+    config:
+      meta:
+        grain: un seuil
+        sources: généré
+    columns:
+      - name: seuil
+        description: Nombre minimum de notes BGG pour qu'un jeu du catalogue compte.
+        data_type: int
+        data_tests: [unique, not_null]
+      - name: libelle
+        description: Libellé affiché dans le filtre.
+        data_type: string
+        data_tests: [not_null]

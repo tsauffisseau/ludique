@@ -1,0 +1,20 @@
+/// Période B : choisie dans le filtre de la page Les mécaniques (déconnectée).
+table 'Période B'
+
+	column periode_id
+		dataType: int64
+		isHidden
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [periode_id]
+
+	column libelle
+		dataType: string
+		isNameInferred
+		sortByColumn: periode_id
+		summarizeBy: none
+		sourceColumn: [libelle]
+
+	partition 'Période B' = calculated
+		mode: import
+		source = SELECTCOLUMNS(dim_periode, "periode_id", dim_periode[periode_id], "libelle", dim_periode[libelle])

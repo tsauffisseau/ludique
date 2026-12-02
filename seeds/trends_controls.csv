@@ -1,0 +1,13 @@
+name,strategy,query,query_label,ambiguous,suggestions
+La Bonne Paye,topic,/m/01yf17,La Bonne Paye,False,La Bonne Paye (Jeu de société); Jeu de société Hasbro Gaming La Bonne paye (Jeu de société); Hasbro La Bonne Paye Electronique (Jeu de société); La Bonne Paye (Jeu de société)
+Mastermind,topic,/m/01hmjt,Mastermind,False,Mastermind (Jeu de société); Les Cerveaux (Film); Mastermind (Émission de télévision); Cerveau (Marvel Comics)
+Mille Bornes,term,Mille Bornes,Mille Bornes,False,1000 Bornes (Jeu); Dujardin Mille Bornes Plateau (Jeu de société); Mille Bornes (Jeu de cartes); Dujardin Mon premier Mille Bornes (Jeu de société)
+Uno,term,Uno,Uno,False,
+Monopoly,topic,/m/04zk9,Monopoly,False,Monopoly (Jeu); MONOPOLY GO! (Jeu vidéo); McDonald's Monopoly (Sujet); MONOPOLY: Bingo! (Jeu vidéo)
+Cluedo,topic,/m/0c18w,Cluedo,False,Cluedo (Film); Cluedo (Jeu); Clue Black Adder Edition (Jeu vidéo); Cluedo (Émission de télévision)
+Skyjo,term_jeu,Skyjo jeu,Skyjo jeu,True,Magilano Skyjo (Jeu de cartes); Skyjo (Carte à jouer); SkyJoy (Application); Magilano Skyjo Action (Jeu de cartes)
+Dobble,term,Dobble,Dobble,False,Dobble (Jeu de société); Asmodee Dobble 360° (Jeu de société); Dobble (Jeu de cartes); Asmodee Jeu de Dobble (Jeu de société)
+Jungle Speed,term,Jungle Speed,Jungle Speed,False,Jungle Speed (Sujet); Jeu de société Jungle Speed (Jeu de société); Jeu Jungle Speed (Jeu de société); Asmodee Jungle Speed Safari (Carte à jouer)
+Loups-Garous de Thiercelieux,override,loup garou jeu,loup garou jeu,False,Les Loups-garous de Thiercelieux (Jeu); Loups Garous de Thiercelieux Le Pacte (Jeu de société); Best Of Loups-Garous de Thiercelieux (Jeu de société); Les Loups-Garous de Thiercelieux (Jeu de société)
+Les Aventuriers du Rail,topic,/m/050jzx,Les Aventuriers du Rail,False,Les Aventuriers du Rail (Jeu de société); Les Aventuriers du Rail (Jeu de société); Les Aventuriers du Rail (Jeu de société); Les Aventuriers du Rail Europe (Jeu de société)
+Catan,override,Catane jeu,Catane jeu,True,"Catane (Ville à Sicily, Italie); Catanzaro (Ville en Italie); Catania Football Club (Club de football); Catanduva (Ville au Brésil)"

@@ -29,3 +29,19 @@ local_data/
 
 # Generated on every run (a real-data copy lives in docs/results/)
 reports/
+
+# Power BI : le .pbix embarque les données (licence BGG) ; seul le modèle .pbit est versionné
+*.pbix
+
+# dbt : artefacts de compilation et paquets téléchargés
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+# Databricks : état local du bundle
+.databricks/
+dbt/.user.yml
+
+# Power BI (PBIP) : chemin local et cache des données BGG, jamais versionnés
+powerbi/ludique.SemanticModel/definition/expressions.tmdl
+powerbi/**/.pbi/
+powerbi/**/cache.abf

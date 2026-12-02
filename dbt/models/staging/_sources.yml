@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: landing
+    description: >
+      Les extractions brutes de la phase 2, déposées par python -m bgg_pipeline.france.landing.
+      En local, duckdb lit directement les Parquet de data/lake/landing ; sur Databricks, ce sont
+      les tables bronze chargées par spark/bronze_ingest.py depuis S3.
+    schema: "{{ 'bronze' if target.type == 'databricks' else 'landing' }}"
+    config:
+      meta:
+        external_location: "read_parquet('{{ env_var('LUDIQUE_LAKE', '../data/lake') }}/landing/{name}/*.parquet')"
+    tables:
+      - name: bgg_jeux
+        description: Fiches BGG du classement public (≥ 30 notes) et des jeux du cœur hors classement.
+        columns:
+          - name: game_id
+            data_tests: [unique, not_null]
+      - name: bgg_liens
+        description: Liens d'une fiche BGG (mécaniques, catégories, auteurs, éditeurs).
+      - name: bgg_versions
+        description: Éditions d'un jeu, une ligne par édition et par langue.
+      - name: ventes_captures
+        description: Captures archivées du classement des meilleures ventes d'un grand site français.
+      - name: ventes_prix
+        description: Prix affichés dans chaque capture du classement (le plus bas et le plus haut par produit).
+      - name: couvertures
+        description: Mesures de couleur des couvertures de l'échantillon (25 par époque + choix perso).
+      - name: couvertures_palettes
+        description: Les six couleurs dominantes des couvertures de chaque époque.
+      - name: trends_mensuel
+        description: Intérêt Google France mensuel des jeux suivis, en indice Dixit.
+      - name: trends_temoins
+        description: Intérêt Google France mensuel des jeux témoins (classiques et jeux d'ambiance).
+      - name: trends_metriques
+        description: Pic, demi-vie, rétention de l'intérêt Google, une ligne par jeu suivi.

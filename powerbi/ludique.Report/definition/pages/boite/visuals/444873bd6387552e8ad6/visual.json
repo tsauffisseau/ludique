@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "444873bd6387552e8ad6",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 1000,
+    "width": 1248,
+    "height": 90,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "La boîte a fondu",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Plus petite, moins de hasard, plus souvent ensemble, et un marché qui se coupe en deux : les jeux primés pour les familles s'allègent, ceux pour les experts s'alourdissent. En bleu, tout ce qui sort en français ; en orange, les jeux que le public choisit.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

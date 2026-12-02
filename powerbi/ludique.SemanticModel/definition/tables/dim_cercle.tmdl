@@ -1,0 +1,30 @@
+/// Les cercles de jeux que le rapport compare : catalogue, cœur, primés, meilleures ventes.
+table dim_cercle
+
+	/// 1 Catalogue, 2 Cœur, 3 Primés, 4 Meilleures ventes.
+	column cercle_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: cercle_id
+
+	/// Nom affiché.
+	column cercle
+		dataType: string
+		sortByColumn: cercle_id
+		summarizeBy: none
+		sourceColumn: cercle
+
+	/// Ce que contient le cercle.
+	column description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: description
+
+	partition dim_cercle = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "dim_cercle.parquet"))
+				in
+					Source

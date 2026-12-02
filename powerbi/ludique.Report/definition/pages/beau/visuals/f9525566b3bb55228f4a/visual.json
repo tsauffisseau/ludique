@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "f9525566b3bb55228f4a",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 1000,
+    "width": 1248,
+    "height": 110,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "L'ère du beau",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Les boîtes ne sont pas plus criardes : elles sont plus claires. 125 couvertures, 25 par époque, choisies par le public : la luminosité médiane passe de 58 % à 70 %.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Et il y a tout ce que la donnée ne voit pas : illustrations, dorures, matériaux, boîtes mieux pensées. Pour ça, il suffit de regarder le mur des couvertures.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

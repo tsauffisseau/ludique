@@ -1,0 +1,87 @@
+/// Les couvertures mesurées pour « L'ère du beau » : 25 jeux par époque choisis par une règle (les plus visibles en France ; classiques pour l'époque 1), plus des choix perso à écarter des comparaisons. Image : catalogue Society, sinon vignette BoardGameGeek.
+table fait_couverture
+
+	/// Identifiant BGG du jeu (pas toujours dans dim_jeu pour les choix perso récents).
+	column jeu_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: jeu_id
+
+	/// Époque du jeu dans l'échantillon.
+	column epoque_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: epoque_id
+
+	/// Rang dans l'époque (visibilité décroissante ; ordre de la liste pour les classiques).
+	column rang
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: rang
+
+	/// Nom du jeu.
+	column nom_affiche
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nom_affiche
+
+	/// Jeu ajouté à la main, hors de la règle de choix.
+	column est_choix_perso
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: est_choix_perso
+
+	/// Adresse de l'image de la couverture.
+	column image_url
+		dataType: string
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: image_url
+
+	/// Luminosité moyenne des pixels visibles, de 0 à 1.
+	column luminosite
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: luminosite
+
+	/// Saturation moyenne des pixels visibles, de 0 à 1.
+	column saturation
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: saturation
+
+	/// Indice de couleur de Hasler et Süsstrunk (0 = gris, plus de 100 = très vif).
+	column indice_couleur
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: indice_couleur
+
+	/// Part des pixels presque blancs.
+	column part_claire
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: part_claire
+
+	/// Part des pixels presque noirs.
+	column part_sombre
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: part_sombre
+
+	partition fait_couverture = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "fait_couverture.parquet"))
+				in
+					Source

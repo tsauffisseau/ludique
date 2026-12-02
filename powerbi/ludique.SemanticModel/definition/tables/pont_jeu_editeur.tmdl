@@ -1,0 +1,39 @@
+/// Les éditeurs français de chaque jeu.
+table pont_jeu_editeur
+
+	/// Le jeu.
+	column jeu_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: jeu_id
+
+	/// L'éditeur.
+	column editeur_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: editeur_id
+
+	/// Année de sa première édition française de ce jeu.
+	column premiere_annee
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: premiere_annee
+
+	/// Vrai si l'éditeur a publié une édition uniquement en français (localisation), pas une boîte multilingue.
+	column edition_fr_seule
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: edition_fr_seule
+
+	partition pont_jeu_editeur = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "pont_jeu_editeur.parquet"))
+				in
+					Source

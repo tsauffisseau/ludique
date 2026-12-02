@@ -1,0 +1,23 @@
+/// Les éditeurs des éditions françaises recensées sur BGG.
+table dim_editeur
+
+	/// Identifiant technique, attribué par ordre alphabétique.
+	column editeur_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: editeur_id
+
+	/// Nom de l'éditeur.
+	column nom
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nom
+
+	partition dim_editeur = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "dim_editeur.parquet"))
+				in
+					Source

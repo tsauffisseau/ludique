@@ -1,0 +1,62 @@
+/// Les époques nommées. Dates et noms provisoires (note de cadrage, section 12) : la détection de ruptures (H1) remplacera les dates, sans changer la structure.
+table dim_epoque
+
+	/// Identifiant, dans l'ordre chronologique.
+	column epoque_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: epoque_id
+
+	/// Nom de l'époque.
+	column nom
+		dataType: string
+		sortByColumn: epoque_id
+		summarizeBy: none
+		sourceColumn: nom
+
+	/// Première année incluse. Vide pour la première époque (« avant 1995 »).
+	column annee_debut
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: annee_debut
+
+	/// Dernière année incluse.
+	column annee_fin
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: annee_fin
+
+	/// Exemples pour les légendes.
+	column jeux_typiques
+		dataType: string
+		summarizeBy: none
+		sourceColumn: jeux_typiques
+
+	/// provisoire, ou validée par un test de rupture (H1, H10).
+	column statut
+		dataType: string
+		summarizeBy: none
+		sourceColumn: statut
+
+	/// Une phrase sur ce qui explique l'époque (marché, distribution, format). Récit, à étayer par des sources.
+	column pourquoi
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pourquoi
+
+	/// Les années en clair (« 1995-2004 », « depuis 2023 »), pour les cartes du rapport.
+	column annees
+		dataType: string
+		summarizeBy: none
+		sourceColumn: annees
+
+	partition dim_epoque = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "dim_epoque.parquet"))
+				in
+					Source

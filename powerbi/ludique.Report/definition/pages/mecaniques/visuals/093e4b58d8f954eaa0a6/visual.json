@@ -1,0 +1,138 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "093e4b58d8f954eaa0a6",
+  "position": {
+    "x": 732,
+    "y": 120,
+    "z": 6000,
+    "width": 532,
+    "height": 590,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_mecanique"
+                    }
+                  },
+                  "Property": "nom_affiche"
+                }
+              },
+              "queryRef": "dim_mecanique.nom_affiche",
+              "nativeQueryRef": "nom_affiche"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Part mécanique (période A)"
+                }
+              },
+              "queryRef": "Mesures.Part mécanique (période A)",
+              "nativeQueryRef": "Part mécanique (période A)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Part mécanique (période B)"
+                }
+              },
+              "queryRef": "Mesures.Part mécanique (période B)",
+              "nativeQueryRef": "Part mécanique (période B)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Évolution (points)"
+                }
+              },
+              "queryRef": "Mesures.Évolution (points)",
+              "nativeQueryRef": "Évolution (points)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Mesures"
+                  }
+                },
+                "Property": "Évolution (points)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ce qui monte et ce qui recule'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trié par évolution, de la période A à la B'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

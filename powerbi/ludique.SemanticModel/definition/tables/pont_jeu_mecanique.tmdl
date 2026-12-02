@@ -1,0 +1,26 @@
+/// Les mécaniques de chaque jeu (un jeu en a plusieurs).
+table pont_jeu_mecanique
+
+	/// Le jeu.
+	column jeu_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: jeu_id
+
+	/// La mécanique.
+	column mecanique_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: mecanique_id
+
+	partition pont_jeu_mecanique = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "pont_jeu_mecanique.parquet"))
+				in
+					Source

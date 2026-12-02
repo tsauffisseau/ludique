@@ -1,0 +1,18 @@
+# Aucun secret ici : tout vient de variables d'environnement (.env, jamais versionné).
+# python -m bgg_pipeline.france.elt fixe LUDIQUE_LAKE au chemin absolu de data/lake.
+ludique:
+  target: "{{ env_var('LUDIQUE_TARGET', 'local') }}"
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('LUDIQUE_LAKE', '../data/lake') }}/ludique.duckdb"
+      external_root: "{{ env_var('LUDIQUE_LAKE', '../data/lake') }}/gold"
+      threads: 4
+    databricks:
+      type: databricks
+      host: "{{ env_var('DATABRICKS_HOST', 'a-definir.cloud.databricks.com') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH', '/sql/1.0/warehouses/a-definir') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN', '') }}"
+      catalog: "{{ env_var('DATABRICKS_CATALOG', 'ludique') }}"
+      schema: marts
+      threads: 4

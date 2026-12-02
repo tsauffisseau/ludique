@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "5240a3a5aa7c5564ac8f",
+  "position": {
+    "x": 16,
+    "y": 392,
+    "z": 8000,
+    "width": 1248,
+    "height": 90,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Raison vitrine"
+                }
+              },
+              "queryRef": "Mesures.Raison vitrine",
+              "nativeQueryRef": "Raison vitrine"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'La phrase affichée dans Society'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

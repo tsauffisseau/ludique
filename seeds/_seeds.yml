@@ -1,0 +1,44 @@
+version: 2
+
+# Données de référence et corrections humaines, chargées par `dbt seed`.
+# Les CSV n'ont pas de ligne de commentaire (dbt ne les lit pas) : le mode d'emploi est ici.
+
+seeds:
+  - name: awards
+    description: Palmarès des As d'Or et des prix allemands (Wikipédia), une ligne par jeu cité.
+  - name: award_bgg_links
+    description: >
+      Rapprochement palmarès → BGG, calculé par bgg_pipeline.france.matching puis corrigé par
+      seeds/award_bgg_overrides.csv (confidence = override). bgg_id = 0 : le jeu n'existe pas sur BGG.
+  - name: bestseller_bgg_links
+    description: Rapprochement des titres des meilleures ventes → BGG (même algorithme que les palmarès).
+  - name: bestseller_bgg_rejects
+    description: >
+      Liens « medium » à titre identique que la relecture écarte (règle : int_ventes_rapprochees).
+      À relire : ajouter une ligne pour écarter un lien, la supprimer pour l'accepter.
+  - name: mecaniques_fr
+    description: Nom français des mécaniques BGG les plus fréquentes. Les autres gardent leur nom anglais.
+  - name: trends_controls_bgg
+    description: Identifiant BGG des jeux témoins de Google Trends (seeds/trends_controls.csv), vérifié à la main.
+  - name: trends_queries
+    description: La requête Google choisie pour chaque jeu suivi, et l'origine du titre utilisé.
+  - name: society_showcase
+    description: >
+      Les jeux déjà mis en avant par la vitrine de l'app Society (décision D3). À remplir à la
+      main : jeu_id (identifiant BGG), en_vitrine_depuis (AAAA-MM-JJ).
+  - name: epoques
+    description: >
+      Les époques nommées, provisoires (note de cadrage, section 12). Renommer ou redater une
+      époque ici suffit : dim_epoque, dim_annee et dim_jeu suivent au prochain `dbt build`.
+  - name: ipc_insee
+    description: >
+      Indice des prix à la consommation, moyenne annuelle, base 2015 = 100, ensemble des ménages,
+      France, hors tabac (INSEE, série 001763852). Sert à exprimer les prix en euros constants.
+  - name: periodes
+    description: Les périodes de comparaison (tranches de 4 à 10 ans).
+  - name: ref_prix
+    description: Nom affiché et pays de chaque prix.
+  - name: ref_categories_prix
+    description: Nom affiché et public visé de chaque catégorie de prix.
+  - name: ref_statuts_prix
+    description: Statut d'un jeu dans un palmarès, en français.

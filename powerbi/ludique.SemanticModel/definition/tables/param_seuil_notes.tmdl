@@ -1,0 +1,24 @@
+/// Les seuils de notes BGG proposés par le filtre du cercle élargi (table déconnectée dans Power BI).
+table param_seuil_notes
+
+	/// Nombre minimum de notes BGG pour qu'un jeu du catalogue compte.
+	column seuil
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: seuil
+
+	/// Libellé affiché dans le filtre.
+	column libelle
+		dataType: string
+		sortByColumn: seuil
+		summarizeBy: none
+		sourceColumn: libelle
+
+	partition param_seuil_notes = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "param_seuil_notes.parquet"))
+				in
+					Source

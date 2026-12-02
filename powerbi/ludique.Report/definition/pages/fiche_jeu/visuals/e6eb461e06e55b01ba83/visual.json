@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "e6eb461e06e55b01ba83",
+  "position": {
+    "x": 964,
+    "y": 256,
+    "z": 7000,
+    "width": 300,
+    "height": 120,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Semaines en meilleures ventes"
+                }
+              },
+              "queryRef": "Mesures.Semaines en meilleures ventes",
+              "nativeQueryRef": "Semaines en meilleures ventes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Captures en meilleures ventes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

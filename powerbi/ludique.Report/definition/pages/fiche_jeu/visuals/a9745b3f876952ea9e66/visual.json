@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "a9745b3f876952ea9e66",
+  "position": {
+    "x": 16,
+    "y": 498,
+    "z": 9000,
+    "width": 1248,
+    "height": 210,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_mois"
+                    }
+                  },
+                  "Property": "mois_id"
+                }
+              },
+              "queryRef": "dim_mois.mois_id",
+              "nativeQueryRef": "mois_id"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Indice Dixit"
+                }
+              },
+              "queryRef": "Mesures.Indice Dixit",
+              "nativeQueryRef": "Indice Dixit"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Intérêt Google en France'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

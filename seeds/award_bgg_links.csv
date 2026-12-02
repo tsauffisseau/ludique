@@ -1,0 +1,672 @@
+title,award_year,bgg_id,bgg_name,bgg_year,matched_name,name_sim,score,runner_up_score,n_candidates,confidence,method
+Galaxia,1988,310102.0,Galaxia,1987.0,Galaxia,1.0,0.85,0.679,2,high,search
+Métamorphose,1988,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Tecop,1988,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Tempête sur l'échiquier,1988,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Super Gang,1988,18794.0,SuperGang,1985.0,Super Gang,1.0,0.859,0.0,1,high,search
+Cryptease,1989,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Explora II,1989,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Generic,1989,11948.0,Généric,1988.0,Généric,1.0,0.873,0.704,5,high,search
+Gym-Jungle,1989,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Magibridge,1989,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Riviera Quest,1989,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Scribe Glass,1989,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Scénario,1989,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Abalone,1989,526.0,Abalone,1987.0,Abalone,1.0,0.997,0.0,1,high,search
+Ex-Pion,1990,31775.0,Ex*Pion,1990.0,Ex*Pion,1.0,0.873,0.0,1,high,search
+Fragrances,1990,17281.0,Fragrances,1990.0,Fragrances,1.0,0.873,0.0,1,high,search
+Fully,1990,29522.0,Chain Reaction 2.0: Fully Loaded,2004.0,Chain Reaction 2.0: Fully Loaded,0.85,0.601,0.584,4,low,search
+Takemo,1990,123881.0,Takemo,1989.0,Takemo,1.0,0.879,0.0,1,high,search
+Territoire,1990,441731.0,Moonlight: The Land of the Wolves,2025.0,Moonlight: Le territoire des loups,0.85,0.642,0.292,2,low,search
+Tower of Babel,1990,15510.0,Tower of Babel,2005.0,Tower of Babel,1.0,0.778,0.714,3,medium,search
+Kami,1990,280107.0,Kami,2019.0,Kami,1.0,0.746,0.65,2,low,search
+Toutankhamon,1990,1998.0,Tutankhamen's Revenge,1990.0,Toutankhamon,1.0,0.933,0.0,1,high,search
+Atmosfear,1992,5641.0,Nightmare,1991.0,Atmosfear,1.0,0.965,0.0,1,high,search
+Connexion (Connex'Oh),1992,19825.0,Connex'Oh,1992.0,connexion,0.85,0.779,0.635,6,medium,search
+Dreams,1992,205831.0,Dreams,2016.0,Dreams,1.0,0.751,0.0,1,medium,search
+La Spirale du Fou,1992,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Le Patzam,1992,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Motspeed,1992,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Droids,1992,2337.0,Droids,1991.0,Droids,1.0,0.923,0.0,1,high,search
+L'Anniversaire des Triplés,1992,40367.0,L'Anniversaire des triplés,1991.0,L'Anniversaire des triplés,1.0,0.861,0.0,1,high,search
+Le Paresseux,1992,10855.0,Le Paresseux,1990.0,Le Paresseux,1.0,0.914,0.0,1,high,search
+Quarto!,1992,681.0,Quarto,1991.0,Quarto,1.0,0.998,0.7,3,high,search
+Ces années-là…,1993,211.0,Times to Remember,1992.0,Ces Années-là...,1.0,0.94,0.656,2,high,search
+Dune,1993,680.0,Dune,1984.0,Dune,1.0,0.807,0.8,4,medium,search
+Gymkhana,1993,3370.0,Connections,1991.0,Gymkhana,1.0,0.937,0.0,1,high,search
+La course aux Initiales,1993,416.0,A to Z,1992.0,La Course aux initiales,1.0,0.942,0.0,1,high,search
+Le Lauréat,1993,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Iceberg,1993,17315.0,Ping Win,1983.0,Iceberg,1.0,0.762,0.726,4,medium,search
+Montgolfière,1993,704.0,Montgolfière,1992.0,Montgolfière,1.0,0.955,0.0,1,high,search
+Showtime,1993,2379.0,Guesstures,1990.0,Showtime,1.0,0.893,0.873,4,medium,search
+S.O.S. Plombier,1993,,,,,0.0,0.0,0.0,0,none,aucun candidat
+A Vos Marques,1994,7716.0,Kratz Die Kurve,2000.0,A Vos Marques,1.0,0.684,0.0,1,low,search
+Barbe Noire,1994,235.0,Blackbeard,1991.0,Barbe Noire,1.0,0.89,0.766,2,high,search
+Breakout,1994,20203.0,Breakout,1994.0,Breakout,1.0,0.918,0.684,2,high,search
+Terrain Vague,1994,29.0,Terrain Vague,1993.0,Terrain Vague,1.0,0.921,0.0,1,high,search
+Le Jeu des Chaises Musicales,1994,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Leader Foot,1994,225460.0,Leader Foot,1993.0,Leader Foot,1.0,0.861,0.0,1,high,search
+Petits Pieds… Partez !,1994,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Pusher,1994,7065.0,Pusher,1993.0,Pusher,1.0,0.924,0.0,1,high,search
+Arcanor,1995,17006.0,Arcanor,1994.0,Arcanor,1.0,0.904,0.0,1,high,search
+Bermude,1995,18757.0,Bermude,1995.0,Bermude,1.0,0.868,0.0,1,high,search
+Category,1995,3119.0,Haste Worte?,1997.0,Category,1.0,0.75,0.0,1,low,search
+Perudo,1995,45.0,Liar's Dice,1800.0,Perudo,1.0,0.8,0.0,1,medium,search
+Quixo,1995,3190.0,Quixo,1995.0,Quixo,1.0,0.965,0.0,1,high,search
+Soirée de Meurtre,1995,4710.0,An Evening of Murder: Resort to Murder,1993.0,Une Soirée de Meurtre: Double-Meurtre au Soleil,0.85,0.784,0.77,6,medium,search
+Tribalance,1995,7377.0,Tri-Ba-Lance,1995.0,Tribalance,1.0,0.927,0.0,1,high,search
+Charade Puzzle,1995,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Spirou et les Champignons Géants,1995,18764.0,Spirou  et les Champignons Géants,1995.0,Spirou  et les Champignons Géants,1.0,0.876,0.0,1,high,search
+Condottiere,1995,112.0,Condottiere,1995.0,Condottiere,1.0,1.0,0.0,1,high,search
+Avalam Bitaka,1996,9092.0,Avalam,1996.0,Avalam Bitaka,1.0,0.943,0.0,1,high,search
+Kaléidos,1996,545.0,Kaleidos,1994.0,Kaleidos,1.0,0.962,0.748,4,high,search
+K’dor,1996,22221.0,K'DOR,1996.0,K'DOR,1.0,0.882,0.0,1,high,search
+Topword,1996,1515.0,Upwords,1982.0,Topword,1.0,0.784,0.0,1,medium,search
+Triolet,1996,13103.0,Triolet,1996.0,Triolet,1.0,0.923,0.0,1,high,search
+Obélix Contre Hattack,1996,42795.0,Astérix présente Obélix contre Hattack,1996.0,Astérix présente Obélix contre Hattack,0.85,0.779,0.0,1,medium,search
+Power,1996,487.0,Power,1981.0,Power,1.0,0.743,0.721,3,low,search
+Magic : L'Assemblée,1996,60203.0,Magic Castle,,Magic Castle,0.69,0.52,0.509,4,low,search
+Elixir,1997,633.0,Elixir,1997.0,Elixir,1.0,0.966,0.804,2,high,search
+Enigmo,1997,22811.0,Eureka,1997.0,Énigmo,1.0,0.896,0.0,1,high,search
+Méditerranée,1997,232.0,Serenissima,1996.0,Méditerranée,1.0,0.977,0.0,1,high,search
+Netrunner,1997,1301.0,Netrunner,1996.0,Netrunner,1.0,0.978,0.0,1,high,search
+Rummikub Lettres,1997,4598.0,Word Rummikub,,,1.0,1.0,0.0,0,override,override
+"Zen, L’initié",1997,37721.0,Zen l'initie,1997.0,Zen l'initie,1.0,0.897,0.0,1,high,search
+Bataclan,1997,3486.0,Bataclan,1997.0,Bataclan,1.0,0.914,0.0,1,high,search
+Batik,1997,3706.0,Batik,1997.0,Batik,1.0,0.955,0.0,1,high,search
+Speed,1997,1197.0,Blink,1995.0,Speed,1.0,0.977,0.868,5,high,search
+Gang of Four,1997,3085.0,Gang of Four,1990.0,Gang of Four,1.0,0.838,0.0,1,medium,search
+Abalone,1998,526.0,Abalone,1987.0,Abalone,1.0,0.797,0.0,1,medium,search
+Crescendo,1998,6634.0,Crescendo,1997.0,Crescendo,1.0,0.894,0.707,4,high,search
+Planet Genius,1998,58782.0,Bluffer,1993.0,Planet Genius,1.0,0.854,0.0,1,high,search
+Tic Tac Boum,1998,137.0,Pass the Bomb,1994.0,Tic Tac Boum,1.0,0.892,0.0,1,high,search
+Le Défi du Sphinx,1998,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Zatre,1998,2938.0,Zatre,1990.0,Zatre,1.0,0.805,0.0,1,medium,search
+Bunker Poker,1999,3268.0,Bunker Poker,1999.0,Bunker Poker,1.0,0.912,0.0,1,high,search
+Patamania,1999,8526.0,Claymania,1993.0,Patamania,1.0,0.769,0.0,1,medium,search
+Ying Yang,1999,39529.0,Ying Yang,1975.0,Ying Yang,1.0,0.679,0.0,1,low,search
+Fits,1999,10565.0,Fits,1999.0,Fits,1.0,0.929,0.782,2,high,search
+La Route des Epices,1999,2697.0,Spice Navigator,1999.0,La Route des Épices,1.0,0.918,0.703,2,high,search
+Dérive,2000,362606.0,Flotsam Float,2022.0,Trésors à la dérive,0.85,0.604,0.575,2,low,search
+Jeu de Lices,2000,,,,,0.0,0.0,0.0,0,none,aucun candidat
+"Vinci, apogée et déclin des civilisations",2000,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Trap surprise,2000,12245.0,Trap Surprise,1998.0,Trap Surprise,1.0,0.868,0.0,1,high,search
+Kahuna,2000,394.0,Kahuna,1998.0,Kahuna,1.0,1.0,0.0,1,high,search
+Cartagena,2001,826.0,Cartagena,2000.0,Cartagena,1.0,0.997,0.765,2,high,search
+Conquistador,2001,1868.0,Conquistador,2001.0,Conquistador,1.0,0.893,0.889,3,medium,search
+Jericho,2001,73765.0,Jericho,2001.0,Jericho,1.0,0.876,0.755,3,high,search
+Les Dragons du Mékong,2001,634.0,River Dragons,2000.0,Les dragons du Mekong,1.0,0.984,0.0,1,high,search
+Quits,2001,7995.0,Quits,1990.0,Quits,1.0,0.724,0.668,2,low,search
+Croques-Carottes,2001,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Blokus,2001,2453.0,Blokus,2000.0,Blokus,1.0,1.0,0.0,1,high,search
+Collection Particulière,2002,11607.0,Collection particulière,2001.0,Collection particulière,1.0,0.882,0.0,1,high,search
+Composio,2002,20112.0,Composio,2002.0,Composio,1.0,0.914,0.0,1,high,search
+Hitstory,2002,90732.0,HitStory,2002.0,HitStory,1.0,0.873,0.702,2,high,search
+Les Loups-Garous de Thiercelieux,2002,25821.0,The Werewolves of Miller's Hollow,2001.0,Les Loups-Garous de Thiercelieux,1.0,1.0,0.0,1,high,search
+Shendao,2002,3438.0,Shendao,2002.0,Shendao,1.0,0.895,0.0,1,high,search
+Tic Tac Troll,2002,988.0,Zapp Zerapp,2000.0,Tic Tac Troll,1.0,0.951,0.0,1,high,search
+XIII le Complot,2002,3542.0,XIII: Le Complot,2001.0,XIII: Le Complot,1.0,0.896,0.0,1,high,search
+Pique Plume,2002,3570.0,Chicken Cha Cha Cha,1997.0,Pique-Plume,1.0,0.903,0.483,2,high,search
+Bakari,2002,4150.0,Bakari,2002.0,Bakari,1.0,0.933,0.0,1,high,search
+Alhambra,2003,6249.0,Alhambra,2003.0,Alhambra,1.0,1.0,0.0,1,high,search
+Comme des Mouches,2003,6090.0,Pack of Flies,2003.0,Comme des Mouches,1.0,0.945,0.0,1,high,search
+Crazy Circus,2003,5478.0,Crazy Circus,2002.0,Crazy Circus,1.0,0.953,0.0,1,high,search
+Délir'phone,2003,123665.0,Délir'phone,2002.0,Délir'phone,1.0,0.861,0.0,1,high,search
+La Città,2003,554.0,La Città,2000.0,La Città,1.0,0.91,0.704,2,high,search
+La Vache Amoureuse,2003,19284.0,La Vache Amoureuse,2003.0,La Vache Amoureuse,1.0,0.893,0.0,1,high,search
+Le Collier de la Reine,2003,6068.0,Queen's Necklace,2003.0,Le collier de la reine,1.0,0.978,0.0,1,high,search
+Mare Nostrum,2003,3931.0,Mare Nostrum,2003.0,Mare Nostrum,1.0,0.982,0.0,1,high,search
+Meli Melo,2003,6979.0,Match of the Penguins,2003.0,Méli-Mélo,1.0,0.943,0.694,4,high,search
+Plouf Plouf Grenouille,2003,33902.0,Hopse Frosch,2002.0,Plouf Plouf Grenouille,1.0,0.873,0.0,1,high,search
+Unanimo,2003,12157.0,Unanimo,1990.0,Unanimo,1.0,0.765,0.0,1,medium,search
+La Guerre des moutons,2003,3243.0,Wooly Wars,2002.0,La Guerre des Moutons,1.0,0.98,0.0,1,high,search
+Evo,2003,1159.0,Evo,2001.0,Evo,1.0,0.987,0.778,2,high,search
+Les Loups-garous de Thiercelieux,2003,25821.0,The Werewolves of Miller's Hollow,2001.0,Les Loups-Garous de Thiercelieux,1.0,1.0,0.0,1,high,search
+Medina,2003,1261.0,Medina,2001.0,Medina,1.0,0.983,0.0,1,high,search
+Mexica,2003,2955.0,Mexica,2002.0,Mexica,1.0,0.993,0.0,1,high,search
+San Marco,2003,1041.0,San Marco,2001.0,San Marco,1.0,0.988,0.0,1,high,search
+Les Aventuriers du Rail,2004,9209.0,Ticket to Ride,2004.0,Les Aventuriers du Rail,1.0,1.0,0.0,1,high,search
+Atlas & Zeus,2004,10682.0,Atlas & Zeus,2004.0,Atlas & Zeus,1.0,0.944,0.0,1,high,search
+Coyote,2004,8172.0,Coyote,2003.0,Coyote,1.0,0.974,0.765,3,high,search
+Diam,2004,11730.0,Diam,2003.0,Diam,1.0,0.933,0.0,1,high,search
+Habana Taxi,2004,9805.0,Habana Taxi,2004.0,Habana Taxi,1.0,0.908,0.0,1,high,search
+L'Escalier Hanté,2004,12346.0,Spooky Stairs,2003.0,L'Escalier Hanté,1.0,0.974,0.713,2,high,search
+Maka Bana,2004,8147.0,Maka Bana,2003.0,Maka Bana,1.0,0.961,0.0,1,high,search
+O zoo le mio,2004,4218.0,O Zoo le Mio,2002.0,O Zoo le Mio,1.0,0.975,0.0,1,high,search
+Shazamm !,2004,8935.0,Shazamm!,2003.0,Shazamm!,1.0,0.955,0.0,1,high,search
+Yinsh,2004,7854.0,YINSH,2003.0,YINSH,1.0,1.0,0.0,1,high,search
+Squad Seven,2004,5711.0,Squad Seven,2002.0,Squad Seven,1.0,0.948,0.0,1,high,search
+Composio,2004,20112.0,Composio,2002.0,Composio,1.0,0.914,0.0,1,high,search
+Crazy Circus,2004,5478.0,Crazy Circus,2002.0,Crazy Circus,1.0,0.953,0.0,1,high,search
+Gobblet,2004,13230.0,Gobblers,2003.0,Gobblet,1.0,0.966,0.894,2,medium,search
+Le Collier de la Reine,2004,6068.0,Queen's Necklace,2003.0,Le collier de la reine,1.0,0.978,0.0,1,high,search
+Mare Nostrum,2004,3931.0,Mare Nostrum,2003.0,Mare Nostrum,1.0,0.982,0.0,1,high,search
+Serengeti,2004,1376.0,Serengeti,2001.0,Serengeti,1.0,0.886,0.713,4,high,search
+Les Aventuriers du Rail,2005,9209.0,Ticket to Ride,2004.0,Les Aventuriers du Rail,1.0,1.0,0.0,1,high,search
+Splash attack,2006,20217.0,Splash Attack,2005.0,Splash Attack,1.0,0.927,0.0,1,high,search
+Time’s Up !,2006,1353.0,Time's Up!,,,1.0,1.0,0.0,0,override,override
+Akaba,2006,14054.0,Akaba,2004.0,Akaba,1.0,0.942,0.0,1,high,search
+Bug Bluff,2006,11971.0,Cockroach Poker,2004.0,Bug Bluff,1.0,1.0,0.0,1,high,search
+Diaballik,2006,20253.0,Diaballik,2004.0,Diaballik,1.0,0.931,0.0,1,high,search
+Dungeon Twister,2006,12995.0,Dungeon Twister,2004.0,Dungeon Twister,1.0,0.992,0.0,1,high,search
+Les Chevaliers de la Table Ronde,2006,15062.0,Shadows over Camelot,2005.0,Les Chevaliers de la Table Ronde,1.0,1.0,0.0,1,high,search
+Manilla,2006,15817.0,Manila,2005.0,Manilla,1.0,0.993,0.0,1,high,search
+No merci,2006,12942.0,No Thanks!,2004.0,No Merci,1.0,1.0,0.0,1,high,search
+Puerto Rico,2006,3076.0,Puerto Rico,2002.0,Puerto Rico,1.0,0.92,0.856,4,medium,search
+La Nuit des Magiciens,2007,19996.0,Nacht der Magier,2005.0,La Nuit des Magiciens,1.0,0.966,0.0,1,high,search
+Du Balai !,2007,28025.0,Wicked Witches Way,2006.0,Du Balai!,1.0,0.97,0.0,1,high,search
+Ca$h'n Gun$,2007,19237.0,Ca$h 'n Gun$,2005.0,Ca$h 'n Gun$,1.0,1.0,0.848,2,high,search
+Caylus,2007,18602.0,Caylus,2005.0,Caylus,1.0,1.0,0.0,1,high,search
+Fight!,2007,392.0,Brawl,1999.0,Fight!,1.0,0.826,0.786,3,medium,search
+La Course des Tortues,2007,9441.0,Ribbit,2004.0,La Course des Tortues,1.0,0.901,0.0,1,high,search
+La Traversée du désert,2007,503.0,Through the Desert,1998.0,La Traversée du désert,1.0,0.86,0.0,1,medium,search
+Objets Trouvés,2007,21022.0,Was'n das?,2005.0,Objets Trouvés,1.0,0.946,0.0,1,high,search
+Siam,2007,20782.0,Siam,2005.0,Siam,1.0,0.96,0.0,1,high,search
+Vitrail,2007,22465.0,On the Dot,2006.0,Vitrail,1.0,0.957,0.0,1,high,search
+Les Chevaliers de la Tour,2008,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Marrakech,2008,29223.0,Marrakech,2007.0,Marrakech,1.0,0.993,0.0,1,high,search
+Exxit,2008,22947.0,Exxit,2006.0,Exxit,1.0,0.931,0.0,1,high,search
+Kiproko,2008,1072.0,Wat'n dat!?,,,1.0,1.0,0.0,0,override,override
+Les Piliers de la Terre,2008,24480.0,The Pillars of the Earth,2006.0,Les Piliers de la Terre,1.0,1.0,0.0,1,high,search
+Les Pêcheurs de Trésors,2008,26114.0,Secrets of the Sea,2006.0,Les pêcheurs de trésors,1.0,0.931,0.0,1,high,search
+Mr. Jack,2008,21763.0,Mr. Jack,2006.0,Mr. Jack,1.0,1.0,0.0,1,high,search
+Petits meurtres et faits divers,2008,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Yspahan,2008,22345.0,Yspahan,2006.0,Yspahan,1.0,0.997,0.0,1,high,search
+Les Princes de Florence,2008,555.0,The Princes of Florence,2000.0,Les Princes de Florence,1.0,0.86,0.0,1,medium,search
+Château Roquefort,2009,28089.0,Château Roquefort,2007.0,Château Roquefort,1.0,0.979,0.0,1,high,search
+Dixit,2009,39856.0,Dixit,2008.0,Dixit,1.0,1.0,0.0,1,high,search
+Beppo,2009,27948.0,Beppo der Bock,2007.0,Beppo der Bock,1.0,0.943,0.886,3,medium,search
+Dominion,2009,36218.0,Dominion,2008.0,Dominion,1.0,1.0,0.841,2,high,search
+Jamaica,2009,28023.0,Jamaica,2007.0,Jamaica,1.0,1.0,0.823,2,high,search
+Kaleidos,2009,545.0,Kaleidos,1994.0,Kaleidos,1.0,0.762,0.686,2,medium,search
+Mow,2009,38984.0,MOW,2008.0,MOW,1.0,0.972,0.0,1,high,search
+Pandemic,2009,30549.0,Pandemic,2008.0,Pandemic,1.0,1.0,0.0,1,high,search
+Tzaar,2009,31999.0,TZAAR,2007.0,TZAAR,1.0,0.986,0.0,1,high,search
+Agricola,2009,31260.0,Agricola,2007.0,Agricola,1.0,1.0,0.0,1,high,search
+Cache Moutons,2010,40941.0,Hide the Kids!,2009.0,Cache Moutons,1.0,0.946,0.0,1,medium,search
+Identik,2010,22348.0,Duplik,2005.0,Identik,1.0,0.898,0.0,1,high,search
+A dos de Chameau !,2010,40005.0,Karawane,2008.0,A dos de chameau!,1.0,0.924,0.0,1,high,search
+Battlestar Galactica,2010,37111.0,Battlestar Galactica: The Board Game,,,1.0,1.0,0.0,0,override,override
+Endeavor,2010,33160.0,Endeavor,2009.0,Endeavor,1.0,1.0,0.793,2,high,search
+Le Havre,2010,35677.0,Le Havre,2008.0,Le Havre,1.0,1.0,0.0,1,high,search
+Linq,2010,11945.0,Linq,2004.0,Linq,1.0,0.825,0.0,1,medium,search
+Piou-Piou,2010,67823.0,Piou Piou,2009.0,Piou Piou,1.0,0.953,0.0,1,high,search
+Shadow Hunters,2010,24068.0,Shadow Hunters,2005.0,Shadow Hunters,1.0,0.919,0.0,1,high,search
+Tobago,2010,42215.0,Tobago,2009.0,Tobago,1.0,1.0,0.0,1,high,search
+Small World,2010,40692.0,Small World,2009.0,Small World,1.0,1.0,0.0,1,high,search
+SOS Octopus,2011,,,,,0.0,0.0,0.0,0,none,aucun candidat
+Skull & Roses,2011,92415.0,Skull,2011.0,Skull & Roses,1.0,1.0,0.0,1,high,search
+Cyclades,2011,54998.0,Cyclades,2009.0,Cyclades,1.0,1.0,0.0,1,high,search
+Djam,2011,92499.0,Djam,2011.0,Djam,1.0,0.933,0.0,1,high,search
+Fresko,2011,66188.0,Fresco,2010.0,Fresko,1.0,1.0,0.0,1,high,search
+Qwirkle,2011,25669.0,Qwirkle,2006.0,Qwirkle,1.0,0.92,0.0,1,high,search
+Razzo Raketo,2011,59776.0,Razzo Raketo,2009.0,Razzo Raketo,1.0,0.896,0.0,1,high,search
+Troyes,2011,73439.0,Troyes,2010.0,Troyes,1.0,1.0,0.0,1,high,search
+Water Lily,2011,67178.0,Water Lily,2010.0,Water Lily,1.0,0.95,0.0,1,high,search
+7 Wonders,2011,68448.0,7 Wonders,2010.0,7 Wonders,1.0,1.0,0.0,1,high,search
+Olympos,2012,92319.0,Olympos,2011.0,Olympos,1.0,0.979,0.909,2,medium,search
+Rick le géant,2012,91442.0,Zwerg Riese,2011.0,Rick le géant,1.0,0.909,0.0,1,high,search
+Takenoko,2012,70919.0,Takenoko,2011.0,Takenoko,1.0,1.0,0.0,1,high,search
+Cubulus,2012,95364.0,Cubulus,2011.0,Cubulus,1.0,0.932,0.694,2,high,search
+Fame Us,2012,95449.0,Fame Us,2011.0,Fame Us,1.0,0.932,0.0,1,high,search
+King of Tokyo,2012,70323.0,King of Tokyo,2011.0,King of Tokyo,1.0,1.0,0.0,1,high,search
+Les Châteaux de Bourgogne,2012,84876.0,The Castles of Burgundy,2011.0,Les Châteaux de Bourgogne,1.0,1.0,0.8,2,high,search
+Les Demeures de l'Epouvante,2012,83330.0,Mansions of Madness,2011.0,Les Demeures de l'Épouvante,1.0,1.0,0.0,1,high,search
+Pirates !,2012,117663.0,Dicey Waters,2012.0,Dés Pirates,1.0,0.983,0.899,5,high,search
+Pyramide d'Animaux la Grande Aventure,2012,84464.0,Animal Upon Animal: Balancing Bridge,2010.0,Pyramide d'animaux: La Grande Aventure,1.0,0.95,0.0,1,high,search
+Sandwich,2012,80933.0,Sandwich,2010.0,Sandwich,1.0,0.945,0.0,1,high,search
+Tournay,2012,105037.0,Tournay,2011.0,Tournay,1.0,0.982,0.0,1,high,search
+Sherlock Holmes Détective Conseil,2012,2511.0,Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases,1981.0,Sherlock  Holmes Détective Conseil,1.0,0.8,0.0,1,medium,search
+Myrmes,2013,126792.0,Myrmes,2012.0,Myrmes,1.0,0.991,0.0,1,high,search
+Tino Topini,2013,126159.0,Mausgetrixt,2012.0,Tino Topini,1.0,0.912,0.0,1,high,search
+Andor,2013,127398.0,Legends of Andor,2012.0,Legends of Andor,1.0,1.0,0.0,1,high,search
+CardLine Animaux,2013,130882.0,Cardline: Animals,2012.0,Cardline: Animaux,1.0,0.976,0.676,2,high,search
+Croc,2013,30539.0,Get Bit!,2007.0,Croc!,1.0,0.855,0.684,5,medium,search
+Indigo,2013,116954.0,Butterfly Garden,2012.0,Indigo,1.0,0.985,0.0,1,high,search
+Merlin Zinzin,2013,139780.0,Merlin Zinzin,2012.0,Merlin Zinzin,1.0,0.915,0.0,1,high,search
+Mito,2013,105593.0,Cheating Moth,2011.0,Mito,1.0,0.994,0.0,1,high,search
+Seasons,2013,108745.0,Seasons,2012.0,Seasons,1.0,1.0,0.0,1,high,search
+Strike,2013,123570.0,Strike,2012.0,Strike,1.0,0.991,0.668,2,high,search
+Zombicide,2013,113924.0,Zombicide,2012.0,Zombicide,1.0,1.0,0.0,1,high,search
+Star Wars : X-Wing - Le Jeu de figurines,2013,103885.0,Star Wars: X-Wing Miniatures Game,2012.0,Star Wars: X-Wing – Le Jeu de Figurines,1.0,1.0,0.0,1,high,search
+Bruxelles 1893,2014,144592.0,Bruxelles 1893,2013.0,Bruxelles 1893,1.0,0.992,0.0,1,high,search
+Riff Raff,2014,118695.0,Riff Raff,2012.0,Riff Raff,1.0,0.975,0.0,1,high,search
+Concept,2014,147151.0,Concept,2013.0,Concept,1.0,1.0,0.0,1,high,search
+Augustus,2014,137297.0,Rise of Augustus,2013.0,Rise of Augustus,1.0,0.998,0.84,3,high,search
+Crazy Time,2014,147614.0,Crazy Time,2013.0,Crazy Time,1.0,0.952,0.0,1,high,search
+Koryo,2014,140535.0,Koryŏ,2013.0,Koryŏ,1.0,0.974,0.0,1,high,search
+Krosmaster Arena,2014,112138.0,Krosmaster: Arena,2012.0,Krosmaster: Arena,1.0,0.984,0.0,1,high,search
+Les 3 Petits Cochons,2014,52586.0,3 Little Pigs and the Big Bad Wolf,,,1.0,1.0,0.0,0,override,override
+Lewis & Clark,2014,140620.0,Lewis & Clark: The Expedition,2013.0,Lewis & Clark: The Expedition,1.0,1.0,0.0,1,high,search
+Love Letter,2014,129622.0,Love Letter,2012.0,Love Letter,1.0,1.0,0.8,2,high,search
+Mascarade,2014,139030.0,Mascarade,2013.0,Mascarade,1.0,1.0,0.693,2,high,search
+Mice & Mystics,2014,124708.0,Mice and Mystics,,,1.0,1.0,0.0,0,override,override
+Panic Cafard,2014,137909.0,Bugs in the Kitchen,2013.0,Panic Cafard,1.0,0.978,0.864,2,high,search
+Les Bâtisseurs,2014,144553.0,The Builders: Middle Ages,2013.0,Les Bâtisseurs: Moyen-Âge,0.85,0.891,0.796,5,medium,search
+Five Tribes,2015,157354.0,Five Tribes: The Djinns of Naqala,2014.0,Five Tribes: The Djinns of Naqala,0.85,0.902,0.0,1,medium,search
+La Chasse aux Gigamons,2015,170969.0,Gigamons,2014.0,La Chasse aux Gigamons,1.0,0.951,0.0,1,high,search
+Colt Express,2015,158899.0,Colt Express,2014.0,Colt Express,1.0,1.0,0.0,1,high,search
+Abyss,2015,155987.0,Abyss,2014.0,Abyss,1.0,1.0,0.684,2,high,search
+Dead of Winter,2015,150376.0,Dead of Winter: A Crossroads Game,2014.0,Dead of Winter: A Crossroads Game,0.85,0.902,0.0,1,medium,search
+Deus,2015,162082.0,Deus,2014.0,Deus,1.0,1.0,0.0,1,high,search
+Héros à Louer,2015,135116.0,Rent a Hero,2012.0,Héros à Louer,1.0,0.893,0.0,1,high,search
+Le Lièvre et la Tortue,2015,130176.0,Tales & Games: The Hare & the Tortoise,2011.0,Le Lièvre et la Tortue,1.0,0.907,0.789,2,high,search
+Minivilles,2015,143884.0,Machi Koro,2012.0,Minivilles,1.0,0.92,0.0,1,high,search
+Parade,2015,56692.0,Parade,2007.0,Parade,1.0,0.858,0.739,2,medium,search
+Perlin Pinpin,2015,17053.0,Sleeping Queens,2005.0,Perlin Pinpin,1.0,0.85,0.0,1,medium,search
+Splendor,2015,148228.0,Splendor,2014.0,Splendor,1.0,1.0,0.0,1,high,search
+Loony Quest,2015,136991.0,Loony Quest,2015.0,Loony Quest,1.0,0.994,0.0,1,high,search
+Maître Renard,2016,172358.0,Master Fox,2015.0,Maître Renard,1.0,0.95,0.0,1,high,search
+Animal Mystère,2016,195340.0,Clomping Creatures,2015.0,Animal Mystère,1.0,0.905,0.0,1,high,search
+Le jeu aux mille titres,2016,246564.0,Le jeu aux mille titres,2015.0,Le jeu aux mille titres,1.0,0.884,0.0,1,high,search
+Pandemic Legacy,2016,161936.0,Pandemic Legacy: Season 1,2015.0,Pandemic Legacy: Season 1,0.85,0.902,0.823,3,medium,search
+7 Wonders Duel,2016,173346.0,7 Wonders Duel,2015.0,7 Wonders Duel,1.0,1.0,0.0,1,high,search
+T.I.M.E Stories,2016,146508.0,T.I.M.E Stories,2015.0,T.I.M.E Stories,1.0,1.0,0.0,1,high,search
+Mysterium,2016,181304.0,Mysterium,2015.0,Mysterium,1.0,1.0,0.91,2,high,search
+Mafia de Cuba,2016,176558.0,Mafia de Cuba,2015.0,Mafia de Cuba,1.0,0.988,0.0,1,high,search
+Qui paire gagne,2016,121041.0,Pluckin' Pairs,2012.0,Qui Paire Gagne,1.0,0.879,0.0,1,high,search
+Kikou le Coucou,2017,192547.0,Go Cuckoo!,2016.0,Kikou le coucou,1.0,0.968,0.0,1,high,search
+Animouv,2017,212388.0,Animouv,2017.0,Animouv,1.0,0.915,0.0,1,high,search
+L’âge de pierre junior,2017,191004.0,My First Stone Age,2016.0,L'Age de Pierre Junior,1.0,0.981,0.836,2,high,search
+Scythe,2017,169786.0,Scythe,2016.0,Scythe,1.0,1.0,0.0,1,high,search
+Conan,2017,160010.0,Conan,2016.0,Conan,1.0,0.988,0.673,2,high,search
+Star Realms,2017,147020.0,Star Realms,2014.0,Star Realms,1.0,0.92,0.752,2,high,search
+Unlock! Escape adventure,2017,213460.0,Unlock!: Escape Adventures,2017.0,Unlock!: Escape Adventures,0.979,0.981,0.876,6,high,search
+Codenames,2017,178900.0,Codenames,2015.0,Codenames,1.0,1.0,0.0,1,high,search
+Imagine,2017,191894.0,Imagine,2015.0,Imagine,1.0,0.988,0.684,2,high,search
+Kingdomino,2017,204583.0,Kingdomino,2016.0,Kingdomino,1.0,1.0,0.0,1,high,search
+Nom d’un renard,2018,172931.0,Outfoxed!,2014.0,Nom d'un renard,1.0,0.911,0.0,1,high,search
+Booum !,2018,235467.0,"Boom, Bang, Gold",2017.0,BOOUM!,1.0,0.936,0.0,1,high,search
+Perlatette,2018,206938.0,Kullerhexe,2016.0,Perlatette,1.0,0.928,0.0,1,high,search
+Terraforming Mars,2018,167791.0,Terraforming Mars,2016.0,Terraforming Mars,1.0,1.0,0.0,1,high,search
+Great Western,2018,193738.0,Great Western Trail,,,1.0,1.0,0.0,0,override,override
+Horreur à Arkham : Le Jeu de cartes,2018,205637.0,Arkham Horror: The Card Game,2016.0,Horreur à Arkham: Le Jeu de Cartes,1.0,1.0,0.0,1,high,search
+Azul,2018,230802.0,Azul,2017.0,Azul,1.0,1.0,0.0,1,high,search
+Dice Forge,2018,194594.0,Dice Forge,2017.0,Dice Forge,1.0,1.0,0.0,1,high,search
+Flamme rouge,2018,199478.0,Flamme Rouge,2016.0,Flamme Rouge,1.0,1.0,0.0,1,high,search
+Twin it,2018,222887.0,Twin It!,2017.0,Twin It!,1.0,0.965,0.0,1,high,search
+Mr Wolf,2019,241488.0,Where's Mr. Wolf?,2018.0,Where's Mr. Wolf?,1.0,0.931,0.79,4,high,search
+Kikafé?,2019,241491.0,Who Did It?,2018.0,Kikafé,1.0,0.973,0.0,1,high,search
+Le Monstre des couleurs,2019,256980.0,The Color Monster,2018.0,Le Monstre des Couleurs,1.0,0.95,0.0,1,high,search
+Zombie Kidz Evolution,2019,256952.0,Zombie Kidz Evolution,2018.0,Zombie Kidz Evolution,1.0,0.993,0.0,1,high,search
+Detective,2019,223321.0,Detective: A Modern Crime Board Game,,,1.0,1.0,0.0,0,override,override
+KeyForge,2019,257501.0,KeyForge: Call of the Archons,2018.0,KeyForge: Call of the Archons,0.85,0.902,0.881,3,medium,search
+Spirit Island,2019,162886.0,Spirit Island,2017.0,Spirit Island,1.0,1.0,0.0,1,high,search
+The Mind,2019,244992.0,The Mind,2018.0,The Mind,1.0,1.0,0.0,1,high,search
+L'île au trésor,2019,176599.0,L'Isola del Tesoro,2014.0,L'île au trésor,1.0,0.826,0.0,1,high,search
+Shadows Amsterdam,2019,246297.0,Shadows: Amsterdam,2018.0,Shadows: Amsterdam,1.0,0.976,0.0,1,high,search
+Solenia,2019,254018.0,Solenia,2018.0,Solenia,1.0,0.98,0.0,1,high,search
+Attrape-rêves,2020,,,,,0.0,0.0,0.0,0,none,aucun candidat
+La Vallée des Vikings,2020,269526.0,Valley of the Vikings,2019.0,La vallée des vikings,1.0,0.965,0.0,1,high,search
+Roulapik,2020,259830.0,Hedgehog Roll,2019.0,Roulapik,1.0,0.956,0.0,1,high,search
+Yum Yum Island,2020,275817.0,Yum Yum Island,2019.0,Yum Yum Island,1.0,0.932,0.0,1,high,search
+Res Arcana,2020,262712.0,Res Arcana,2019.0,Res Arcana,1.0,1.0,0.0,1,high,search
+Gloomhaven,2020,174430.0,Gloomhaven,2017.0,Gloomhaven,1.0,0.92,0.0,1,high,search
+It’s A Wonderful World,2020,271324.0,It's a Wonderful World,2019.0,It's a Wonderful World,1.0,1.0,0.865,2,high,search
+Root,2020,237182.0,Root,2018.0,Root,1.0,1.0,0.0,1,high,search
+Oriflamme,2020,287084.0,Oriflamme,2019.0,Oriflamme,1.0,0.99,0.0,1,high,search
+Draftosaurus,2020,264055.0,Draftosaurus,2019.0,Draftosaurus,1.0,1.0,0.0,1,high,search
+Fiesta de los Muertos,2020,285253.0,Fiesta de los Muertos,2019.0,Fiesta de los Muertos,1.0,0.973,0.0,1,high,search
+Little Town,2020,241266.0,Little Town,2017.0,Little Town,1.0,0.908,0.0,1,high,search
+Dragomino,2021,300010.0,Dragomino,2020.0,Dragomino,1.0,0.982,0.0,1,high,search
+Détective Charlie,2021,304450.0,Detective Charlie,2021.0,Detective Charlie,1.0,0.94,0.582,4,high,search
+Kraken Attack !,2021,293309.0,Kraken Attack!,2020.0,Kraken Attack!,1.0,0.951,0.0,1,high,search
+La Maison des souris,2021,319754.0,Peek-a-Mouse,2020.0,La Maison des Souris,1.0,0.942,0.0,1,high,search
+The Crew,2021,284083.0,The Crew: The Quest for Planet Nine,2019.0,The Crew: The Quest for Planet Nine,1.0,1.0,0.77,2,high,search
+Le Dilemme du roi,2021,245655.0,The King's Dilemma,2019.0,Le Dilemme du Roi,1.0,0.995,0.0,1,high,search
+Paleo,2021,300531.0,Paleo,2020.0,Paleo,1.0,1.0,0.706,2,high,search
+Tainted Grail : La Chute d'Avalon,2021,264220.0,Tainted Grail: The Fall of Avalon,2019.0,Tainted Grail: La Chute d'Avalon,1.0,1.0,0.0,1,high,search
+MicroMacro: Crime City,2021,318977.0,MicroMacro: Crime City,2020.0,MicroMacro: Crime City,1.0,1.0,0.0,1,high,search
+Carro Combo,2021,243430.0,Dealt!,2018.0,Carro Combo,1.0,0.894,0.0,1,high,search
+Ghost Adventure,2021,275032.0,Ghost Adventure,2020.0,Ghost Adventure,1.0,0.947,0.0,1,high,search
+Top Ten,2021,300905.0,Top Ten,2020.0,Top Ten,1.0,0.991,0.0,1,high,search
+Bubble Stories,2022,341178.0,Bubble Stories,2021.0,Bubble Stories,1.0,0.93,0.0,1,high,search
+Attrape-Monstres,2022,267314.0,My First Castle Panic,2019.0,Attrape Monstres,1.0,0.888,0.0,1,high,search
+Pin Pon !,2022,355947.0,Pin Pon!,2021.0,Pin Pon!,1.0,0.913,0.689,6,high,search
+Dune: Imperium,2022,316554.0,Dune: Imperium,2020.0,Dune: Imperium,1.0,1.0,0.0,1,high,search
+Iki,2022,177478.0,IKI,2015.0,IKI,1.0,0.854,0.0,1,medium,search
+Les Ruines Perdues de Narak,2022,312484.0,Lost Ruins of Arnak,2020.0,Les Ruines Perdues de Narak,1.0,1.0,0.0,1,high,search
+Living Forest,2022,328479.0,Living Forest,2021.0,Living Forest,1.0,0.997,0.0,1,high,search
+Nouvelles Contrées,2022,347505.0,Nouvelles ContRées,2021.0,Nouvelles ContRées,1.0,0.946,0.0,1,high,search
+Oltréé,2022,293835.0,Oltréé,2021.0,Oltréé,1.0,0.978,0.0,1,high,search
+7 Wonders Architects,2022,346703.0,7 Wonders: Architects,2021.0,7 Wonders: Architects,1.0,1.0,0.0,1,high,search
+Cartaventura : Lhassa,2022,327076.0,Cartaventura: Lhasa,2021.0,Cartaventura: Lhassa,1.0,0.969,0.0,1,high,search
+Happy City,2022,319793.0,Happy City,2021.0,Happy City,1.0,0.98,0.0,1,high,search
+Flashback Zombie Kids,2023,,,,,1.0,1.0,0.0,0,override,override: absent de BGG
+La Colline aux feux follets,2023,341919.0,Magic Mountain,2021.0,La Colline aux Feux Follets,1.0,0.961,0.0,1,high,search
+La Planche des pirates,2023,367771.0,Stomp the Plank,2022.0,La Planche des Pirates,1.0,0.964,0.0,1,high,search
+Ark Nova,2023,342942.0,Ark Nova,2021.0,Ark Nova,1.0,1.0,0.0,1,high,search
+Carnegie,2023,310873.0,Carnegie,2022.0,Carnegie,1.0,1.0,0.0,1,high,search
+Fédération,2023,345868.0,Federation,2022.0,Federation,1.0,0.983,0.0,1,high,search
+Challengers !,2023,359970.0,Challengers!,2022.0,Challengers!,1.0,0.998,0.974,3,medium,search
+Alice Is Missing,2023,,,,,1.0,1.0,0.0,0,override,override: absent de BGG
+Turing Machine,2023,356123.0,Turing Machine,2022.0,Turing Machine,1.0,1.0,0.0,1,high,search
+Akropolis,2023,357563.0,Akropolis,2022.0,Akropolis,1.0,1.0,0.69,3,high,search
+District noir,2023,216497.0,District Noir,2016.0,District Noir,1.0,0.84,0.0,1,medium,search
+That's Not a Hat,2023,375651.0,That's Not a Hat,2023.0,That's Not a Hat,1.0,0.995,0.0,1,high,search
+Mon puzzle aventure,2024,401002.0,My Puzzle Adventure: Dragon,2023.0,Mon Puzzle Aventure: Dragon,0.85,0.815,0.792,2,medium,search
+Morris le dodo,2024,377836.0,Morris the Dodo,2023.0,Morris le Dodo,1.0,0.911,0.0,1,high,search
+Super Miaou,2024,402475.0,Super Meow,2023.0,Super Miaou,1.0,0.932,0.0,1,high,search
+La Famiglia,2024,335954.0,La Famiglia,2020.0,La Famiglia,1.0,0.81,0.789,2,medium,search
+Darwin's Journey,2024,322289.0,Darwin's Journey,2023.0,Darwin's Journey,1.0,1.0,0.0,1,high,search
+Le Château blanc,2024,371942.0,The White Castle,2023.0,Le Château Blanc,1.0,1.0,0.0,1,high,search
+Faraway,2024,385761.0,Faraway,2023.0,Faraway,1.0,1.0,0.746,2,high,search
+Cat in the Box,2024,324345.0,Cat in the box,2020.0,Cat in the box,1.0,0.886,0.0,1,high,search
+Eila et l'Éclat de la montagne,2024,293207.0,Eila and Something Shiny,2021.0,Eila et l'Eclat de la Montagne,1.0,0.896,0.0,1,high,search
+Trio,2024,352515.0,Trio,2021.0,Trio,1.0,0.92,0.721,6,high,search
+Perfect Words,2024,393352.0,Perfect Words,2023.0,Perfect Words,1.0,0.959,0.0,1,high,search
+Sur les traces de Darwin,2024,376683.0,In the Footsteps of Darwin,2023.0,Sur les Traces de Darwin,1.0,0.983,0.0,1,high,search
+Opération Noisettes,2025,440295.0,Opération Noisettes,2025.0,Opération Noisettes,1.0,0.903,0.0,1,high,search
+Les Éclairtout,2025,420876.0,Spotlight,2024.0,Les Éclairtout,1.0,0.953,0.0,1,high,search
+Mimose et Sam et le voleur de fruits,2025,420360.0,Mimose & Sam et le Voleur de Fruits,2024.0,Mimose & Sam et le Voleur de Fruits,1.0,0.92,0.0,1,high,search
+Kutná Hora,2025,385610.0,Kutná Hora: The City of Silver,2023.0,Kutná Hora: The City of Silver,0.85,0.894,0.0,1,medium,search
+Daybreak,2025,334986.0,Daybreak,2023.0,Daybreak,1.0,0.994,0.0,1,high,search
+Sankoré,2025,382518.0,Sankoré: The Pride of Mansa Musa,2024.0,Sankoré: The Pride of Mansa Musa,0.85,0.875,0.0,1,medium,search
+Behind,2025,423787.0,Behind,2024.0,Behind,1.0,0.959,0.717,2,high,search
+Harmonies,2025,414317.0,Harmonies,2024.0,Harmonies,1.0,1.0,0.0,1,high,search
+Kronologic : Paris 1920,2025,402111.0,Kronologic: Paris 1920,2024.0,Kronologic: Paris 1920,1.0,0.977,0.0,1,high,search
+Odin,2025,406854.0,Odin,2024.0,Odin,1.0,0.986,0.0,1,high,search
+Captain Flip,2025,393325.0,Captain Flip,2024.0,Captain Flip,1.0,0.996,0.0,1,high,search
+For a Crown,2025,431248.0,For a Crown,2025.0,For a Crown,1.0,0.965,0.0,1,high,search
+L'ile des Mookies,2026,435346.0,Mooki Island,2025.0,L'île des Mookies,1.0,0.943,0.0,1,high,search
+Archéo,2026,445401.0,Archéo,2025.0,Archéo,1.0,0.915,0.0,1,high,search
+La Valse des Fantômes,2026,409501.0,Die verdrehte Spuknacht,2024.0,La Valse des Fantômes,1.0,0.912,0.0,1,high,search
+Civolution,2026,400602.0,Civolution,2024.0,Civolution,1.0,0.994,0.0,1,high,search
+Arcs: Guerre et Déclin dans les Confins,2026,359871.0,Arcs,2024.0,Arcs: Guerre et déclin dans les confins,1.0,1.0,0.0,1,high,search
+Fourmis,2026,446699.0,Ants,2025.0,Fourmis,1.0,0.971,0.0,1,high,search
+Zénith,2026,424219.0,Zenith,2025.0,Zenith,1.0,0.988,0.856,3,high,search
+First Rat,2026,347703.0,First Rat,2022.0,First Rat,1.0,0.909,0.0,1,high,search
+Take Time,2026,440540.0,Take Time,2025.0,Take Time,1.0,0.991,0.0,1,high,search
+Toy Battle,2026,434654.0,Toy Battle,2025.0,Toy Battle,1.0,0.998,0.0,1,high,search
+Flip 7,2026,420087.0,Flip 7,2024.0,Flip 7,1.0,1.0,0.0,1,high,search
+Rebirth,2026,417197.0,Rebirth,2024.0,Rebirth,1.0,0.998,0.0,1,high,search
+Lancaster,2011,96913.0,Lancaster,2011.0,Lancaster,1.0,0.996,0.0,1,high,search
+Strasbourg,2011,91873.0,Strasbourg,2011.0,Strasbourg,1.0,0.98,0.0,1,high,search
+Village,2012,104006.0,Village,2011.0,Village,1.0,1.0,0.0,1,high,search
+K2,2012,73761.0,K2,2010.0,K2,1.0,1.0,0.0,1,high,search
+Targi,2012,118048.0,Targi,2012.0,Targi,1.0,1.0,0.0,1,high,search
+Freitag,2012,43570.0,Friday,2011.0,Freitag,1.0,1.0,0.0,1,high,search
+Hawaii,2012,106217.0,Hawaii,2011.0,Hawaii,1.0,0.988,0.0,1,high,search
+Ora et Labora,2012,70149.0,Ora et Labora,2011.0,Ora et Labora,1.0,1.0,0.892,2,high,search
+Die Legenden von Andor,2013,127398.0,Legends of Andor,2012.0,Die Legenden von Andor,1.0,1.0,0.0,1,high,search
+Brügge,2013,136888.0,Bruges,2013.0,Brugge,1.0,1.0,0.638,3,high,search
+Die Paläste von Carrara,2013,129948.0,The Palaces of Carrara,2012.0,Die Paläste von Carrara,1.0,0.989,0.0,1,high,search
+Terra Mystica,2013,120677.0,Terra Mystica,2012.0,Terra Mystica,1.0,1.0,0.0,1,high,search
+Tzolk'in: Der Maya-Kalender,2013,126163.0,Tzolk'in: The Mayan Calendar,2012.0,Tzolk'in: Der Maya-Kalender,1.0,1.0,0.0,1,high,search
+Istanbul,2014,148949.0,Istanbul,2014.0,Istanbul,1.0,1.0,0.0,1,high,search
+Concordia,2014,124361.0,Concordia,2013.0,Concordia,1.0,1.0,0.0,1,high,search
+Rokoko,2014,144344.0,Rococo,2013.0,Rokoko,1.0,0.999,0.0,1,high,search
+Amerigo,2014,137408.0,Amerigo,2013.0,Amerigo,1.0,0.993,0.792,2,high,search
+Blood Bound,2014,130877.0,Blood Bound,2013.0,Blood Bound,1.0,0.972,0.0,1,high,search
+Guildhall,2014,132372.0,Guildhall,2012.0,Guildhall,1.0,0.986,0.0,1,high,search
+Russian Railroads,2014,144733.0,Russian Railroads,2013.0,Russian Railroads,1.0,1.0,0.0,1,high,search
+Broom Service,2015,172308.0,Broom Service,2015.0,Broom Service,1.0,1.0,0.0,1,high,search
+Elysium,2015,163968.0,Elysium,2015.0,Elysium,1.0,1.0,0.0,1,high,search
+Orléans,2015,164928.0,Orléans,2014.0,Orléans,1.0,1.0,0.0,1,high,search
+Arler Erde,2015,159675.0,Fields of Arle,2014.0,Arler Erde,1.0,1.0,0.0,1,high,search
+Auf den Spuren von Marco Polo,2015,171623.0,The Voyages of Marco Polo,2015.0,Auf den Spuren von Marco Polo,1.0,1.0,0.76,2,high,search
+Isle of Skye,2016,176494.0,Isle of Skye: From Chieftain to King,2015.0,Isle of Skye: From Chieftain to King,1.0,1.0,0.0,1,high,search
+Pandemic Legacy - Season 1,2016,161936.0,Pandemic Legacy: Season 1,2015.0,Pandemic Legacy: Season 1,1.0,1.0,0.0,1,high,search
+7 Wonders: Duel,2016,173346.0,7 Wonders Duel,2015.0,7 Wonders Duel,1.0,1.0,0.0,1,high,search
+Blood Rage,2016,170216.0,Blood Rage,2015.0,Blood Rage,1.0,1.0,0.0,1,high,search
+Mombasa,2016,172386.0,Mombasa,2015.0,Mombasa,1.0,1.0,0.0,1,high,search
+Exit,2017,203420.0,EXIT: The Game – The Abandoned Cabin,,,1.0,1.0,0.0,0,override,override
+Räuber der Nordsee,2017,170042.0,Raiders of the North Sea,2015.0,Räuber der Nordsee,1.0,1.0,0.0,1,high,search
+Terraforming Mars,2017,167791.0,Terraforming Mars,2016.0,Terraforming Mars,1.0,1.0,0.0,1,high,search
+Captain Sonar,2017,171131.0,Captain Sonar,2016.0,Captain Sonar,1.0,1.0,0.0,1,high,search
+Das Grimoire des Wahnsinns,2017,171233.0,The Big Book of Madness,2015.0,Das Grimoire des Wahnsinns,1.0,0.995,0.0,1,high,search
+Great Western Trail,2017,193738.0,Great Western Trail,2016.0,Great Western Trail,1.0,1.0,0.0,1,high,search
+Les Poilus,2017,171668.0,The Grizzled,2015.0,Les Poilus,1.0,1.0,0.0,1,high,search
+Die Quacksalber von Quedlinburg,2018,244521.0,Quacks,2018.0,Die Quacksalber von Quedlinburg,1.0,1.0,0.0,1,high,search
+Pandemic Legacy – Season 2,2018,221107.0,Pandemic Legacy: Season 2,2017.0,Pandemic Legacy: Season 2,1.0,1.0,0.0,1,high,search
+Ganz schön clever,2018,244522.0,That's Pretty Clever!,2018.0,Ganz Schön Clever,1.0,1.0,0.0,1,high,search
+Heaven & Ale,2018,227789.0,Heaven & Ale,2017.0,Heaven & Ale,1.0,0.999,0.0,1,high,search
+Klong!,2018,201808.0,Clank!: A Deck-Building Adventure,,,1.0,1.0,0.0,0,override,override
+Pioneers,2018,232520.0,Pioneers,2017.0,Pioneers,1.0,0.966,0.728,2,high,search
+Flügelschlag,2019,266192.0,Wingspan,2019.0,Flügelschlag,1.0,1.0,0.0,1,high,search
+Carpe Diem,2019,245934.0,Carpe Diem,2018.0,Carpe Diem,1.0,0.998,0.0,1,high,search
+Architekten des Westfrankenreichs,2019,236457.0,Architects of the West Kingdom,2018.0,Architekten des Westfrankenreichs,1.0,1.0,0.0,1,high,search
+Das tiefe Land,2019,242804.0,Lowlands,2018.0,Das tiefe Land,1.0,0.982,0.0,1,high,search
+Newton,2019,244711.0,Newton,2018.0,Newton,1.0,0.997,0.912,3,high,search
+Paper Tales,2019,217861.0,Paper Tales,2017.0,Paper Tales,1.0,0.991,0.0,1,high,search
+Die Crew,2020,284083.0,The Crew: The Quest for Planet Nine,2019.0,Die Crew: Reist gemeinsam zum 9. Planeten,1.0,1.0,0.823,3,high,search
+Der Kartograph,2020,263918.0,Cartographers,2019.0,Der Kartograph: Ein Spiel im Roll Player Universum,0.85,0.902,0.0,1,medium,search
+The King’s Dilemma,2020,245655.0,The King's Dilemma,2019.0,The King's Dilemma,1.0,0.995,0.0,1,high,search
+Paladine des Westfrankenreichs,2020,266810.0,Paladins of the West Kingdom,2019.0,Paladine des Westfrankenreichs,1.0,1.0,0.0,1,high,search
+Underwater Cities,2020,247763.0,Underwater Cities,2018.0,Underwater Cities,1.0,1.0,0.0,1,high,search
+Die verlorenen Ruinen von Arnak,2021,312484.0,Lost Ruins of Arnak,2020.0,Die verlorenen Ruinen von Arnak,1.0,1.0,0.0,1,high,search
+Fantastische Reiche,2021,223040.0,Fantasy Realms,2017.0,Fantastische Reiche,1.0,0.92,0.0,1,high,search
+Aeon’s End,2021,191189.0,Aeon's End,2016.0,Aeon's End,1.0,0.92,0.894,2,medium,search
+Gloomhaven: Die Pranken des Löwen,2021,291457.0,Gloomhaven: Jaws of the Lion,2020.0,Gloomhaven: Die Pranken des Löwen,1.0,1.0,0.0,1,high,search
+Riftforce,2021,291859.0,Riftforce,2021.0,Riftforce,1.0,0.984,0.0,1,high,search
+Wasserkraft,2021,251247.0,Barrage,2019.0,Wasserkraft,1.0,1.0,0.0,1,high,search
+Cryptid,2022,246784.0,Cryptid,2018.0,Cryptid,1.0,0.92,0.679,2,high,search
+Arche Nova,2022,342942.0,Ark Nova,2021.0,Arche Nova,1.0,1.0,0.0,1,high,search
+Khôra,2022,299684.0,Khôra: Rise of an Empire,2021.0,Khôra: Rise of an Empire,0.85,0.891,0.0,1,medium,search
+Witchstone,2022,318560.0,Witchstone,2021.0,Witchstone,1.0,0.986,0.0,1,high,search
+Challengers!,2023,359970.0,Challengers!,2022.0,Challengers!,1.0,0.998,0.0,1,high,search
+Iki,2023,177478.0,IKI,2015.0,IKI,1.0,0.854,0.0,1,medium,search
+Planet Unknown,2023,258779.0,Planet Unknown,2022.0,Planet Unknown,1.0,1.0,0.0,1,high,search
+Council of Shadows,2023,368954.0,Council of Shadows,2022.0,Council of Shadows,1.0,0.965,0.0,1,high,search
+Mindbug,2023,345584.0,Mindbug: First Contact,2022.0,Mindbug: First Contact,1.0,0.999,0.866,3,high,search
+e-Mission,2024,334986.0,Daybreak,2023.0,e-Mission,1.0,0.994,0.0,1,high,search
+Die Gilde der fahrenden Händler,2024,350933.0,The Guild of Merchant Explorers,2022.0,Die Gilde der Fahrenden Händler,1.0,0.998,0.0,1,high,search
+Zug um Zug Legacy: Legenden des Westens,2024,390092.0,Ticket to Ride Legacy: Legends of the West,2023.0,Zug um Zug Legacy: Legenden des Westens,1.0,0.995,0.0,1,high,search
+Bier Pioniere,2024,389102.0,Bier Pioniere,2023.0,Bier Pioniere,1.0,0.961,0.0,1,high,search
+Botanicus,2024,413260.0,Botanicus,2024.0,Botanicus,1.0,0.973,0.0,1,high,search
+Mischwald,2024,391163.0,Forest Shuffle,2023.0,Mischwald,1.0,1.0,0.0,1,high,search
+Ritual,2024,373055.0,Ritual,2022.0,Ritual,1.0,0.949,0.868,6,high,search
+Endeavor: Die Tiefsee,2025,367966.0,Endeavor: Deep Sea,2024.0,Endeavor: Die Tiefsee,1.0,1.0,0.0,1,high,search
+Faraway,2025,385761.0,Faraway,2023.0,Faraway,1.0,1.0,0.746,2,high,search
+Neuland,2025,410991.0,Looot,2024.0,Neuland,1.0,0.98,0.769,2,high,search
+Kauri,2025,381188.0,Kauri,2023.0,Kauri,1.0,0.956,0.69,2,high,search
+Medical Mysteries: New York,2025,415036.0,Medical Mysteries: NYC Emergency Room,2024.0,Medical Mysteries: New York Akuten,0.881,0.885,0.773,3,medium,search
+The Gang,2025,411567.0,The Gang,2024.0,The Gang,1.0,1.0,0.711,2,high,search
+Zenith,2025,424219.0,Zenith,2025.0,Zenith,1.0,0.988,0.706,2,high,search
+Rebirth: Aufbruch in eine neue Zeit,2026,417197.0,Rebirth,2024.0,Rebirth: Aufbruch in eine neue Zeit,1.0,0.998,0.0,1,high,search
+Boss Fighters QR,2026,454672.0,Boss Fighters QR,2025.0,Boss Fighters QR,1.0,0.974,0.0,1,high,search
+Moon Colony Bloodbath,2026,425549.0,Moon Colony Bloodbath,2025.0,Moon Colony Bloodbath,1.0,0.997,0.0,1,high,search
+Artengarten,2026,441696.0,Sanctuary,2025.0,Artengarten,1.0,0.986,0.0,1,high,search
+Frosted Blooms,2026,449853.0,Frosted Blooms,2026.0,Frosted Blooms,1.0,0.967,0.0,1,high,search
+Grundstein von Metropolis,2026,412865.0,Foundations of Metropolis,2024.0,Grundstein von Metropolis,1.0,0.977,0.0,1,high,search
+Tag Team,2026,434906.0,Tag Team,2025.0,Tag Team,1.0,0.99,0.0,1,high,search
+Klondike,2001,1702.0,Klondike,1993.0,Klondike,1.0,0.808,0.757,3,medium,search
+Im Märchenwald,2001,1753.0,Im Märchenwald,2000.0,Im Märchenwald,1.0,0.932,0.661,2,high,search
+Rüsselbande,2001,1806.0,The Piggyback Brigade,2001.0,Die große Rüsselbande,1.0,0.95,0.0,1,high,search
+Maskenball der Käfer,2002,4522.0,The Ladybug's Costume Party,2002.0,Maskenball der Käfer,1.0,0.952,0.0,1,high,search
+Bärenstark,2002,354840.0,Bärenstark,1988.0,Bärenstark,1.0,0.65,0.0,1,low,search
+Höchst verdächtig!,2002,5694.0,Highly Suspect!,2002.0,Höchst verdächtig!,1.0,0.929,0.0,1,high,search
+Viva Topo!,2003,8195.0,Viva Mouse!,2002.0,Viva Topo!,1.0,0.971,0.0,1,high,search
+Lauras Sternenspiel,2003,21049.0,Lauras Sternenspiel,2002.0,Lauras Sternenspiel,1.0,0.899,0.0,1,high,search
+Robbys Rutschpartie,2003,8299.0,Robbys Rutschpartie,2003.0,Robbys Rutschpartie,1.0,0.895,0.0,1,high,search
+Geistertreppe,2004,12346.0,Spooky Stairs,2003.0,Geistertreppe,1.0,0.974,0.713,2,high,search
+"Macius – Achtung, fertig, los",2004,20544.0,"Macius: Achtung, fertig, los !",2003.0,"Macius: Achtung, fertig, los !",1.0,0.889,0.0,1,high,search
+Mare polare,2004,9989.0,Mare Polare,2004.0,Mare Polare,1.0,0.912,0.0,1,high,search
+Schatz der Drachen,2004,7483.0,Treasure of the Dragons,2003.0,Schatz der Drachen,1.0,0.949,0.0,1,high,search
+Schnelle Welle,2004,11797.0,Treasure Hunt,2003.0,Schnelle Welle,1.0,0.902,0.0,1,high,search
+Das kleine Gespenst,2005,16369.0,Das Kleine Gespenst,2005.0,Das Kleine Gespenst,1.0,0.937,0.0,1,high,search
+Daddy Cool,2005,18880.0,Daddy Cool,2004.0,Daddy Cool,1.0,0.931,0.0,1,high,search
+Mago Magino,2005,17235.0,Mago Magino,2004.0,Mago Magino,1.0,0.937,0.0,1,high,search
+Schildi Schildkröte,2005,18881.0,Schildi Schildkröte,2004.0,Schildi Schildkröte,1.0,0.928,0.0,1,high,search
+Schildkrötenrennen,2005,9441.0,Ribbit,2004.0,Schildkrötenrennen,1.0,0.981,0.0,1,high,search
+Der schwarze Pirat,2006,23890.0,Der schwarze Pirat,2006.0,Der schwarze Pirat,1.0,0.958,0.0,1,high,search
+Giro Galoppo,2006,21985.0,Giro Galoppo,2006.0,Giro Galoppo,1.0,0.955,0.0,1,high,search
+Los Mampfos,2006,21854.0,Los Mampfos,2006.0,Los Mampfos,1.0,0.949,0.0,1,high,search
+Nacht der Magier,2006,19996.0,Nacht der Magier,2005.0,Nacht der Magier,1.0,0.966,0.0,1,high,search
+Piratissimo,2006,20953.0,Piratissimo,2005.0,Piratissimo,1.0,0.937,0.0,1,high,search
+Beppo der Bock,2007,27948.0,Beppo der Bock,2007.0,Beppo der Bock,1.0,0.943,0.0,1,high,search
+Burg-Ritter,2007,29411.0,Castle Knights,2007.0,Burg-Ritter,1.0,0.943,0.0,1,high,search
+Gesagt – getan!,2007,29637.0,Gesagt - getan!,2006.0,Gesagt - getan!,1.0,0.893,0.0,1,high,search
+"Hüpf hüpf, Hurra!",2007,29638.0,Hop Hop Hooray!,2007.0,"Hüpf hüpf, Hurra!",1.0,0.936,0.0,1,high,search
+Rettet den Märchenschatz,2007,28565.0,Save the Treasure of Fairy Tales,2006.0,Rettet den Märchenschatz,1.0,0.927,0.0,1,high,search
+Wer war’s?,2008,33643.0,Whoowasit?,2007.0,Wer war's?,1.0,0.966,0.906,6,medium,search
+Capt’n Sharky – Abenteuer auf der Schatzinsel,2008,36727.0,Capt'n Sharky: Abenteuer auf der Schatzinsel,2008.0,Capt'n Sharky: Abenteuer auf der Schatzinsel,1.0,0.907,0.726,2,high,search
+Didi Dotter,2008,32465.0,Didi Dotter,2007.0,Didi Dotter,1.0,0.927,0.0,1,high,search
+Fluss der Drachen,2008,36729.0,Fluss der Drachen,2008.0,Fluss der Drachen,1.0,0.905,0.0,1,high,search
+Geisterjäger,2008,33414.0,Ghost Hunters,2007.0,Geisterjager,1.0,0.912,0.0,1,high,search
+Das magische Labyrinth,2009,41916.0,The Magic Labyrinth,2009.0,Das Magische Labyrinth,1.0,0.994,0.682,2,high,search
+Curli Kuller,2009,38437.0,Curli Kuller,2008.0,Curli Kuller,1.0,0.925,0.0,1,high,search
+Land in Sicht,2009,40619.0,Tonga Island,2009.0,Land in Sicht!,1.0,0.925,0.552,2,high,search
+Nicht zu fassen,2009,40941.0,Hide the Kids!,2009.0,Nicht zu fassen,1.0,0.946,0.0,1,medium,search
+Zoowaboo,2009,40935.0,Zoowaboo,2009.0,Zoowaboo,1.0,0.951,0.0,1,high,search
+Diego Drachenzahn,2010,59223.0,Diego Drachenzahn,2009.0,Diego Drachenzahn,1.0,0.948,0.0,1,high,search
+Kraken-Alarm,2010,66825.0,Kraken-Alarm,2010.0,Kraken-Alarm,1.0,0.932,0.0,1,high,search
+Panic Tower!,2010,58565.0,Panic Tower!,2009.0,Panic Tower!,1.0,0.936,0.0,1,high,search
+Turi-Tour,2010,65599.0,Turi-Tour,2010.0,Turi-Tour,1.0,0.903,0.0,1,high,search
+Vampire der Nacht,2010,57349.0,Vampires of the Night,2009.0,Vampire der Nacht,1.0,0.936,0.0,1,high,search
+Da ist der Wurm drin,2011,91671.0,Da ist der Wurm drin,2011.0,Da ist der Wurm drin,1.0,0.958,0.0,1,high,search
+Die kleinen Zauberlehrlinge,2011,85245.0,Magician's Kitchen,2010.0,Die kleinen Zauberlehrlinge,1.0,0.942,0.0,1,high,search
+Monsterfalle,2011,98122.0,Monster Trap,2011.0,Monsterfalle,1.0,0.947,0.0,1,high,search
+Schnappt Hubi!,2012,92644.0,Schnappt Hubi!,2011.0,Schnappt Hubi!,1.0,0.954,0.65,2,high,search
+Die kleinen Drachenritter,2012,124378.0,Die kleinen Drachenritter,2012.0,Die kleinen Drachenritter,1.0,0.926,0.0,1,high,search
+Spinnengift und Krötenschleim,2012,118051.0,Spinnengift und Krötenschleim,2012.0,Spinnengift und Krötenschleim,1.0,0.927,0.0,1,high,search
+Der verzauberte Turm,2013,130792.0,The Enchanted Tower,2012.0,Der verzauberte Turm,1.0,0.969,0.732,2,high,search
+Gold am Orinoko,2013,137480.0,Gold am Orinoko,2013.0,Gold am Orinoko,1.0,0.941,0.0,1,high,search
+Mucca Pazza,2013,137152.0,Mucca Pazza,2013.0,Mucca Pazza,1.0,0.929,0.0,1,high,search
+"Geister, Geister, Schatzsuchmeister!",2014,146312.0,Ghost Fightin' Treasure Hunters,2013.0,"Geister, Geister, Schatzsuchmeister!",1.0,0.987,0.0,1,high,search
+Flizz & Miez,2014,154681.0,Flizz & Miez,2014.0,Flizz & Miez,1.0,0.925,0.0,1,high,search
+Richard Ritterschlag,2014,148767.0,Brandon the Brave,2013.0,Richard Ritterschlag,1.0,0.954,0.0,1,high,search
+Spinderella,2015,171129.0,Spinderella,2015.0,Spinderella,1.0,0.973,0.0,1,high,search
+Push a Monster,2015,172542.0,Push a Monster,2015.0,Push a Monster,1.0,0.95,0.0,1,high,search
+Schatz-Rabatz,2015,178053.0,Schatz-Rabatz,2015.0,Schatz-Rabatz,1.0,0.925,0.0,1,high,search
+Stone Age Junior,2016,191004.0,My First Stone Age,2016.0,Stone Age Junior,1.0,0.981,0.0,1,high,search
+Leo muss zum Friseur,2016,191538.0,Leo,2016.0,Leo muss zum Friseur,1.0,0.969,0.0,1,high,search
+Mmm!,2016,172507.0,Mmm!,2015.0,Mmm!,1.0,0.957,0.0,1,high,search
+Icecool,2017,177524.0,ICECOOL,2016.0,ICECOOL,1.0,1.0,0.0,1,high,search
+Captain Silver,2017,219509.0,Captain Silver,2017.0,Captain Silver,1.0,0.94,0.0,1,high,search
+Der Mysteriöse Wald,2017,204592.0,The Mysterious Forest,2016.0,Der Mysteriöse Wald,1.0,0.955,0.0,1,high,search
+Funkelschatz,2018,235655.0,Dragon's Breath,2017.0,Funkelschatz,1.0,0.975,0.0,1,high,search
+Emojito!,2018,192283.0,Emojito!,2016.0,Emojito!,1.0,0.935,0.0,1,high,search
+Panic Mansion,2018,232045.0,Shaky Manor,2017.0,Panic Mansion,1.0,0.963,0.0,1,high,search
+Tal der Wikinger,2019,269526.0,Valley of the Vikings,2019.0,Tal der Wikinger,1.0,0.965,0.0,1,high,search
+Fabulantica,2019,264295.0,Fabulantica,2018.0,Fabulantica,1.0,0.935,0.0,1,high,search
+Go Gecko Go!,2019,270140.0,Go Gecko Go!,2019.0,Go Gecko Go!,1.0,0.93,0.0,1,high,search
+Speedy Roll,2020,259830.0,Hedgehog Roll,2019.0,Speedy Roll,1.0,0.956,0.0,1,high,search
+Foto Fish,2020,291550.0,Foto Fish,2020.0,Foto Fish,1.0,0.926,0.0,1,high,search
+Wir sind die Roboter,2020,296514.0,Robots,2020.0,Wir sind die Roboter,1.0,0.939,0.0,1,high,search
+Fabelwelten,2021,287591.0,Storytailors,2020.0,Fabelwelten,1.0,0.945,0.0,1,high,search
+Mia London,2021,302417.0,Mia London and the Case of the 625 Scoundrels,2020.0,Mia London and the Case of the 625 Scoundrels,0.85,0.838,0.0,1,medium,search
+Zauberberg,2022,341919.0,Magic Mountain,2021.0,Zauberberg,1.0,0.961,0.746,3,high,search
+Auch schon clever,2022,354892.0,That's Pretty Clever! Kids,2022.0,Auch schon clever,1.0,0.954,0.0,1,medium,search
+Mit Quacks & Co. nach Quedlinburg,2022,354886.0,Quacks & Co.: Quedlinburg Dash,2022.0,Mit Quacks & Co. nach Quedlinburg,1.0,0.968,0.0,1,high,search
+Mysterium Kids,2023,367206.0,Mysterium Kids: Captain Echo's Treasure,2022.0,Mysterium Kids: Captain Echo's Treasure,0.85,0.852,0.0,1,medium,search
+Carla Caramel,2023,351937.0,Carla Caramel,2022.0,Carla Caramel,1.0,0.929,0.0,1,high,search
+Gigamon,2023,170969.0,Gigamons,2014.0,Gigamons,1.0,0.811,0.0,1,medium,search
+Die magischen Schlüssel,2024,368899.0,Magic Keys,2022.0,Die Magischen Schlüssel,1.0,0.95,0.0,1,high,search
+Große kleine Edelsteine,2024,409498.0,Große kleine Edelsteine,2024.0,Große kleine Edelsteine,1.0,0.923,0.0,1,high,search
+Taco Katze Pizza Junior,2024,392491.0,Taco Kitten Pizza,2023.0,Taco Katze Pizza Junior,1.0,0.929,0.0,1,high,search
+Topp die Torte,2025,423232.0,Cherry on the Cake,2024.0,Topp die Torte!,1.0,0.937,0.0,1,high,search
+Cascadia Junior,2025,433007.0,Cascadia Junior,2025.0,Cascadia Junior,1.0,0.95,0.0,1,high,search
+Die Mäusebande,2025,396822.0,Le Clan des Souris,2023.0,Die Mäusebande,1.0,0.914,0.0,1,high,search
+Die Insel der Mookies,2026,435346.0,Mooki Island,2025.0,Die Insel der Mookies,1.0,0.943,0.0,1,high,search
+Buh Party,2026,454722.0,Boo Party,2025.0,Buh Party,1.0,0.915,0.0,1,high,search
+Verflixt verzaubert,2026,420360.0,Mimose & Sam et le Voleur de Fruits,2024.0,Verflixt Verzaubert,1.0,0.92,0.0,1,high,search
+Hase und Igel,1979,361.0,Hare & Tortoise,1974.0,Hase und Igel,1.0,0.909,0.0,1,high,search
+Rummikub,1980,811.0,Rummikub,1950.0,Rummikub,1.0,0.8,0.0,1,medium,search
+Focus,1981,789.0,Focus,1963.0,Focus,1.0,0.761,0.751,6,medium,search
+Sagaland,1982,938.0,Enchanted Forest,1981.0,Disney Rapunzel Sagaland,1.0,0.982,0.633,6,high,search
+Scotland Yard,1983,438.0,Scotland Yard,1983.0,Scotland Yard,1.0,1.0,0.92,4,high,search
+Dampfross,1984,539.0,Dampfross,1979.0,Dampfross,1.0,0.881,0.0,1,high,search
+Sherlock Holmes Criminal-Cabinet,1985,2511.0,Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases,1981.0,Sherlock Holmes Criminal-Cabinet,1.0,0.92,0.0,1,high,search
+Heimlich & Co.,1986,382.0,Heimlich & Co.,1984.0,Heimlich & Co.,1.0,0.986,0.0,1,high,search
+Auf Achse,1987,110.0,Auf Achse,1987.0,Auf Achse,1.0,0.975,0.0,1,high,search
+Barbarossa und die Rätselmeister,1988,550.0,Barbarossa,1988.0,Barbarossa und die Rätselmeister,1.0,0.97,0.0,1,high,search
+Café International,1989,214.0,Café International,1989.0,Café International,1.0,0.981,0.0,1,high,search
+Adel verpflichtet,1990,120.0,Hoity Toity,1990.0,Adel Verpflichtet,1.0,0.991,0.0,1,high,search
+Drunter & Drüber,1991,19.0,Wacky Wacky West,1991.0,Drunter & Drüber,1.0,0.974,0.0,1,high,search
+Um Reifenbreite,1992,442.0,Um Reifenbreite,1979.0,Um Reifenbreite,1.0,0.778,0.0,1,medium,search
+Bluff,1993,15832.0,Cheat,,Bluff,1.0,0.81,0.758,6,medium,search
+Manhattan,1994,199.0,Manhattan,1994.0,Manhattan,1.0,0.992,0.783,4,high,search
+Die Siedler von Catan,1995,13.0,Catan,1995.0,Die Siedler von Catan,1.0,1.0,0.0,1,high,search
+El Grande,1996,93.0,El Grande,1995.0,El Grande,1.0,1.0,0.0,1,high,search
+Mississippi Queen,1997,256.0,Mississippi Queen,1997.0,Mississippi Queen,1.0,0.987,0.753,2,high,search
+Elfenland,1998,10.0,Elfenland,1998.0,Elfenland,1.0,0.999,0.0,1,high,search
+Tikal,1999,54.0,Tikal,1999.0,Tikal,1.0,1.0,0.0,1,high,search
+Giganten,1999,59.0,Giganten,1999.0,Giganten,1.0,0.969,0.704,2,high,search
+Union Pacific,1999,94.0,Union Pacific,1999.0,Union Pacific,1.0,0.987,0.75,2,high,search
+Torres,2000,88.0,Torres,1999.0,Torres,1.0,1.0,0.0,1,high,search
+Carolus Magnus,2000,481.0,Carolus Magnus,2000.0,Carolus Magnus,1.0,0.984,0.0,1,high,search
+Ohne Furcht und Adel,2000,478.0,Citadels,2000.0,Ohne Furcht und Adel,1.0,1.0,0.0,1,high,search
+Carcassonne,2001,822.0,Carcassonne,2000.0,Carcassonne,1.0,1.0,0.0,1,high,search
+Das Amulett,2001,1350.0,Das Amulett,2001.0,Das Amulett,1.0,0.958,0.0,1,high,search
+Zapp Zerapp,2001,988.0,Zapp Zerapp,2000.0,Zapp Zerapp,1.0,0.951,0.0,1,high,search
+Villa Paletti,2002,2596.0,Villa Paletti,2001.0,Villa Paletti,1.0,0.987,0.0,1,high,search
+Puerto Rico,2002,3076.0,Puerto Rico,2002.0,Puerto Rico,1.0,1.0,0.792,4,high,search
+Trans America,2002,2842.0,TransAmerica,2001.0,Trans America,1.0,0.997,0.0,1,high,search
+Clans,2003,4636.0,Clans,2002.0,Clans,1.0,0.99,0.7,2,high,search
+Die Dracheninsel,2003,5886.0,Die Dracheninsel,2003.0,Die Dracheninsel,1.0,0.928,0.0,1,high,search
+Zug um Zug,2004,9209.0,Ticket to Ride,2004.0,Zug um Zug,1.0,1.0,0.728,3,high,search
+Dicke Luft in der Gruft,2004,10814.0,Dawn Under,2004.0,Dicke Luft in der Gruft,1.0,0.964,0.0,1,high,search
+Einfach Genial,2004,9674.0,Ingenious,2004.0,Einfach Genial,1.0,1.0,0.754,2,high,search
+Raja,2004,9440.0,Maharaja: The Game of Palace Building in India,2004.0,Raja: Costruire Palazzi in India,0.85,0.892,0.682,6,medium,search
+Sankt Petersburg,2004,9217.0,Saint Petersburg,2004.0,Sankt Petersburg,1.0,1.0,0.0,1,high,search
+Niagara,2005,13308.0,Niagara,2004.0,Niagara,1.0,0.999,0.752,3,high,search
+Himalaya,2005,3800.0,Himalaya,2004.0,Himalaya,1.0,0.976,0.754,3,high,search
+In 80 Tagen um die Welt,2005,12005.0,Around the World in 80 Days,2004.0,In 80 Tagen um die Welt,1.0,0.982,0.676,2,high,search
+Jambo,2005,12002.0,Jambo,2004.0,Jambo,1.0,0.997,0.0,1,high,search
+Verflixxt!,2005,17240.0,That's Life!,2005.0,Verflixxt!,1.0,0.984,0.0,1,high,search
+Thurn und Taxis,2006,21790.0,Thurn and Taxis,2006.0,Thurn und Taxis,1.0,1.0,0.0,1,high,search
+Aqua Romana,2006,20080.0,Aqua Romana,2005.0,Aqua Romana,1.0,0.971,0.0,1,high,search
+Blue Moon City,2006,21882.0,Blue Moon City,2006.0,Blue Moon City,1.0,0.998,0.0,1,high,search
+Just 4 Fun,2006,17534.0,Just4Fun,2005.0,Just 4 Fun,1.0,0.958,0.0,1,high,search
+Seeräuber,2006,22287.0,Buccaneer,2006.0,Seeräuber,1.0,0.973,0.673,2,high,search
+Zooloretto,2007,27588.0,Zooloretto,2007.0,Zooloretto,1.0,1.0,0.0,1,high,search
+Der Dieb von Bagdad,2007,22278.0,12 Thieves,2006.0,Der Dieb von Bagdad,1.0,0.971,0.0,1,high,search
+Die Baumeister von Arkadia,2007,25643.0,Arkadia,2006.0,Die Baumeister von Arkadia,1.0,0.987,0.0,1,high,search
+Jenseits von Theben,2007,30869.0,Thebes,2007.0,Jenseits von Theben,1.0,1.0,0.873,2,high,search
+Yspahan,2007,22345.0,Yspahan,2006.0,Yspahan,1.0,0.997,0.0,1,high,search
+Keltis,2008,34585.0,Keltis,2008.0,Keltis,1.0,0.994,0.744,2,high,search
+Blox,2008,34227.0,Blox,2008.0,Blox,1.0,0.954,0.807,3,high,search
+Stone Age,2008,34635.0,Stone Age,2008.0,Stone Age,1.0,1.0,0.0,1,high,search
+Suleika,2008,29223.0,Marrakech,2007.0,Suleika,1.0,0.993,0.0,1,high,search
+Wie verhext,2008,34084.0,Witch's Brew,2008.0,Wie verhext!,1.0,0.985,0.0,1,high,search
+Fauna,2009,35497.0,Fauna,2008.0,Fauna,1.0,0.989,0.807,2,high,search
+Finca,2009,40628.0,Finca,2009.0,Finca,1.0,0.998,0.759,2,high,search
+Fits,2009,40393.0,FITS,2009.0,FITS,1.0,0.982,0.789,2,high,search
+Pandemie,2009,30549.0,Pandemic,2008.0,Pandemie,1.0,1.0,0.0,1,high,search
+Dixit,2010,39856.0,Dixit,2008.0,Dixit,1.0,1.0,0.0,1,high,search
+A la carte,2010,217.0,A la carte,1989.0,A la carte,1.0,0.783,0.0,1,medium,search
+Fresko,2010,66188.0,Fresco,2010.0,Fresko,1.0,1.0,0.0,1,high,search
+Im Wandel der Zeiten – Das Würfelspiel – Bronzezeit,2010,37380.0,Roll Through the Ages: The Bronze Age,2009.0,Im Wandel der Zeiten: Das Würfelspiel – Bronzezeit,1.0,1.0,0.0,1,high,search
+Asara,2011,72991.0,Asara,2010.0,Asara,1.0,0.981,0.0,1,high,search
+Die verbotene Insel,2011,65244.0,Forbidden Island,2010.0,Die verbotene Insel,1.0,1.0,0.0,1,high,search
+Kingdom Builder,2012,107529.0,Kingdom Builder,2011.0,Kingdom Builder,1.0,1.0,0.0,1,high,search
+Eselsbrücke,2012,90009.0,Eselsbrücke,2011.0,Eselsbrücke,1.0,0.953,0.882,2,medium,search
+Vegas,2012,117959.0,Las Vegas,,,1.0,1.0,0.0,0,override,override
+Hanabi,2013,98778.0,Hanabi,2010.0,Hanabi,1.0,0.92,0.0,1,high,search
+Augustus,2013,137297.0,Rise of Augustus,2013.0,Rise of Augustus,1.0,0.998,0.84,3,high,search
+Qwixx,2013,131260.0,Qwixx,2012.0,Qwixx,1.0,1.0,0.0,1,high,search
+Camel Up,2014,153938.0,Camel Up,2014.0,Camel Up,1.0,1.0,0.0,1,high,search
+Splendor,2014,148228.0,Splendor,2014.0,Splendor,1.0,1.0,0.0,1,high,search
+Machi Koro,2015,143884.0,Machi Koro,2012.0,Machi Koro,1.0,0.92,0.0,1,high,search
+The Game,2015,173090.0,The Game,2015.0,The Game,1.0,1.0,0.704,3,high,search
+Codenames,2016,178900.0,Codenames,2015.0,Codenames,1.0,1.0,0.0,1,high,search
+Imhotep,2016,191862.0,Imhotep,2016.0,Imhotep,1.0,1.0,0.686,2,high,search
+Karuba,2016,183251.0,Karuba,2015.0,Karuba,1.0,1.0,0.0,1,high,search
+Magic Maze,2017,209778.0,Magic Maze,2017.0,Magic Maze,1.0,1.0,0.0,1,high,search
+Wettlauf nach El Dorado,2017,217372.0,The Quest for El Dorado,2017.0,Wettlauf nach El Dorado,1.0,1.0,0.0,1,high,search
+Luxor,2018,245643.0,Luxor,2018.0,Luxor,1.0,0.99,0.744,2,high,search
+The Mind,2018,244992.0,The Mind,2018.0,The Mind,1.0,1.0,0.0,1,high,search
+Just One,2019,254640.0,Just One,2018.0,Just One,1.0,1.0,0.0,1,high,search
+Lama,2019,266083.0,L.L.A.M.A.,2019.0,LAMA,1.0,1.0,0.0,1,high,search
+Werwörter,2019,219215.0,Werewords,2017.0,Werwörter,1.0,0.993,0.0,1,high,search
+Pictures,2020,284108.0,Pictures,2019.0,Pictures,1.0,0.986,0.661,2,high,search
+My City,2020,295486.0,My City,2020.0,My City,1.0,1.0,0.676,2,high,search
+Nova Luna,2020,284435.0,Nova Luna,2019.0,Nova Luna,1.0,1.0,0.0,1,high,search
+Die Abenteuer des Robin Hood,2021,326494.0,The Adventures of Robin Hood,2021.0,Die Abenteuer des Robin Hood,1.0,0.99,0.0,1,high,search
+Zombie Teenz Evolution,2021,310448.0,Zombie Teenz Evolution,2020.0,Zombie Teenz Evolution,1.0,0.977,0.0,1,high,search
+Cascadia,2022,295947.0,Cascadia,2021.0,Cascadia,1.0,1.0,0.0,1,high,search
+Scout,2022,291453.0,SCOUT,2019.0,SCOUT,1.0,0.92,0.749,5,high,search
+Top Ten,2022,300905.0,Top Ten,2020.0,Top Ten,1.0,0.991,0.0,1,high,search
+Dorfromantik – Das Brettspiel,2023,370591.0,Dorfromantik: The Board Game,2022.0,Dorfromantik: Das Brettspiel,1.0,1.0,0.0,1,high,search
+Fun Facts,2023,370164.0,Fun Facts,2022.0,Fun Facts,1.0,0.982,0.0,1,high,search
+Next Station: London,2023,353545.0,Next Station: London,2022.0,Next Station: London,1.0,0.996,0.0,1,high,search
+Sky Team,2024,373106.0,Sky Team,2023.0,Sky Team,1.0,1.0,0.0,1,high,search
+Auf den Wegen von Darwin,2024,376683.0,In the Footsteps of Darwin,2023.0,Auf den Wegen von Darwin,1.0,0.983,0.0,1,high,search
+Captain Flip,2024,393325.0,Captain Flip,2024.0,Captain Flip,1.0,0.996,0.0,1,high,search
+Bomb Busters,2025,413246.0,Bomb Busters,2024.0,Bomb Busters,1.0,1.0,0.0,1,high,search
+Flip 7,2025,420087.0,Flip 7,2024.0,Flip 7,1.0,1.0,0.0,1,high,search
+Krakel Orakel,2025,419639.0,Mind the Lines,2024.0,Krakel Orakel,1.0,0.971,0.0,1,high,search
+Dito!,2026,400495.0,JinxO,2024.0,Dito!,1.0,0.962,0.0,1,high,search
+Cozy Stickerville,2026,456440.0,Cozy Stickerville,2026.0,Cozy Stickerville,1.0,0.983,0.0,1,high,search
+Morty Sorty Magic Shop,2026,462742.0,Morty Sorty Magic Shop,2026.0,Morty Sorty Magic Shop,1.0,0.95,0.0,1,high,search

@@ -1,0 +1,99 @@
+relationship 663368877d0953bd9a4f
+	fromColumn: fait_sortie_fr.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship c4aec76aae4856d69573
+	fromColumn: fait_prix.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship ce6df5653b555aa0a82c
+	fromColumn: fait_ventes.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship 7f6f8c09479357cfb6fb
+	fromColumn: fait_recherches.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship 671c2a5f46ef58a58725
+	fromColumn: fait_attention_jeu.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship 2659913c3f995db9812a
+	fromColumn: ref_vitrine_society.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship 975b16a5963952069ace
+	crossFilteringBehavior: bothDirections
+	fromColumn: pont_jeu_mecanique.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship 0ac64ed04d8459ab8004
+	crossFilteringBehavior: bothDirections
+	fromColumn: pont_jeu_editeur.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship 99a22e2f5f605719b696
+	crossFilteringBehavior: bothDirections
+	fromColumn: pont_jeu_cercle.jeu_id
+	toColumn: dim_jeu.jeu_id
+
+relationship 942a8a7a941e5d1c80b6
+	fromColumn: pont_jeu_mecanique.mecanique_id
+	toColumn: dim_mecanique.mecanique_id
+
+relationship e42ff84659715bed806c
+	fromColumn: pont_jeu_editeur.editeur_id
+	toColumn: dim_editeur.editeur_id
+
+relationship f26c6d0433435cafb67c
+	fromColumn: pont_jeu_cercle.cercle_id
+	toColumn: dim_cercle.cercle_id
+
+relationship 3b46c35f26e35fe78889
+	fromColumn: fait_prix.prix_id
+	toColumn: dim_prix.prix_id
+
+relationship a9dda2f64a695220b124
+	fromColumn: dim_jeu.segment_id
+	toColumn: dim_segment.segment_id
+
+relationship 6daa9b3f60fd5786b224
+	fromColumn: fait_sortie_fr.annee
+	toColumn: dim_annee.annee
+
+relationship 0f6c8bec33dc5af889ff
+	fromColumn: fait_prix.annee
+	toColumn: dim_annee.annee
+
+relationship 3c304753e31555ab9351
+	fromColumn: dim_mois.annee
+	toColumn: dim_annee.annee
+
+relationship 5781b6f2117f57f8ad69
+	fromColumn: fait_ventes.mois_id
+	toColumn: dim_mois.mois_id
+
+relationship aff5ff1b108d5303a349
+	fromColumn: fait_recherches.mois_id
+	toColumn: dim_mois.mois_id
+
+relationship 8930106c09755358b7d4
+	isActive: false
+	fromColumn: fait_attention_jeu.mois_pic
+	toColumn: dim_mois.mois_id
+
+relationship b9e8e078390551b78677
+	fromColumn: dim_annee.periode_id
+	toColumn: dim_periode.periode_id
+
+relationship 376dd7ad3e6d565395e6
+	fromColumn: dim_annee.epoque_id
+	toColumn: dim_epoque.epoque_id
+
+relationship 32c62ddfc8fa5c3cbe60
+	fromColumn: fait_couverture.epoque_id
+	toColumn: dim_epoque.epoque_id
+
+relationship b3231256d87d58de896e
+	fromColumn: ref_palette_epoque.epoque_id
+	toColumn: dim_epoque.epoque_id
