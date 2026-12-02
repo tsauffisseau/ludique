@@ -91,3 +91,34 @@ Il n'y a donc pas une date unique de rupture, mais deux zones : 2016-2018, puis 
 ## Une correction du score de visibilité
 
 Les recherches Google d'un nom ambigu comptaient dans la visibilité. « Fight » renvoyait aux jeux vidéo de combat, « A la carte » et « Linq » à autre chose. Depuis le 2026-12-01, seuls les noms non ambigus comptent. Un jeu comme Trio garde sa visibilité grâce à ses ventes et à ses prix.
+
+## Le beau : la couleur des couvertures
+
+*Les boîtes ne sont pas devenues plus criardes : elles sont devenues plus claires.*
+
+**L'échantillon.** 125 couvertures, 25 par époque, choisies par une règle et non par goût :
+- époques 2 à 5 : les 25 jeux les plus visibles en France (prix, ventes, recherches) ;
+- époque 1 : 25 classiques des placards (Monopoly, Cluedo, Mille Bornes, Puissance 4…).
+
+13 jeux récents choisis à la main (Longue Vie au Roi, Melodies, Citadelles Duel…) sont mesurés à part ; ils ne changent pas les résultats.
+
+Les images viennent du catalogue Society quand le jeu y est, sinon de la vignette BoardGameGeek. Chaque image est mesurée sur ses seuls pixels visibles ; une couverture détourée n'est pas lue avec un fond noir.
+
+`python -m bgg_pipeline.france.couvertures --liste`, puis `--telecharger --society <catalogue.jsonl>`, puis `--dossier`.
+
+| Époque | Luminosité médiane | Indice de couleur médian | Couvertures très colorées (indice > 80) |
+|---|---|---|---|
+| Les jeux de placard | 61 % | 82 | 52 % |
+| La vague allemande | 58 % | 57 | 36 % |
+| Les jeux passerelles | 58 % | 70 | 32 % |
+| Les grosses boîtes | 68 % | 80 | 48 % |
+| Les beaux petits jeux | 70 % | 74 | 40 % |
+
+**Ce qui tient.** Les boîtes gagnent environ 12 points de luminosité entre la vague allemande et aujourd'hui. L'intervalle à 90 % (bootstrap, 2 000 tirages) va de 0 à 19 points. Depuis 2015, un blanc cassé lumineux occupe environ 16 % de la surface des couvertures ; avant, le bleu nuit et le brun dominaient.
+
+**Ce qui ne tient pas.** L'indice de couleur (Hasler et Süsstrunk) ne progresse pas de façon nette : les écarts entre époques restent dans le bruit, avec 25 jeux par époque. Le récit qui colle aux données : les jeux de grande surface étaient déjà très colorés, la vague allemande a éteint les couleurs, et elles reviennent depuis, sur des fonds plus clairs.
+
+**Les limites.**
+- L'époque 1 est mesurée sur les éditions actuelles des classiques, souvent refaites : elle dit à quoi ressemblent ces jeux aujourd'hui, pas en 1985.
+- Ailleurs, la couverture est celle du catalogue Society ou la principale de BGG, pas toujours l'édition française d'origine.
+- La luminosité et la couleur mesurent un style, pas la beauté.

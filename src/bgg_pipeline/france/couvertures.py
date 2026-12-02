@@ -109,13 +109,26 @@ def palette(img: Image.Image, n: int = 5) -> list[tuple[str, float]]:
 
 
 # Époque 1 : les sources françaises (As d'Or des années 1980) n'y désignent pas les jeux que
-# le public connaît ; on prend les classiques des placards.
-CLASSIQUES = [
-    "Monopoly", "Cluedo", "Mille Bornes", "Scrabble", "La Bonne Paye",
-    "Uno", "Mastermind", "Risk", "Pictionary", "Abalone",
-]
+# le public connaît ; on prend 25 classiques des placards (identifiants BGG).
+CLASSIQUES = {
+    "Monopoly": 1406, "Cluedo": 1294, "Mille Bornes": 590, "Scrabble": 320, "La Bonne Paye": 1797,
+    "Uno": 2223, "Mastermind": 2392, "Risk": 181, "Pictionary": 2281, "Abalone": 526,
+    "Trivial Pursuit": 2952, "Puissance 4": 2719, "Qui est-ce ?": 4143, "Docteur Maboul": 3737,
+    "Destins": 2921, "Stratego": 1917, "Yahtzee": 2243, "Labyrinthe": 1219, "Bataille navale": 2425,
+    "Othello": 2389, "Tabou": 1111, "Scotland Yard": 438, "Diplomatie": 483, "Rummikub": 811,
+    "Jenga": 2452,
+}
+# Jeux récents ajoutés à la main (choix de l'auteur). Marqués « choix perso » : les résultats
+# se lisent avec et sans eux, pour que le goût de celui qui mesure ne fasse pas la preuve.
+AJOUTS = {
+    "Longue Vie au Roi": 475901, "Apocalypse": 470482, "Melodies": 475188, "Letter Up": 457562,
+    "dnup": 432456, "Citadelles Duel": 462402, "FlipToons": 449185, "Athlètes de compète": 454103,
+    "Soupçons": 451310, "Got Five!": 453526, "SAN": 470590, "Présages": 428787, "Courtisans": 402283,
+    "Odin": 406854, "Agent Avenue": 422732,
+}
 # Un jeu par époque, pour l'illustrer (pas forcément dans l'échantillon mesuré).
 EMBLEMES = {1: "Monopoly", 2: "Catan", 3: "Dixit", 4: "Scythe", 5: "Harmonies"}
+FIN_EPOQUES = [(1, 1994), (2, 2004), (3, 2014), (4, 2022), (5, 9999)]
 
 
 def _slug(name: str) -> str:
@@ -125,53 +138,86 @@ def _slug(name: str) -> str:
     return "-".join("".join(c if c.isalnum() else " " for c in s).split())
 
 
-def echantillon(par_epoque: int = 10) -> pd.DataFrame:
-    """Les jeux de l'échantillon et le nom attendu de leur capture."""
-    gold = get_settings().data_dir / "lake" / "gold"
+def _epoque(annee: int) -> int:
+    return next(e for e, fin in FIN_EPOQUES if annee <= fin)
+
+
+def _fiche_bgg(bgg_id: int) -> tuple[str, int, str]:
+    """Nom, année et vignette d'un jeu absent du gold, lus dans le cache des fiches BGG."""
+    import xml.etree.ElementTree as ET
+
+    path = get_settings().data_dir / "raw" / "bgg_thing_versions" / f"{bgg_id}.xml"
+    item = ET.fromstring(path.read_text(encoding="utf-8")).find("item")
+    return (item.find("name").attrib["value"], int(item.find("yearpublished").attrib["value"]),
+            item.findtext("thumbnail") or "")
+
+
+def echantillon(par_epoque: int = 25) -> pd.DataFrame:
+    """Les jeux de l'échantillon et le nom attendu de leur capture.
+
+    Époques 2 à 5 : les `par_epoque` jeux les plus visibles en France (prix, ventes,
+    recherches). Époque 1 : les classiques. Puis les ajouts à la main, s'ils n'y sont pas déjà.
+    """
+    data = get_settings().data_dir
+    gold = data / "lake" / "gold"
     jeux = duckdb.sql(f"""
         with v as (
             select jeu_id, count(distinct date_capture) as captures
             from '{gold / "fait_ventes.parquet"}' where jeu_id > 0 group by jeu_id
         )
         select a.epoque_id, j.jeu_id, j.nom_affiche, j.annee_ref, j.score_visibilite,
-               coalesce(v.captures, 0) as captures, j.est_temoin
+               coalesce(v.captures, 0) as captures, j.dans_coeur, j.a_edition_fr
         from '{gold / "dim_jeu.parquet"}' j
         join '{gold / "dim_annee.parquet"}' a on a.annee = j.annee_ref
         left join v using (jeu_id)
-        where j.a_edition_fr
     """).df()
     visibles = (
-        jeux[jeux["epoque_id"].ge(2) & jeux["score_visibilite"].gt(0)]
+        jeux[jeux["a_edition_fr"] & jeux["epoque_id"].ge(2) & jeux["score_visibilite"].gt(0)]
         .sort_values(["epoque_id", "score_visibilite", "captures", "nom_affiche"],
                      ascending=[True, False, False, True])
         .groupby("epoque_id").head(par_epoque)
         .assign(regle="les plus visibles en France")
     )
-    classiques = (
-        jeux[jeux["nom_affiche"].isin(CLASSIQUES) & jeux["epoque_id"].eq(1)]
-        .sort_values("annee_ref").drop_duplicates("nom_affiche")
-        .assign(regle="classique des placards")
-    )
-    out = pd.concat([classiques, visibles], ignore_index=True)
+    classiques = pd.DataFrame(
+        [{"epoque_id": 1, "jeu_id": i, "nom_affiche": n, "regle": "classique des placards"}
+         for n, i in CLASSIQUES.items()]
+    ).merge(jeux[["jeu_id", "annee_ref"]].drop_duplicates("jeu_id"), on="jeu_id", how="left")
+    ajouts = []
+    for nom, i in AJOUTS.items():
+        if i in set(visibles["jeu_id"]):
+            continue
+        connu = jeux[jeux["jeu_id"].eq(i)]
+        annee = int(connu["annee_ref"].iloc[0]) if len(connu) else _fiche_bgg(i)[1]
+        ajouts.append({"epoque_id": _epoque(annee), "jeu_id": i, "nom_affiche": nom, "annee_ref": annee,
+                       "regle": "choix perso"})
+    out = pd.concat([classiques, visibles, pd.DataFrame(ajouts)], ignore_index=True)
     out["rang"] = out.groupby("epoque_id").cumcount() + 1
     triplets = zip(out.epoque_id, out.rang, out.nom_affiche, strict=True)
     out["fichier"] = [f"{e}-{r:02d}-{_slug(n)}" for e, r, n in triplets]
-    return out[["epoque_id", "rang", "jeu_id", "nom_affiche", "annee_ref", "regle", "fichier"]]
+    cols = ["epoque_id", "rang", "jeu_id", "nom_affiche", "annee_ref", "regle", "fichier"]
+    return out.sort_values(["epoque_id", "rang"])[cols]
 
 
-def depuis_society(catalogue: Path) -> list[str]:
-    """Télécharge les couvertures de l'échantillon présentes dans le catalogue Society (JSONL).
+def telecharger(catalogue: Path | None) -> list[str]:
+    """Télécharge les couvertures de l'échantillon qui manquent dans data/couvertures/images.
 
-    Rapprochement par identifiant BGG. Seules les images hébergées par Society (Cloudinary)
-    sont prises ; une capture déjà déposée n'est jamais écrasée. Renvoie les jeux manquants.
+    D'abord la couverture du catalogue Society (JSONL, rapprochement par identifiant BGG,
+    images hébergées par Society), sinon la vignette BGG de la fiche du jeu. Une image déjà
+    déposée n'est jamais écrasée. Renvoie les jeux restés sans couverture.
     """
-    base = get_settings().data_dir / "couvertures"
+    data = get_settings().data_dir
+    base = data / "couvertures"
     liste = pd.read_csv(base / "liste.csv")
-    cat = {}
-    for line in catalogue.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            r = json.loads(line)
-            cat[int(r["bgg_id"])] = (r.get("images") or {}).get("cover") or ""
+    society = {}
+    if catalogue is not None:
+        for line in catalogue.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                society[int(r["bgg_id"])] = (r.get("images") or {}).get("cover") or ""
+    vignettes = dict(duckdb.sql(f"""
+        select game_id, thumbnail_url from '{data / "lake" / "landing" / "bgg_jeux" / "data.parquet"}'
+        where thumbnail_url is not null
+    """).fetchall())
     deja = {f.stem for f in (base / "images").glob("*")}
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
@@ -179,16 +225,24 @@ def depuis_society(catalogue: Path) -> list[str]:
     for r in liste.itertuples():
         if any(s.startswith(r.fichier) for s in deja):
             continue
-        url = cat.get(int(r.jeu_id), "")
+        i = int(r.jeu_id)
+        url = society.get(i, "")
         if not url.startswith("https://res.cloudinary.com/"):
+            url = vignettes.get(i) or ""
+            if not url:
+                try:
+                    url = _fiche_bgg(i)[2]
+                except (FileNotFoundError, AttributeError):
+                    url = ""
+        if not url.startswith("https://"):
             manquants.append(r.nom_affiche)
             continue
         resp = session.get(url, timeout=30)
         resp.raise_for_status()
         ext = url.rsplit(".", 1)[-1].lower()
-        ext = ext if ext in {"png", "jpg", "jpeg", "webp"} else "png"
+        ext = ext if ext in {"png", "jpg", "jpeg", "webp"} else "jpg"
         (base / "images" / f"{r.fichier}.{ext}").write_bytes(resp.content)
-        time.sleep(PAUSE_S / 2)
+        time.sleep(PAUSE_S)
     logger.info("%d couvertures manquantes : %s", len(manquants), ", ".join(manquants))
     return manquants
 
@@ -206,7 +260,8 @@ def mesurer_dossier() -> pd.DataFrame:
             continue
         with Image.open(f) as img:
             m, pal = metrics(img), palette(img)
-        rows.append({"epoque_id": r.epoque_id, "jeu_id": r.jeu_id, "nom_affiche": r.nom_affiche, **m,
+        rows.append({"epoque_id": r.epoque_id, "jeu_id": r.jeu_id, "nom_affiche": r.nom_affiche,
+                     "regle": r.regle, **m,
                      "palette": " ".join(h for h, _ in pal), "parts": " ".join(f"{s:.2f}" for _, s in pal)})
     out = pd.DataFrame(rows)
     target = get_settings().data_dir / "lake" / "landing" / "couvertures_echantillon" / "data.parquet"
@@ -266,7 +321,9 @@ def main() -> None:
     parser.add_argument("--limite", type=int, help="nombre maximum de couvertures (essai)")
     parser.add_argument("--liste", action="store_true", help="écrit la liste des 50 jeux à capturer")
     parser.add_argument("--dossier", action="store_true", help="mesure les captures déposées")
-    parser.add_argument("--society", type=Path, help="catalogue Society (JSONL) : télécharge ses couvertures")
+    parser.add_argument("--telecharger", action="store_true",
+                        help="télécharge les couvertures manquantes (Society d'abord, sinon BGG)")
+    parser.add_argument("--society", type=Path, help="catalogue Society (JSONL) où chercher les couvertures")
     args = parser.parse_args()
     if args.liste:
         out = get_settings().data_dir / "couvertures" / "liste.csv"
@@ -275,14 +332,18 @@ def main() -> None:
         echantillon().to_csv(out, index=False)
         logger.info("liste -> %s ; déposer les captures dans %s", out, out.parent / "images")
         return
-    if args.society:
-        depuis_society(args.society)
+    if args.telecharger:
+        telecharger(args.society)
         return
     if args.dossier:
         res = mesurer_dossier()
         if len(res):
-            print(res.groupby("epoque_id")[["colorfulness", "saturation_moy", "luminosite_moy",
-                                            "part_sombre"]].median().round(2).to_string())
+            cols = ["colorfulness", "saturation_moy", "luminosite_moy", "part_claire", "part_sombre"]
+            regle = res[res["regle"] != "choix perso"]
+            print("Règle seule (médianes) :")
+            print(regle.groupby("epoque_id")[cols].median().round(2).to_string())
+            print("Avec les choix perso :")
+            print(res.groupby("epoque_id")[cols].median().round(2).to_string())
         return
     if not args.conditions_bgg_verifiees:
         raise SystemExit(

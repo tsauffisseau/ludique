@@ -97,10 +97,10 @@ Ensuite viennent trois histoires qui expliquent l'époque actuelle face à celle
 | Histoire | Ce qu'elle dit | Les preuves |
 |---|---|---|
 | **1. La boîte a fondu** | Plus petite, moins de hasard, plus souvent ensemble, et un marché coupé en deux | Boîte médiane du cœur : 4,8 L (2005-14) → 1,9 L (depuis 2023). Lancer et déplacer : 23 % → 1 %. Coopératifs : 2 % → 27 %. As d'Or : le Jeu de l'année passe de 1,9 à 1,3-1,4 de complexité, l'Expert de 2,8 à 3,75 |
-| **2. L'ère du beau** | Des couvertures colorées, une vraie direction artistique | Indice de couleur et palette de 50 couvertures, 10 par époque (en attente des captures). Illustrateur crédité sur 95 % des jeux depuis 2005 |
+| **2. L'ère du beau** | Des couvertures plus claires, une vraie direction artistique | 125 couvertures, 25 par époque : luminosité de 58 % (1995-2014) à 70 % (depuis 2023), un blanc cassé lumineux sur 16 % des boîtes. L'indice de couleur, lui, ne progresse pas nettement. Illustrateur crédité sur 95 % des jeux depuis 2005 |
 | **3. Le jeu se cadeaute** | On cherche un jeu en décembre, et on l'offre autour de 20 € | 76 % des pics de recherche Google entre novembre et janvier. Prix médian des meilleures ventes, en euros 2025 : environ 32 € en 2015-2016, 21 € en 2025 |
 
-**L'échantillon des couvertures** suit une règle, pour que le choix ne dépende pas du goût de celui qui mesure. Pour les époques 2 à 5, ce sont les 10 jeux les plus visibles en France (prix, ventes, recherches). Pour l'époque 1, où ces sources sont trop minces, ce sont dix classiques des placards. La liste : `python -m bgg_pipeline.france.couvertures --liste`.
+**L'échantillon des couvertures** suit une règle, pour que le choix ne dépende pas du goût de celui qui mesure. Pour les époques 2 à 5, ce sont les 25 jeux les plus visibles en France (prix, ventes, recherches). Pour l'époque 1, où ces sources sont trop minces, ce sont 25 classiques des placards. Des jeux récents ajoutés à la main sont mesurés à part. La liste : `python -m bgg_pipeline.france.couvertures --liste`.
 
 Le rapport Power BI suit ce récit, avec trois annexes : la vitrine Society, les mécaniques, la fiche jeu.
 
