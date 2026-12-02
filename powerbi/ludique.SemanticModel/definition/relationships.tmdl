@@ -89,3 +89,11 @@ relationship b9e8e078390551b78677
 relationship 376dd7ad3e6d565395e6
 	fromColumn: dim_annee.epoque_id
 	toColumn: dim_epoque.epoque_id
+
+relationship 32c62ddfc8fa5c3cbe60
+	fromColumn: fait_couverture.epoque_id
+	toColumn: dim_epoque.epoque_id
+
+relationship b3231256d87d58de896e
+	fromColumn: ref_palette_epoque.epoque_id
+	toColumn: dim_epoque.epoque_id

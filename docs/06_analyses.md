@@ -118,6 +118,8 @@ Les images viennent du catalogue Society quand le jeu y est, sinon de la vignett
 
 **Ce qui ne tient pas.** L'indice de couleur (Hasler et Süsstrunk) ne progresse pas de façon nette : les écarts entre époques restent dans le bruit, avec 25 jeux par époque. Le récit qui colle aux données : les jeux de grande surface étaient déjà très colorés, la vague allemande a éteint les couleurs, et elles reviennent depuis, sur des fonds plus clairs.
 
+**Ce que la donnée ne voit pas.** Une vraie direction artistique, des illustrations signées, des dorures, un vernis sélectif, un carton plus épais, un thermoformage pensé : rien de tout cela ne se lit dans des pixels. Le rapport et la vidéo le montrent autrement, avec le mur des 125 couvertures rangées par époque. La donnée apporte la preuve mesurable (la lumière) ; l'image apporte le reste.
+
 **Les limites.**
 - L'époque 1 est mesurée sur les éditions actuelles des classiques, souvent refaites : elle dit à quoi ressemblent ces jeux aujourd'hui, pas en 1985.
 - Ailleurs, la couverture est celle du catalogue Society ou la principale de BGG, pas toujours l'édition française d'origine.

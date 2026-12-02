@@ -198,18 +198,19 @@ def echantillon(par_epoque: int = 25) -> pd.DataFrame:
     return out.sort_values(["epoque_id", "rang"])[cols]
 
 
-def telecharger(catalogue: Path | None) -> list[str]:
-    """Télécharge les couvertures de l'échantillon qui manquent dans data/couvertures/images.
+CATALOGUE_SOCIETY = Path("couvertures") / "society_master_v2.jsonl"  # sous data/
+
+
+def sources(catalogue: Path | None = None) -> dict[int, str]:
+    """L'adresse de la couverture de chaque jeu de l'échantillon.
 
     D'abord la couverture du catalogue Society (JSONL, rapprochement par identifiant BGG,
-    images hébergées par Society), sinon la vignette BGG de la fiche du jeu. Une image déjà
-    déposée n'est jamais écrasée. Renvoie les jeux restés sans couverture.
+    images hébergées par Society), sinon la vignette de la fiche BoardGameGeek.
     """
     data = get_settings().data_dir
-    base = data / "couvertures"
-    liste = pd.read_csv(base / "liste.csv")
+    catalogue = catalogue or data / CATALOGUE_SOCIETY
     society = {}
-    if catalogue is not None:
+    if catalogue.exists():
         for line in catalogue.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 r = json.loads(line)
@@ -218,6 +219,29 @@ def telecharger(catalogue: Path | None) -> list[str]:
         select game_id, thumbnail_url from '{data / "lake" / "landing" / "bgg_jeux" / "data.parquet"}'
         where thumbnail_url is not null
     """).fetchall())
+    out = {}
+    for i in pd.read_csv(data / "couvertures" / "liste.csv")["jeu_id"].astype(int):
+        url = society.get(i, "")
+        if not url.startswith("https://res.cloudinary.com/"):
+            url = vignettes.get(i) or ""
+        if not url:
+            try:
+                url = _fiche_bgg(i)[2]
+            except (FileNotFoundError, AttributeError):
+                url = ""
+        if url.startswith("https://"):
+            out[i] = url
+    return out
+
+
+def telecharger(catalogue: Path | None = None) -> list[str]:
+    """Télécharge les couvertures de l'échantillon qui manquent dans data/couvertures/images.
+
+    Une image déjà déposée n'est jamais écrasée. Renvoie les jeux restés sans couverture.
+    """
+    base = get_settings().data_dir / "couvertures"
+    liste = pd.read_csv(base / "liste.csv")
+    urls = sources(catalogue)
     deja = {f.stem for f in (base / "images").glob("*")}
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
@@ -225,16 +249,8 @@ def telecharger(catalogue: Path | None) -> list[str]:
     for r in liste.itertuples():
         if any(s.startswith(r.fichier) for s in deja):
             continue
-        i = int(r.jeu_id)
-        url = society.get(i, "")
-        if not url.startswith("https://res.cloudinary.com/"):
-            url = vignettes.get(i) or ""
-            if not url:
-                try:
-                    url = _fiche_bgg(i)[2]
-                except (FileNotFoundError, AttributeError):
-                    url = ""
-        if not url.startswith("https://"):
+        url = urls.get(int(r.jeu_id))
+        if not url:
             manquants.append(r.nom_affiche)
             continue
         resp = session.get(url, timeout=30)
@@ -247,27 +263,54 @@ def telecharger(catalogue: Path | None) -> list[str]:
     return manquants
 
 
-def mesurer_dossier() -> pd.DataFrame:
-    """Mesure chaque capture de data/couvertures/images dont le nom commence par celui de la liste."""
-    base = get_settings().data_dir / "couvertures"
+def palette_commune(images: list[Image.Image], n: int = 6) -> list[tuple[str, float]]:
+    """Les n couleurs dominantes d'un ensemble de couvertures, chacune pesant autant."""
+    lines = [np.asarray(_opaques(img))[0] for img in images]
+    q = Image.fromarray(np.concatenate(lines).reshape(1, -1, 3), "RGB").quantize(
+        colors=n, method=Image.Quantize.MEDIANCUT
+    )  # sans réduire l'image assemblée : la réduire mélangerait les couvertures
+    pal, counts = q.getpalette(), sorted(q.getcolors(), reverse=True)
+    total = sum(c for c, _ in counts)
+    return [("#{:02x}{:02x}{:02x}".format(*pal[3 * i:3 * i + 3]), c / total) for c, i in counts]
+
+
+def mesurer_dossier(catalogue: Path | None = None) -> pd.DataFrame:
+    """Mesure chaque couverture déposée et la palette de chaque époque.
+
+    Écrit data/france/couvertures_echantillon.parquet (un jeu par ligne) et
+    data/france/couvertures_palettes.parquet (six couleurs par époque, choix perso exclus),
+    que la zone d'atterrissage reprend pour dbt et Power BI.
+    """
+    data = get_settings().data_dir
+    base = data / "couvertures"
     liste = pd.read_csv(base / "liste.csv")
+    urls = sources(catalogue)
     formats = {".png", ".jpg", ".jpeg", ".webp"}
     images = {f.stem: f for f in (base / "images").glob("*") if f.suffix.lower() in formats}
-    rows = []
+    rows, par_epoque = [], {}
     for r in liste.itertuples():
         f = next((images[s] for s in images if s.startswith(r.fichier)), None)
         if f is None:
             continue
         with Image.open(f) as img:
-            m, pal = metrics(img), palette(img)
-        rows.append({"epoque_id": r.epoque_id, "jeu_id": r.jeu_id, "nom_affiche": r.nom_affiche,
-                     "regle": r.regle, **m,
-                     "palette": " ".join(h for h, _ in pal), "parts": " ".join(f"{s:.2f}" for _, s in pal)})
+            img.load()
+            m = metrics(img)
+            if r.regle != "choix perso":
+                par_epoque.setdefault(r.epoque_id, []).append(img.copy())
+        rows.append({"epoque_id": r.epoque_id, "rang": r.rang, "jeu_id": r.jeu_id,
+                     "nom_affiche": r.nom_affiche, "regle": r.regle,
+                     "image_url": urls.get(int(r.jeu_id)), **m})
     out = pd.DataFrame(rows)
-    target = get_settings().data_dir / "lake" / "landing" / "couvertures_echantillon" / "data.parquet"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    out.to_parquet(target, index=False)
-    logger.info("%d captures mesurées sur %d jeux de la liste -> %s", len(out), len(liste), target)
+    pal = pd.DataFrame([
+        {"epoque_id": e, "rang": k, "couleur": h, "part": round(s, 4)}
+        for e, imgs in sorted(par_epoque.items())
+        for k, (h, s) in enumerate(palette_commune(imgs), start=1)
+    ])
+    (data / "france").mkdir(parents=True, exist_ok=True)
+    out.to_parquet(data / "france" / "couvertures_echantillon.parquet", index=False)
+    pal.to_parquet(data / "france" / "couvertures_palettes.parquet", index=False)
+    logger.info("%d couvertures mesurées sur %d jeux de la liste ; palettes de %d époques",
+                len(out), len(liste), len(par_epoque))
     return out
 
 
@@ -336,7 +379,7 @@ def main() -> None:
         telecharger(args.society)
         return
     if args.dossier:
-        res = mesurer_dossier()
+        res = mesurer_dossier(args.society)
         if len(res):
             cols = ["colorfulness", "saturation_moy", "luminosite_moy", "part_claire", "part_sombre"]
             regle = res[res["regle"] != "choix perso"]

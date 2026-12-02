@@ -162,6 +162,33 @@ table Mesures
 		formatString: 0.0
 		displayFolder: Attention
 
+	/// Luminosité médiane des couvertures de l'échantillon (choix perso exclus).
+	measure 'Luminosité médiane des couvertures' =
+			CALCULATE(MEDIAN(fait_couverture[luminosite]), KEEPFILTERS(fait_couverture[est_choix_perso] = FALSE()))
+		formatString: 0%
+		displayFolder: Beau
+
+	/// Indice de Hasler et Süsstrunk : 0 = gris, plus de 100 = très vif.
+	measure 'Indice de couleur médian' =
+			CALCULATE(MEDIAN(fait_couverture[indice_couleur]), KEEPFILTERS(fait_couverture[est_choix_perso] = FALSE()))
+		formatString: 0
+		displayFolder: Beau
+
+	/// L'image de la couverture, pour le mur des couvertures.
+	measure Couverture =
+			SELECTEDVALUE(fait_couverture[image_url])
+		displayFolder: Beau
+		dataCategory: ImageUrl
+
+	measure 'Couleur de palette' =
+			SELECTEDVALUE(ref_palette_epoque[couleur])
+		displayFolder: Beau
+
+	measure 'Part de la palette' =
+			SUM(ref_palette_epoque[part])
+		formatString: 0%
+		displayFolder: Beau
+
 	measure 'Part avec illustrateur crédité' =
 			DIVIDE(
 			    CALCULATE([Jeux], KEEPFILTERS(dim_jeu[nb_illustrateurs] >= 1)),

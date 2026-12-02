@@ -10,6 +10,8 @@ ref table dim_jeu
 ref table dim_segment
 ref table dim_cercle
 ref table pont_jeu_cercle
+ref table fait_couverture
+ref table ref_palette_epoque
 ref table dim_epoque
 ref table dim_annee
 ref table dim_periode

@@ -100,6 +100,8 @@ RELATIONSHIPS = [
     ("fait_attention_jeu.mois_pic", "dim_mois.mois_id", False, False),
     ("dim_annee.periode_id", "dim_periode.periode_id", False, True),
     ("dim_annee.epoque_id", "dim_epoque.epoque_id", False, True),
+    ("fait_couverture.epoque_id", "dim_epoque.epoque_id", False, True),
+    ("ref_palette_epoque.epoque_id", "dim_epoque.epoque_id", False, True),
 ]
 
 # Le seuil de notes BGG ne retire que des jeux du catalogue : un jeu du cœur reste toujours.
@@ -109,6 +111,7 @@ SEUIL = (
 )
 PCT = "0%"
 MESURABLE = "KEEPFILTERS(fait_attention_jeu[mesurable] = TRUE())"
+SANS_CHOIX_PERSO = "KEEPFILTERS(fait_couverture[est_choix_perso] = FALSE())"
 
 
 @dataclass
@@ -118,6 +121,7 @@ class Measure:
     fmt: str | None = None
     folder: str | None = None
     desc: str | None = None
+    category: str | None = None  # ImageUrl : Power BI affiche l'image de l'adresse
 
 
 def _jeux(expr: str) -> str:
@@ -181,6 +185,16 @@ def measures() -> list[Measure]:
           "&& NOT ISBLANK(fait_ventes[prix_public_constant])),\n    fait_ventes[prix_public_constant]\n)",
           "0.0", att,
           "Prix public médian des jeux du classement des ventes, en euros 2025 (inflation corrigée)."),
+        m("Luminosité médiane des couvertures",
+          f"CALCULATE(MEDIAN(fait_couverture[luminosite]), {SANS_CHOIX_PERSO})",
+          PCT, "Beau", "Luminosité médiane des couvertures de l'échantillon (choix perso exclus)."),
+        m("Indice de couleur médian",
+          f"CALCULATE(MEDIAN(fait_couverture[indice_couleur]), {SANS_CHOIX_PERSO})",
+          "0", "Beau", "Indice de Hasler et Süsstrunk : 0 = gris, plus de 100 = très vif."),
+        m("Couverture", "SELECTEDVALUE(fait_couverture[image_url])", None, "Beau",
+          "L'image de la couverture, pour le mur des couvertures.", "ImageUrl"),
+        m("Couleur de palette", "SELECTEDVALUE(ref_palette_epoque[couleur])", None, "Beau"),
+        m("Part de la palette", "SUM(ref_palette_epoque[part])", PCT, "Beau"),
         m("Part avec illustrateur crédité", _part("dim_jeu[nb_illustrateurs] >= 1"), PCT, profil),
         m("Part mécanique", "DIVIDE([Jeux], CALCULATE([Jeux], REMOVEFILTERS(dim_mecanique)))", PCT, meca,
           "Part des jeux qui utilisent la mécanique, parmi les jeux du contexte."),
@@ -242,6 +256,8 @@ def table_tmdl(name: str, schema: pa.Schema, model: dict, hidden: set[str]) -> s
         out.append(f"{TAB * 2}dataType: {t}")
         if fmt:
             out.append(f"{TAB * 2}formatString: {fmt}")
+        if f.name == "image_url":
+            out.append(f"{TAB * 2}dataCategory: ImageUrl")
         if (name, f.name) in SORT_BY:
             out.append(f"{TAB * 2}sortByColumn: {q(SORT_BY[(name, f.name)])}")
         if f.name in hidden:
@@ -272,6 +288,8 @@ def measures_tmdl() -> str:
             out.append(f"{TAB * 2}formatString: {x.fmt}")
         if x.folder:
             out.append(f"{TAB * 2}displayFolder: {x.folder}")
+        if x.category:
+            out.append(f"{TAB * 2}dataCategory: {x.category}")
         out.append("")
     out += [
         f"{TAB}column Valeur",
@@ -580,14 +598,38 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
                             values=["as_dor__jeu_de_l_annee", "as_dor__initie", "as_dor__expert"])]),
     ]
 
+    couleur = {"solid": {"color": {"expr": mes("Couleur de palette")}}}
     acte3 = [
-        text(16, 16, 1248, 120, "L'ère du beau",
-             "Des couvertures colorées, une vraie direction artistique : le jeu devient un bel objet. "
-             "L'illustrateur est crédité sur presque tous les jeux depuis 2005.\n"
-             "À venir : la couleur des couvertures de 50 jeux (10 par époque, les plus visibles en "
-             "France), mesurée par un indice de couleur et une palette par époque."),
-        par_epoque(16, 150, 1248, 400, "Part avec illustrateur crédité",
-                   "Les jeux dont l'illustrateur est crédité", "Sur BoardGameGeek"),
+        text(16, 16, 1248, 110, "L'ère du beau",
+             "Les boîtes ne sont pas plus criardes : elles sont plus claires. 125 couvertures, 25 par "
+             "époque, choisies par le public : la luminosité médiane passe de 58 % à 70 %.\n"
+             "Et il y a tout ce que la donnée ne voit pas : illustrations, dorures, matériaux, boîtes "
+             "mieux pensées. Pour ça, il suffit de regarder le mur des couvertures."),
+        Visual("pivotTable", 16, 140, 780, 300,
+               {"Rows": [EPOQUE], "Columns": [col("ref_palette_epoque", "rang")],
+                "Values": [mes("Part de la palette")]},
+               title="La palette de chaque époque",
+               subtitle="Les six couleurs dominantes des 25 couvertures, de la plus présente "
+                        "à la moins présente",
+               objects={
+                   "values": [{"properties": {"backColor": couleur, "fontColor": couleur},
+                               "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}],
+                                            "metadata": "Mesures.Part de la palette"}}],
+                   "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}],
+               }),
+        Visual("clusteredColumnChart", 812, 140, 452, 300,
+               {"Category": [EPOQUE], "Y": [mes("Luminosité médiane des couvertures")]},
+               title="Des boîtes plus lumineuses", subtitle="Luminosité médiane des couvertures"),
+        Visual("pivotTable", 16, 456, 1248, 528,
+               {"Rows": [EPOQUE], "Columns": [col("fait_couverture", "rang")], "Values": [mes("Couverture")]},
+               title="Le mur des couvertures",
+               subtitle="Les 25 jeux les plus visibles en France de chaque époque "
+                        "(classiques pour la première)",
+               filters=[flt("fait_couverture", "est_choix_perso", values=[False])],
+               objects={
+                   "grid": [{"properties": {"imageHeight": lit(90)}}],
+                   "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}],
+               }),
     ]
 
     acte4 = [
@@ -674,7 +716,7 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
     return [
         ("epoques", "Les époques", acte1, 1000),
         ("boite", "1. La boîte a fondu", acte2, 720),
-        ("beau", "2. L'ère du beau", acte3, 720),
+        ("beau", "2. L'ère du beau", acte3, 1000),
         ("cadeau", "3. Le jeu se cadeaute", acte4, 720),
         ("vitrine", "Annexe : la vitrine Society", p6, 720),
         ("mecaniques", "Annexe : les mécaniques", p3, 720),

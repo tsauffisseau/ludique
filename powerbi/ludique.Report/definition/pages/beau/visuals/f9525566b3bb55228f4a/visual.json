@@ -6,7 +6,7 @@
     "y": 16,
     "z": 1000,
     "width": 1248,
-    "height": 120,
+    "height": 110,
     "tabOrder": 1000
   },
   "visual": {
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Des couvertures colorées, une vraie direction artistique : le jeu devient un bel objet. L'illustrateur est crédité sur presque tous les jeux depuis 2005.",
+                    "value": "Les boîtes ne sont pas plus criardes : elles sont plus claires. 125 couvertures, 25 par époque, choisies par le public : la luminosité médiane passe de 58 % à 70 %.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }
@@ -40,7 +40,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "À venir : la couleur des couvertures de 50 jeux (10 par époque, les plus visibles en France), mesurée par un indice de couleur et une palette par époque.",
+                    "value": "Et il y a tout ce que la donnée ne voit pas : illustrations, dorures, matériaux, boîtes mieux pensées. Pour ça, il suffit de regarder le mur des couvertures.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

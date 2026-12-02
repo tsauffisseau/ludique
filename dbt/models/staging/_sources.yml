@@ -24,6 +24,10 @@ sources:
         description: Captures archivées du classement des meilleures ventes d'un grand site français.
       - name: ventes_prix
         description: Prix affichés dans chaque capture du classement (le plus bas et le plus haut par produit).
+      - name: couvertures
+        description: Mesures de couleur des couvertures de l'échantillon (25 par époque + choix perso).
+      - name: couvertures_palettes
+        description: Les six couleurs dominantes des couvertures de chaque époque.
       - name: trends_mensuel
         description: Intérêt Google France mensuel des jeux suivis, en indice Dixit.
       - name: trends_temoins

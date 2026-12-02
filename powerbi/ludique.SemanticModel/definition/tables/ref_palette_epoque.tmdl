@@ -1,0 +1,38 @@
+/// La palette de chaque époque : les six couleurs dominantes des 25 couvertures de la règle, chacune pesant autant, de la plus présente à la moins présente.
+table ref_palette_epoque
+
+	/// L'époque.
+	column epoque_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: epoque_id
+
+	/// 1 = la couleur la plus présente.
+	column rang
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: rang
+
+	/// Code hexadécimal de la couleur.
+	column couleur
+		dataType: string
+		summarizeBy: none
+		sourceColumn: couleur
+
+	/// Part des pixels de l'époque proche de cette couleur.
+	column part
+		dataType: double
+		formatString: #,0.##
+		summarizeBy: none
+		sourceColumn: part
+
+	partition ref_palette_epoque = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DossierGold & "ref_palette_epoque.parquet"))
+				in
+					Source

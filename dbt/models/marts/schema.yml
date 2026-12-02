@@ -299,6 +299,85 @@ models:
           - not_null
           - relationships: {arguments: {to: ref('dim_cercle'), field: cercle_id}}
 
+  - name: fait_couverture
+    description: >
+      Les couvertures mesurées pour « L'ère du beau » : 25 jeux par époque choisis par une règle
+      (les plus visibles en France ; classiques pour l'époque 1), plus des choix perso à écarter
+      des comparaisons. Image : catalogue Society, sinon vignette BoardGameGeek.
+    config:
+      meta:
+        phase: 5
+        grain: une couverture
+        sources: couvertures Society et BoardGameGeek, mesurées par couvertures.py
+    columns:
+      - name: jeu_id
+        description: Identifiant BGG du jeu (pas toujours dans dim_jeu pour les choix perso récents).
+        data_type: bigint
+        data_tests: [unique, not_null]
+      - name: epoque_id
+        description: Époque du jeu dans l'échantillon.
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_epoque'), field: epoque_id}}
+      - name: rang
+        description: Rang dans l'époque (visibilité décroissante ; ordre de la liste pour les classiques).
+        data_type: int
+      - name: nom_affiche
+        description: Nom du jeu.
+        data_type: string
+      - name: est_choix_perso
+        description: Jeu ajouté à la main, hors de la règle de choix.
+        data_type: boolean
+      - name: image_url
+        description: Adresse de l'image de la couverture.
+        data_type: string
+      - name: luminosite
+        description: Luminosité moyenne des pixels visibles, de 0 à 1.
+        data_type: double
+        data_tests:
+          - dbt_utils.accepted_range: {arguments: {min_value: 0, max_value: 1}}
+      - name: saturation
+        description: Saturation moyenne des pixels visibles, de 0 à 1.
+        data_type: double
+      - name: indice_couleur
+        description: Indice de couleur de Hasler et Süsstrunk (0 = gris, plus de 100 = très vif).
+        data_type: double
+      - name: part_claire
+        description: Part des pixels presque blancs.
+        data_type: double
+      - name: part_sombre
+        description: Part des pixels presque noirs.
+        data_type: double
+
+  - name: ref_palette_epoque
+    description: >
+      La palette de chaque époque : les six couleurs dominantes des 25 couvertures de la règle,
+      chacune pesant autant, de la plus présente à la moins présente.
+    config:
+      meta:
+        phase: 5
+        grain: une couleur d'une époque
+        sources: fait_couverture (images)
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments: {combination_of_columns: [epoque_id, rang]}
+    columns:
+      - name: epoque_id
+        description: L'époque.
+        data_type: int
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_epoque'), field: epoque_id}}
+      - name: rang
+        description: 1 = la couleur la plus présente.
+        data_type: int
+      - name: couleur
+        description: Code hexadécimal de la couleur.
+        data_type: string
+      - name: part
+        description: Part des pixels de l'époque proche de cette couleur.
+        data_type: double
+
   - name: dim_epoque
     description: >
       Les époques nommées. Dates et noms provisoires (note de cadrage, section 12) : la

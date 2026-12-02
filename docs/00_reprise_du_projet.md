@@ -97,12 +97,28 @@ Ensuite viennent trois histoires qui expliquent l'époque actuelle face à celle
 | Histoire | Ce qu'elle dit | Les preuves |
 |---|---|---|
 | **1. La boîte a fondu** | Plus petite, moins de hasard, plus souvent ensemble, et un marché coupé en deux | Boîte médiane du cœur : 4,8 L (2005-14) → 1,9 L (depuis 2023). Lancer et déplacer : 23 % → 1 %. Coopératifs : 2 % → 27 %. As d'Or : le Jeu de l'année passe de 1,9 à 1,3-1,4 de complexité, l'Expert de 2,8 à 3,75 |
-| **2. L'ère du beau** | Des couvertures plus claires, une vraie direction artistique | 125 couvertures, 25 par époque : luminosité de 58 % (1995-2014) à 70 % (depuis 2023), un blanc cassé lumineux sur 16 % des boîtes. L'indice de couleur, lui, ne progresse pas nettement. Illustrateur crédité sur 95 % des jeux depuis 2005 |
+| **2. L'ère du beau** | Des couvertures plus claires, une vraie direction artistique, un objet soigné (illustrations, dorures, matériaux). La donnée mesure la lumière ; le reste se montre, avec le mur des couvertures | 125 couvertures, 25 par époque : luminosité de 58 % (1995-2014) à 70 % (depuis 2023), un blanc cassé lumineux sur 16 % des boîtes. L'indice de couleur, lui, ne progresse pas nettement. Illustrateur crédité sur 95 % des jeux depuis 2005 |
 | **3. Le jeu se cadeaute** | On cherche un jeu en décembre, et on l'offre autour de 20 € | 76 % des pics de recherche Google entre novembre et janvier. Prix médian des meilleures ventes, en euros 2025 : environ 32 € en 2015-2016, 21 € en 2025 |
 
 **L'échantillon des couvertures** suit une règle, pour que le choix ne dépende pas du goût de celui qui mesure. Pour les époques 2 à 5, ce sont les 25 jeux les plus visibles en France (prix, ventes, recherches). Pour l'époque 1, où ces sources sont trop minces, ce sont 25 classiques des placards. Des jeux récents ajoutés à la main sont mesurés à part. La liste : `python -m bgg_pipeline.france.couvertures --liste`.
 
 Le rapport Power BI suit ce récit, avec trois annexes : la vitrine Society, les mécaniques, la fiche jeu.
+
+## La conclusion
+
+**En quarante ans, le jeu de société français est passé de la boîte de grande surface qu'on sort à Noël au bel objet qu'on choisit et qu'on offre.**
+
+Les données le montrent sur trois plans :
+1. **La boîte a fondu, et on joue autrement.** La boîte médiane des jeux choisis passe de 4,8 L à 1,9 L. Le lancer de dés pour avancer disparaît, le jeu coopératif s'installe. Les jeux primés pour les familles s'allègent, ceux pour les experts s'alourdissent.
+2. **Les boîtes sont plus lumineuses.** La luminosité médiane des couvertures passe de 58 % à 70 %. Le reste du beau ne se mesure pas : direction artistique, illustrations, dorures, qualité du carton. Il se voit au premier coup d'œil sur le mur des couvertures.
+3. **Le jeu est devenu un cadeau.** Les recherches culminent en décembre, et le jeu qui se vend coûte autour de 20 €.
+
+C'est l'époque des **beaux petits jeux**. Society existe pour être à leur hauteur : une app aussi soignée que les jeux qu'elle recommande, et une vitrine qui met en avant les jeux de cette époque plutôt que les classiques que tout le monde a déjà.
+
+**Pour aller plus loin, si l'on veut :**
+- mesurer les couvertures de tout le catalogue (environ 10 000 jeux), avec PySpark sur Databricks ;
+- comparer la même boîte avant et après relooking (Dixit, Carcassonne, Monopoly) ;
+- mesurer dans Society si les couvertures les plus lumineuses attirent plus de clics.
 
 ## Où en est le projet
 

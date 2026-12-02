@@ -22,12 +22,16 @@ TABLES = (
     "bgg_versions",
     "ventes_captures",
     "ventes_prix",
+    "couvertures",
+    "couvertures_palettes",
     "trends_mensuel",
     "trends_temoins",
     "trends_metriques",
 )
 # Contrôles minimaux avant d'écraser le bronze : une extraction vide ou dupliquée s'arrête ici.
 UNIQUE_KEYS = {"bgg_jeux": ["game_id"], "trends_metriques": ["game_id"]}
+# Mesures des couvertures : vides tant que la mesure n'a pas tourné, ce n'est pas une erreur.
+OPTIONAL = {"couvertures", "couvertures_palettes"}
 
 
 def source_path(root: str, table: str) -> str:
@@ -50,7 +54,7 @@ def ingest(spark, root: str, catalog: str) -> dict[str, int]:  # pragma: no cove
             .withColumn("_charge_le", F.current_timestamp())
         )
         n = df.count()
-        if n == 0:
+        if n == 0 and table not in OPTIONAL:
             raise ValueError(f"{table} : aucune ligne dans {source_path(root, table)}")
         for key in [UNIQUE_KEYS.get(table)] if table in UNIQUE_KEYS else []:
             dup = n - df.select(*key).distinct().count()

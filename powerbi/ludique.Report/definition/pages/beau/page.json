@@ -3,6 +3,6 @@
   "name": "beau",
   "displayName": "2. L'ère du beau",
   "width": 1280,
-  "height": 720,
-  "displayOption": "FitToPage"
+  "height": 1000,
+  "displayOption": "FitToWidth"
 }

@@ -10,6 +10,8 @@
 | [`dim_segment`](#dim_segment) | un segment | 4 |
 | [`dim_cercle`](#dim_cercle) | un cercle | 4 |
 | [`pont_jeu_cercle`](#pont_jeu_cercle) | un jeu dans un cercle | 12 280 |
+| [`fait_couverture`](#fait_couverture) | une couverture | 138 |
+| [`ref_palette_epoque`](#ref_palette_epoque) | une couleur d'une époque | 30 |
 | [`dim_epoque`](#dim_epoque) | une époque | 5 |
 | [`dim_annee`](#dim_annee) | une année | 303 |
 | [`dim_periode`](#dim_periode) | une période | 11 |
@@ -116,6 +118,39 @@ Les cercles de chaque jeu publié en français. Un jeu primé et vendu a trois l
 |---|---|---|---:|---|
 | `jeu_id` | bigint | Le jeu. | 100 % | not_null, → dim_jeu |
 | `cercle_id` | int | Le cercle. | 100 % | not_null, → dim_cercle |
+
+## fait_couverture
+
+Les couvertures mesurées pour « L'ère du beau » : 25 jeux par époque choisis par une règle (les plus visibles en France ; classiques pour l'époque 1), plus des choix perso à écarter des comparaisons. Image : catalogue Society, sinon vignette BoardGameGeek.
+
+*Grain* : une couverture. *Sources* : couvertures Society et BoardGameGeek, mesurées par couvertures.py.
+
+| Colonne | Type | Description | Remplie | Tests |
+|---|---|---|---:|---|
+| `jeu_id` | bigint | Identifiant BGG du jeu (pas toujours dans dim_jeu pour les choix perso récents). | 100 % | unique, not_null |
+| `epoque_id` | int | Époque du jeu dans l'échantillon. | 100 % | not_null, → dim_epoque |
+| `rang` | int | Rang dans l'époque (visibilité décroissante ; ordre de la liste pour les classiques). | 100 % |  |
+| `nom_affiche` | string | Nom du jeu. | 100 % |  |
+| `est_choix_perso` | boolean | Jeu ajouté à la main, hors de la règle de choix. | 100 % |  |
+| `image_url` | string | Adresse de l'image de la couverture. | 100 % |  |
+| `luminosite` | double | Luminosité moyenne des pixels visibles, de 0 à 1. | 100 % | dbt_utils.accepted_range |
+| `saturation` | double | Saturation moyenne des pixels visibles, de 0 à 1. | 100 % |  |
+| `indice_couleur` | double | Indice de couleur de Hasler et Süsstrunk (0 = gris, plus de 100 = très vif). | 100 % |  |
+| `part_claire` | double | Part des pixels presque blancs. | 100 % |  |
+| `part_sombre` | double | Part des pixels presque noirs. | 100 % |  |
+
+## ref_palette_epoque
+
+La palette de chaque époque : les six couleurs dominantes des 25 couvertures de la règle, chacune pesant autant, de la plus présente à la moins présente.
+
+*Grain* : une couleur d'une époque. *Sources* : fait_couverture (images).
+
+| Colonne | Type | Description | Remplie | Tests |
+|---|---|---|---:|---|
+| `epoque_id` | int | L'époque. | 100 % | → dim_epoque |
+| `rang` | int | 1 = la couleur la plus présente. | 100 % |  |
+| `couleur` | string | Code hexadécimal de la couleur. | 100 % |  |
+| `part` | double | Part des pixels de l'époque proche de cette couleur. | 100 % |  |
 
 ## dim_epoque
 

@@ -40,6 +40,8 @@ TABLES = (
     "bgg_versions",
     "ventes_captures",
     "ventes_prix",
+    "couvertures",
+    "couvertures_palettes",
     "trends_mensuel",
     "trends_temoins",
     "trends_metriques",
@@ -74,6 +76,26 @@ def _cored_ids(d: Path) -> set[int]:
     return set(ids[ids > 0])
 
 
+COUVERTURES_VIDES = {
+    "couvertures": {"epoque_id": "int64", "rang": "int64", "jeu_id": "int64", "nom_affiche": "string",
+                    "regle": "string", "image_url": "string", "saturation_moy": "float64",
+                    "luminosite_moy": "float64", "part_claire": "float64", "part_sombre": "float64",
+                    "part_pastel": "float64", "colorfulness": "float64", "teinte_dominante": "float64"},
+    "couvertures_palettes": {"epoque_id": "int64", "rang": "int64", "couleur": "string", "part": "float64"},
+}
+
+
+def _couvertures(d: Path, name: str, fichier: str) -> pd.DataFrame:
+    """Mesures des couvertures (python -m bgg_pipeline.france.couvertures --dossier).
+
+    Pas encore mesurées : une table vide au bon schéma, pour que dbt tourne quand même.
+    """
+    f = d / fichier
+    if f.exists():
+        return pd.read_parquet(f)
+    return pd.DataFrame({c: pd.Series(dtype=t) for c, t in COUVERTURES_VIDES[name].items()})
+
+
 def build() -> dict[str, pd.DataFrame]:
     data = get_settings().data_dir
     d = data / "france"
@@ -96,6 +118,8 @@ def build() -> dict[str, pd.DataFrame]:
         ),
         "ventes_captures": sales,
         "ventes_prix": prices_all(data / "raw" / "wayback" / "philibert", list(sales["snapshot"])),
+        "couvertures": _couvertures(d, "couvertures", "couvertures_echantillon.parquet"),
+        "couvertures_palettes": _couvertures(d, "couvertures_palettes", "couvertures_palettes.parquet"),
         "trends_mensuel": pd.read_parquet(d / "trends_monthly.parquet"),
         "trends_temoins": pd.read_parquet(d / "trends_controls.parquet"),
         "trends_metriques": pd.read_parquet(d / "trends_game_metrics.parquet"),
