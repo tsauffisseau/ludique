@@ -471,3 +471,14 @@ def test_palette_finds_the_dominant_colours():
     rgb = [tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) for h in (first, second)]
     assert rgb[0][0] > 200 and rgb[0][2] < 50 and abs(share1 - 0.75) < 0.05  # rouge, 3/4
     assert rgb[1][2] > 200 and rgb[1][0] < 50 and abs(share2 - 0.25) < 0.05  # bleu, 1/4
+
+
+def test_transparent_background_is_not_read_as_black():
+    from PIL import Image
+
+    from bgg_pipeline.france.couvertures import metrics
+
+    img = Image.new("RGBA", (100, 100), (0, 0, 0, 0))  # fond détouré
+    img.paste((240, 200, 40, 255), (25, 25, 75, 75))  # boîte jaune au centre
+    m = metrics(img)
+    assert m["part_sombre"] < 0.05 and m["luminosite_moy"] > 0.8

@@ -33,9 +33,11 @@ from __future__ import annotations
 
 import argparse
 import io
+import json
 import logging
 import time
 from datetime import UTC, datetime
+from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -56,14 +58,27 @@ COLONNES = [
 ]
 
 
+def _opaques(img: Image.Image) -> Image.Image:
+    """Les pixels visibles de l'image réduite, en une ligne RGB.
+
+    Une couverture détourée (PNG à fond transparent) serait lue avec un fond noir : seuls
+    les pixels à plus de 50 % d'opacité comptent.
+    """
+    small = np.asarray(img.convert("RGBA").resize((TAILLE, TAILLE), Image.Resampling.BILINEAR))
+    px = small[small[..., 3] >= 128][:, :3]
+    if not len(px):
+        px = small[..., :3].reshape(-1, 3)
+    return Image.fromarray(np.ascontiguousarray(px.reshape(1, -1, 3)), "RGB")
+
+
 def metrics(img: Image.Image) -> dict[str, float]:
     """Les mesures de couleur d'une couverture (voir la docstring du module)."""
-    small = img.convert("RGB").resize((TAILLE, TAILLE), Image.Resampling.BILINEAR)
-    rgb = np.asarray(small, dtype=float) / 255
-    hsv = np.asarray(small.convert("HSV"), dtype=float) / 255
-    h, s, v = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+    line = _opaques(img)
+    rgb = np.asarray(line, dtype=float)[0] / 255
+    hsv = np.asarray(line.convert("HSV"), dtype=float)[0] / 255
+    h, s, v = hsv[:, 0] * 360, hsv[:, 1], hsv[:, 2]
 
-    r, g, b = rgb[..., 0] * 255, rgb[..., 1] * 255, rgb[..., 2] * 255
+    r, g, b = rgb[:, 0] * 255, rgb[:, 1] * 255, rgb[:, 2] * 255
     rg, yb = r - g, 0.5 * (r + g) - b
     colorfulness = np.hypot(rg.std(), yb.std()) + 0.3 * np.hypot(rg.mean(), yb.mean())
 
@@ -86,8 +101,7 @@ def metrics(img: Image.Image) -> dict[str, float]:
 
 def palette(img: Image.Image, n: int = 5) -> list[tuple[str, float]]:
     """Les n couleurs dominantes (hexadécimal) et leur part de l'image, de la plus présente à la moins."""
-    small = img.convert("RGB").resize((TAILLE, TAILLE), Image.Resampling.BILINEAR)
-    q = small.quantize(colors=n, method=Image.Quantize.MEDIANCUT)
+    q = _opaques(img).quantize(colors=n, method=Image.Quantize.MEDIANCUT)
     pal = q.getpalette()
     counts = sorted(q.getcolors(), reverse=True)
     total = sum(c for c, _ in counts)
@@ -143,6 +157,40 @@ def echantillon(par_epoque: int = 10) -> pd.DataFrame:
     triplets = zip(out.epoque_id, out.rang, out.nom_affiche, strict=True)
     out["fichier"] = [f"{e}-{r:02d}-{_slug(n)}" for e, r, n in triplets]
     return out[["epoque_id", "rang", "jeu_id", "nom_affiche", "annee_ref", "regle", "fichier"]]
+
+
+def depuis_society(catalogue: Path) -> list[str]:
+    """Télécharge les couvertures de l'échantillon présentes dans le catalogue Society (JSONL).
+
+    Rapprochement par identifiant BGG. Seules les images hébergées par Society (Cloudinary)
+    sont prises ; une capture déjà déposée n'est jamais écrasée. Renvoie les jeux manquants.
+    """
+    base = get_settings().data_dir / "couvertures"
+    liste = pd.read_csv(base / "liste.csv")
+    cat = {}
+    for line in catalogue.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            cat[int(r["bgg_id"])] = (r.get("images") or {}).get("cover") or ""
+    deja = {f.stem for f in (base / "images").glob("*")}
+    session = requests.Session()
+    session.headers["User-Agent"] = USER_AGENT
+    manquants = []
+    for r in liste.itertuples():
+        if any(s.startswith(r.fichier) for s in deja):
+            continue
+        url = cat.get(int(r.jeu_id), "")
+        if not url.startswith("https://res.cloudinary.com/"):
+            manquants.append(r.nom_affiche)
+            continue
+        resp = session.get(url, timeout=30)
+        resp.raise_for_status()
+        ext = url.rsplit(".", 1)[-1].lower()
+        ext = ext if ext in {"png", "jpg", "jpeg", "webp"} else "png"
+        (base / "images" / f"{r.fichier}.{ext}").write_bytes(resp.content)
+        time.sleep(PAUSE_S / 2)
+    logger.info("%d couvertures manquantes : %s", len(manquants), ", ".join(manquants))
+    return manquants
 
 
 def mesurer_dossier() -> pd.DataFrame:
@@ -218,6 +266,7 @@ def main() -> None:
     parser.add_argument("--limite", type=int, help="nombre maximum de couvertures (essai)")
     parser.add_argument("--liste", action="store_true", help="écrit la liste des 50 jeux à capturer")
     parser.add_argument("--dossier", action="store_true", help="mesure les captures déposées")
+    parser.add_argument("--society", type=Path, help="catalogue Society (JSONL) : télécharge ses couvertures")
     args = parser.parse_args()
     if args.liste:
         out = get_settings().data_dir / "couvertures" / "liste.csv"
@@ -225,6 +274,9 @@ def main() -> None:
         (out.parent / "images").mkdir(exist_ok=True)
         echantillon().to_csv(out, index=False)
         logger.info("liste -> %s ; déposer les captures dans %s", out, out.parent / "images")
+        return
+    if args.society:
+        depuis_society(args.society)
         return
     if args.dossier:
         res = mesurer_dossier()
