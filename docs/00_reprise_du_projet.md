@@ -53,15 +53,18 @@ Deux cercles sont comparés :
 | La vague allemande | 1995-2004 | Catan, Carcassonne, Les Aventuriers du Rail | Le jeu de gestion arrive ; parties de 30 minutes |
 | Les jeux passerelles | 2005-2014 | Dixit, Dobble, 7 Wonders, Splendor | Des jeux pour initier ; la draft décolle ; les illustrateurs sont désormais crédités (95 %) |
 | Les grosses boîtes | 2015-2022 | Scythe, Gloomhaven, Dune: Imperium, Ark Nova | Financement en ligne (23 %), figurines, coopération et solo explosent (28 % et 24 %) |
-| **Les beaux petits jeux** | depuis 2023 | Faraway, Harmonies, Trio, Flip 7, Sky Team | Boîte médiane de 1,9 L ; 37 % de petites boîtes ; le financement en ligne et les figurines reculent |
+| **Les beaux petits jeux** | depuis 2023 | Faraway, Harmonies, Trio, Flip 7, Sky Team | Meilleures ventes : boîte médiane de 1,1 L (3,5 L avant), 45 % de boîtes de moins d'un litre, 21 € ; deux fois moins de dés ; le financement en ligne et les figurines reculent |
 
-Les quatre premières frontières sont des hypothèses de travail. La dernière, en 2023, a été **testée** (H10, [docs/06_analyses.md](06_analyses.md)). Depuis 2023, les jeux choisis par le public s'écartent nettement de la tendance 2010-2022 : moins de financement en ligne, aucune figurine chez les jeux primés, une montée du coopératif et du solo qui s'arrête, beaucoup plus de petites boîtes. La complexité et la durée, elles, ne bougent pas. **L'époque actuelle change par le format et l'objet, pas par la difficulté.**
+Les quatre premières frontières sont des hypothèses de travail. La dernière, en 2023, a été testée (H10, [docs/06_analyses.md](06_analyses.md)) et n'est que partiellement confirmée : depuis 2023, le financement en ligne et les figurines reculent, la montée du coopératif et du solo s'arrête, et les petites boîtes bondissent dans les meilleures ventes. La complexité et la durée ne bougent pas. Avec trois ans de recul, la frontière reste provisoire.
+
+**Attention au mélange des sources.** Avant 2011, le cœur est presque entièrement fait de jeux primés (95 %) ; après 2011, surtout de meilleures ventes (75 % depuis 2015). Une évolution mesurée sur tout le cœur mélange donc le choix d'un jury et celui des acheteurs. C'est pourquoi la boîte et le prix se comparent sur les seules meilleures ventes. La première version du récit annonçait « 4,8 L → 1,9 L » sur tout le cœur : l'écart était gonflé par ce mélange.
 
 ### Les autres résultats solides
 
-- **Le lancer de dés et déplacement disparaît** : 23 % des jeux avant 1995, 1 % depuis 2023.
+- **Le lancer de dés et déplacement disparaît** : un jeu sur cinq avant 1995, moins d'un sur cent depuis 2023.
+- **Le coopératif et le solo arrivent en 2015, puis se stabilisent** : environ un jeu sur quatre pour chacun, sur toutes les sources.
 - **Le marché se coupe en deux.** Le jeu de l'année de l'As d'Or s'allège (complexité 1,9 → 1,3) pendant que la catégorie Expert s'alourdit (2,8 → 3,4). En 2022, l'As d'Or a créé une catégorie Initié pour le milieu, autour de 2,0 de complexité et 45 minutes. C'est le jeu « néofamilial ».
-- **Le jeu est un cadeau** : 76 % des pics d'intérêt Google tombent entre novembre et janvier.
+- **Le jeu est un cadeau** : 76 % des pics d'intérêt Google tombent entre novembre et janvier. Ce n'est pas propre à notre époque : sans point de comparaison, rien ne dit que c'était différent avant.
 - **Les jeux lourds n'ont jamais dominé en France** : 5 à 16 % des jeux choisis, selon l'époque. Ce qu'on lit parfois vient du classement BGG.
 
 ## Ce qui existe déjà
@@ -82,38 +85,40 @@ Les quatre premières frontières sont des hypothèses de travail. La dernière,
 | Les époques et leurs jeux typiques | Le nombre de sorties par an suit la couverture de BGG, qui progresse avec le temps et oublie les jeux pour enfants et de grande surface. Il faut parler de « jeux documentés », jamais de « taille du marché ». |
 | Le format qui change (boîte, durée, âge) | Les dimensions de boîte manquent pour environ 40 % des jeux ; les années avant 1995 reposent sur peu de jeux (40 dans le cœur) |
 | Les mécaniques qui montent et descendent | Les étiquettes BGG sont posées par des bénévoles, parfois avec retard pour les jeux récents |
-| Le beau | Pas mesuré aujourd'hui. La couleur des couvertures mesurera un **style** (clair, coloré, sombre), pas la beauté. |
+| Le beau | La couleur des couvertures mesure un **style** (clair, coloré, sombre), pas la beauté. Les couvertures sont celles des éditions actuelles. |
 | Le plaisir de jouer | Non mesuré. On montre ce que le public choisit. |
 | Des images de jeux pour illustrer | Les couvertures appartiennent aux éditeurs. Utiliser les kits presse des éditeurs, ou **photographier ses propres boîtes** (cohérent avec le sujet, et sans problème de droits). Ne pas republier les images de BGG. |
 
-## Le récit retenu : les époques, puis trois histoires
+## Le récit retenu : à quoi on reconnaît un jeu d'aujourd'hui
 
-*Arrêté le 2026-12-01 : une étude simple, qui tient en une vidéo et un post LinkedIn.*
+*Revu le 2026-12-03. La première version (« trois histoires » : la boîte a fondu, l'ère du beau, le jeu se cadeaute) affirmait plus que les données : l'écart de boîte était gonflé par le mélange des sources, la luminosité des couvertures monte dès 2015 et pas en 2023, et le cadeau de Noël n'a rien de nouveau.*
 
 **Les époques.** La frise des sorties en français, colorée par époque. Un jeu illustre chaque époque : Monopoly, Catan, Dixit, Scythe, Harmonies.
 
-Ensuite viennent trois histoires qui expliquent l'époque actuelle face à celles d'avant, chacune avec ses preuves.
+Ensuite, les marqueurs de l'époque actuelle, en séparant ce qui est vraiment nouveau de ce qui date de 2015.
 
-| Histoire | Ce qu'elle dit | Les preuves |
+| | Marqueur | Les preuves |
 |---|---|---|
-| **1. La boîte a fondu** | Plus petite, moins de hasard, plus souvent ensemble, et un marché coupé en deux | Boîte médiane du cœur : 4,8 L (2005-14) → 1,9 L (depuis 2023). Lancer et déplacer : 23 % → 1 %. Coopératifs : 2 % → 27 %. As d'Or : le Jeu de l'année passe de 1,9 à 1,3-1,4 de complexité, l'Expert de 2,8 à 3,75 |
-| **2. L'ère du beau** | Des couvertures plus claires, une vraie direction artistique, un objet soigné (illustrations, dorures, matériaux). La donnée mesure la lumière ; le reste se montre, avec le mur des couvertures | 125 couvertures, 25 par époque : luminosité de 58 % (1995-2014) à 70 % (depuis 2023), un blanc cassé lumineux sur 16 % des boîtes. L'indice de couleur, lui, ne progresse pas nettement. Illustrateur crédité sur 95 % des jeux depuis 2005 |
-| **3. Le jeu se cadeaute** | On cherche un jeu en décembre, et on l'offre autour de 20 € | 76 % des pics de recherche Google entre novembre et janvier. Prix médian des meilleures ventes, en euros 2025 : environ 32 € en 2015-2016, 21 € en 2025 |
+| **Nouveau depuis 2023** | La petite boîte | Meilleures ventes Philibert : boîte médiane de 3,5 L (2015-2022) à 1,1 L ; boîtes de moins d'un litre de 23 % à 45 %. Chez les primés, la baisse est plus douce (4,1 → 3,4 L) |
+| | Le prix | Prix médian des meilleures ventes, en euros 2025 : environ 32 € en 2015-2016, 21 € en 2025 |
+| | Moins de dés | Jeux du cœur avec des dés : 21 % → 11 %. Lancer et déplacer : un jeu sur cinq avant 1995, moins de 1 % aujourd'hui |
+| **Hérité de 2015** | Le coopératif et le solo | Environ un jeu sur quatre pour chacun, contre 2 % et 0 % à l'époque de Catan ; stables depuis 2015 |
+| | La couverture claire | 125 couvertures, 25 par époque : luminosité médiane de 58 % (1995-2014) à 68 % (2015-2022) puis 70 %. L'intensité des couleurs ne change pas nettement : l'intuition « plus coloré » n'est pas confirmée |
+| **À côté** | Le grand écart de l'As d'Or | Le Jeu de l'année passe de 1,9 à 1,3-1,4 de complexité, l'Expert de 2,8 à 3,75 |
+
+Ce que la donnée ne voit pas (direction artistique, illustrations, dorures, carton) se montre avec le mur des couvertures.
 
 **L'échantillon des couvertures** suit une règle, pour que le choix ne dépende pas du goût de celui qui mesure. Pour les époques 2 à 5, ce sont les 25 jeux les plus visibles en France (prix, ventes, recherches). Pour l'époque 1, où ces sources sont trop minces, ce sont 25 classiques des placards. Des jeux récents ajoutés à la main sont mesurés à part. La liste : `python -m bgg_pipeline.france.couvertures --liste`.
 
-Le rapport Power BI suit ce récit, avec trois annexes : la vitrine Society, les mécaniques, la fiche jeu.
+Le rapport Power BI suit ce récit : Les époques, 1. Ce qui a changé depuis 2023, 2. Ce qui date de 2015 (avec les palettes et le mur des couvertures), 3. L'As d'Or, et Noël. Puis trois annexes : la vitrine Society, les mécaniques, la fiche jeu.
 
 ## La conclusion
 
-**En quarante ans, le jeu de société français est passé de la boîte de grande surface qu'on sort à Noël au bel objet qu'on choisit et qu'on offre.**
+Un jeu sorti depuis 2023 se reconnaît surtout à sa petite boîte et à son prix : dans les meilleures ventes, 1,1 L et 21 €, contre 3,5 L et 32 € pour l'époque précédente. Il utilise aussi deux fois moins de dés. Le coopératif, le mode solo et la couverture claire, qu'on associe volontiers aux jeux d'aujourd'hui, datent en fait de 2015.
 
-Les données le montrent sur trois plans :
-1. **La boîte a fondu, et on joue autrement.** La boîte médiane des jeux choisis passe de 4,8 L à 1,9 L. Le lancer de dés pour avancer disparaît, le jeu coopératif s'installe. Les jeux primés pour les familles s'allègent, ceux pour les experts s'alourdissent.
-2. **Les boîtes sont plus lumineuses.** La luminosité médiane des couvertures passe de 58 % à 70 %. Le reste du beau ne se mesure pas : direction artistique, illustrations, dorures, qualité du carton. Il se voit au premier coup d'œil sur le mur des couvertures.
-3. **Le jeu est devenu un cadeau.** Les recherches culminent en décembre, et le jeu qui se vend coûte autour de 20 €.
+Les couvertures ne sont pas plus colorées, seulement plus claires. Le soin de l'objet (direction artistique, illustrations, dorures, carton) ne se mesure pas ; il se voit sur le mur des couvertures.
 
-C'est l'époque des **beaux petits jeux**. Society existe pour être à leur hauteur : une app aussi soignée que les jeux qu'elle recommande, et une vitrine qui met en avant les jeux de cette époque plutôt que les classiques que tout le monde a déjà.
+Pour Society, la conséquence est concrète : la vitrine doit mettre en avant les jeux de cette époque plutôt que les classiques que tout le monde a déjà, et l'app doit être aussi soignée que les jeux qu'elle recommande.
 
 **Pour aller plus loin, si l'on veut :**
 - mesurer les couvertures de tout le catalogue (environ 10 000 jeux), avec PySpark sur Databricks ;
@@ -130,7 +135,7 @@ C'est l'époque des **beaux petits jeux**. Society existe pour être à leur hau
 | 4. Modèle de données | Fait ([04](04_modele_donnees.md), dictionnaire [04b](04b_dictionnaire.md)) |
 | 5. Construction | ELT local, scores et prix faits ; Power BI généré selon le récit ; Databricks écrit mais jamais lancé ([05](05_construction.md)) |
 | Analyses | H10 testée ([06](06_analyses.md)) ; H1 à H9 en partie, dans les profilages |
-| 6. README et contenus | À faire |
+| 6. README et contenus | README fait ; post LinkedIn et vidéo courte repris par l'auteur |
 
 ### Lancer
 
@@ -156,8 +161,7 @@ Les données brutes ne sont pas dans Git (licence BGG, usage non commercial) : i
 
 ### Ce qui reste ouvert
 
-- Relire les conditions BGG, puis lancer la mesure des couvertures (environ 3 heures).
-- Le rapport est resserré en trois temps (2026-12-01), mais pas encore revu dans Power BI Desktop. Il reste à y ajouter les photos de jeux.
+- Revoir le rapport dans Power BI Desktop (refait le 2026-12-03 selon le récit des marqueurs).
+- Vérifier Soupçons (BGG 451310), dont la fiche porte le nom « Snake Charmers ».
 - Fournir la liste des jeux déjà en vitrine dans Society (`seeds/society_showcase.csv`).
 - Lancer Databricks une première fois, si l'on veut montrer la partie cloud.
-- Écrire le README et les contenus (phase 6).

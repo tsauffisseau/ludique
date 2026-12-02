@@ -10,7 +10,7 @@
     "tabOrder": 3000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,32 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_epoque"
+                      "Entity": "dim_annee"
                     }
                   },
-                  "Property": "nom"
+                  "Property": "annee"
                 }
               },
-              "queryRef": "dim_epoque.nom",
-              "nativeQueryRef": "nom"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_cercle"
-                    }
-                  },
-                  "Property": "cercle"
-                }
-              },
-              "queryRef": "dim_cercle.cercle",
-              "nativeQueryRef": "cercle"
+              "queryRef": "dim_annee.annee",
+              "nativeQueryRef": "annee"
             }
           ]
         },
@@ -59,11 +41,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Part lancer et déplacer"
+                  "Property": "Prix médian des meilleures ventes"
                 }
               },
-              "queryRef": "Mesures.Part lancer et déplacer",
-              "nativeQueryRef": "Part lancer et déplacer"
+              "queryRef": "Mesures.Prix médian des meilleures ventes",
+              "nativeQueryRef": "Prix médian des meilleures ventes"
             }
           ]
         }
@@ -83,7 +65,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'On ne lance plus les dés pour avancer'"
+                  "Value": "'Le prix des meilleures ventes'"
                 }
               }
             }
@@ -103,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des jeux « lancer et déplacer » (Monopoly, La Bonne Paye)'"
+                  "Value": "'Prix public médian, en euros 2025 (inflation déduite). Peu de captures certaines années.'"
                 }
               }
             }
@@ -115,59 +97,71 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "eeed30558c4155aabc42",
+        "name": "ec69c453e5615effb00f",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_cercle"
+                "Entity": "dim_annee"
               }
             },
-            "Property": "cercle"
+            "Property": "annee"
           }
         },
-        "type": "Categorical",
+        "type": "Advanced",
         "filter": {
           "Version": 2,
           "From": [
             {
               "Name": "t",
-              "Entity": "dim_cercle",
+              "Entity": "dim_annee",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "cercle"
+                "And": {
+                  "Left": {
+                    "Comparison": {
+                      "ComparisonKind": 2,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "t"
+                            }
+                          },
+                          "Property": "annee"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "2011L"
+                        }
                       }
                     }
-                  ],
-                  "Values": [
-                    [
-                      {
+                  },
+                  "Right": {
+                    "Comparison": {
+                      "ComparisonKind": 4,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "t"
+                            }
+                          },
+                          "Property": "annee"
+                        }
+                      },
+                      "Right": {
                         "Literal": {
-                          "Value": "'Catalogue'"
+                          "Value": "2026L"
                         }
                       }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Cœur'"
-                        }
-                      }
-                    ]
-                  ]
+                    }
+                  }
                 }
               }
             }

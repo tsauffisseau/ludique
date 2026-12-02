@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
+  "name": "17c03b3d00715fa3bfee",
+  "position": {
+    "x": 812,
+    "y": 446,
+    "z": 5000,
+    "width": 452,
+    "height": 300,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_epoque"
+                    }
+                  },
+                  "Property": "nom"
+                }
+              },
+              "queryRef": "dim_epoque.nom",
+              "nativeQueryRef": "nom"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Luminosité médiane des couvertures"
+                }
+              },
+              "queryRef": "Mesures.Luminosité médiane des couvertures",
+              "nativeQueryRef": "Luminosité médiane des couvertures"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Des couvertures plus claires'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Luminosité médiane des couvertures'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

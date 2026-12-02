@@ -174,20 +174,20 @@ Le tout est **généré** par [powerbi.py](../src/bgg_pipeline/france/powerbi.py
 
 | Contenu | Détail |
 |---|---|
-| 23 tables | les 20 tables du gold, deux copies de la table des périodes (comparer une période A à une période B) et une table de mesures |
-| 22 relations | celles du [modèle](04_modele_donnees.md), plus les segments et les cercles. Les trois ponts (mécaniques, éditeurs, cercles) filtrent dans les deux sens. Le mois du pic d'intérêt est une relation inactive, activée par une seule mesure. |
-| 33 mesures | en cinq dossiers : base, profil des jeux, mécaniques, attention, vitrine |
-| 8 pages | Le récit en trois temps (1. Les époques, 2. Ce qui a changé dans la boîte, 3. Le beau), puis cinq annexes : la vitrine Society, les mécaniques, le grand écart, l'attention du public, la fiche jeu |
+| 25 tables | les 22 tables du gold, deux copies de la table des périodes (comparer une période A à une période B) et une table de mesures |
+| 24 relations | celles du [modèle](04_modele_donnees.md), plus les segments et les cercles. Les trois ponts (mécaniques, éditeurs, cercles) filtrent dans les deux sens. Le mois du pic d'intérêt est une relation inactive, activée par une seule mesure. |
+| 44 mesures | en six dossiers : base, profil des jeux, beau, mécaniques, attention, vitrine |
+| 7 pages | Les époques, puis 1. Ce qui a changé depuis 2023 (boîte et prix des meilleures ventes, dés), 2. Ce qui date de 2015 (coopératif, solo, palettes, mur des couvertures), 3. L'As d'Or, et Noël ; puis trois annexes : la vitrine Society, les mécaniques, la fiche jeu |
 
 **Les cercles en légende.** Un jeu appartient à un ou plusieurs cercles : catalogue, cœur, primés, meilleures ventes (`dim_cercle`, `pont_jeu_cercle`). Mettre le cercle en légende d'une courbe donne directement une courbe par cercle, sans mesure par source.
 
 **Le seuil de notes BGG** ne retire que des jeux du catalogue : un jeu du cœur reste toujours, quel que soit son nombre de notes.
 
 **Ce qui est vérifié, et ce qui ne l'est pas :**
-- Le JSON du rapport est validé contre les schémas officiels de Microsoft ([microsoft/json-schemas](https://github.com/microsoft/json-schemas)) : 62 fichiers, 0 erreur.
-- Le TMDL est relu sans erreur par la bibliothèque TMDL fournie avec Power BI Desktop (23 tables, 22 relations, 33 mesures).
+- Le JSON du rapport est validé contre les schémas officiels de Microsoft ([microsoft/json-schemas](https://github.com/microsoft/json-schemas)) : 53 fichiers, 0 erreur.
+- Le TMDL est relu sans erreur par la bibliothèque TMDL fournie avec Power BI Desktop (25 tables, 24 relations, 44 mesures).
 - Un test vérifie que chaque champ d'un visuel, d'une relation ou d'une mesure existe dans le dictionnaire.
-- **Ni le DAX ni l'affichage n'ont été vérifiés dans Desktop** : le rapport n'a pas encore été ouvert. Il faut s'attendre à quelques retouches de mise en page et à au moins une mesure à corriger.
+- **L'affichage a été revu dans Desktop sur une version précédente** (médianes corrigées). La version du 2026-12-03 (pages refaites, boîte sur les meilleures ventes) n'y a pas encore été rouverte ; les couleurs de la palette et la hauteur des images du mur restent à vérifier.
 
 ## Ce qui reste dans la phase 5
 

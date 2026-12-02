@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.4.0/schema.json",
   "name": "7fec7bdf9c185272aaaa",
   "position": {
-    "x": 812,
+    "x": 652,
     "y": 140,
     "z": 3000,
-    "width": 452,
-    "height": 300,
+    "width": 612,
+    "height": 290,
     "tabOrder": 3000
   },
   "visual": {
@@ -31,6 +31,24 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_cercle"
+                    }
+                  },
+                  "Property": "cercle"
+                }
+              },
+              "queryRef": "dim_cercle.cercle",
+              "nativeQueryRef": "cercle"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -41,11 +59,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Luminosité médiane des couvertures"
+                  "Property": "Part jouables en solo"
                 }
               },
-              "queryRef": "Mesures.Luminosité médiane des couvertures",
-              "nativeQueryRef": "Luminosité médiane des couvertures"
+              "queryRef": "Mesures.Part jouables en solo",
+              "nativeQueryRef": "Part jouables en solo"
             }
           ]
         }
@@ -65,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Des boîtes plus lumineuses'"
+                  "Value": "'Les jeux jouables seul'"
                 }
               }
             }
@@ -85,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Luminosité médiane des couvertures'"
+                  "Value": "'Part des jeux avec un mode solo'"
                 }
               }
             }
@@ -93,5 +111,69 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "eeed30558c4155aabc42",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_cercle"
+              }
+            },
+            "Property": "cercle"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "dim_cercle",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "cercle"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Catalogue'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Cœur'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

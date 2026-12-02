@@ -1,144 +1,117 @@
 # Les époques du jeu de société
 
-**En quinze ans, la boîte de jeu de société a fondu de 60 %. Et les jeux n'ont jamais été aussi beaux.**
+Je joue beaucoup, et je connais par cœur les jeux sortis ces trois dernières années. Ceux d'avant, beaucoup moins. J'avais pourtant l'impression qu'un jeu de 2025 ne ressemble plus à un jeu de 2018, et encore moins au Monopoly qu'on sortait du placard à Noël. J'ai voulu vérifier avec des données, en me limitant aux jeux publiés en France.
 
-Ce projet raconte quarante ans de jeux de société en France, avec des données : cinq époques, puis trois histoires qui expliquent celle d'aujourd'hui. Il sert aussi à une application, [Society](#pourquoi-society), qui recommande des jeux et doit choisir lesquels mettre en avant.
+Ce dépôt contient la collecte, le modèle de données, les analyses et un rapport Power BI. Il sert aussi à Society, l'appli de recommandation de jeux que je développe (j'en parle en bas).
 
 ![Jeux publiés en français chaque année, par époque](docs/img/readme_epoques.png)
 
-## En bref
+## Cinq époques
 
-| Époque | Années | Jeu typique | Ce qui la marque |
-|---|---|---|---|
-| Les jeux de placard | jusqu'à 1994 | Monopoly | La grande surface, la pub télé de Noël, le hasard des dés |
-| La vague allemande | 1995-2004 | Catan | Moins de hasard, plus de choix, des parties d'une demi-heure |
-| Les jeux passerelles | 2005-2014 | Dixit | Des jeux faciles à expliquer, pour faire entrer tout le monde |
-| Les grosses boîtes | 2015-2022 | Scythe | Financement en ligne, figurines, matériel à profusion |
-| **Les beaux petits jeux** | depuis 2023 | Harmonies | Petite boîte, belle direction artistique, jeu offert |
+J'ai découpé quarante ans en cinq périodes, chacune avec un jeu qui la résume.
 
-La dernière frontière, 2023, n'est pas une intuition : elle a été testée sur les données (voir [H10](docs/06_analyses.md)).
+- **Jusqu'en 1994, les jeux de placard** (Monopoly). Achetés en grande surface, vus à la pub télé avant Noël, avec beaucoup de dés.
+- **1995-2004, la vague allemande** (Catan). Moins de hasard, plus de choix, des parties d'une demi-heure.
+- **2005-2014, les jeux passerelles** (Dixit). Des règles qui s'expliquent en deux minutes, pour jouer avec des gens qui ne jouent pas.
+- **2015-2022, les grosses boîtes** (Scythe). Financement participatif, figurines, du matériel plein la table.
+- **Depuis 2023, les beaux petits jeux** (Harmonies). Une petite boîte, une jolie couverture, un prix de cadeau.
 
-## Trois histoires
+Les quatre premières coupures sont des repères que les joueurs connaissent. La dernière est la mienne, et je l'ai testée : 2023 sort bien de la tendance des années précédentes sur plusieurs signaux, mais avec trois ans de recul seulement, je la considère comme provisoire ([le détail](docs/06_analyses.md)).
 
-### 1. La boîte a fondu, et on joue autrement
+## Ce qui a changé depuis 2023
 
-![Volume médian de la boîte par époque](docs/img/readme_boite.png)
+Les meilleures ventes de Philibert sont la seule source qui couvre les deux dernières époques de la même façon, alors c'est là que je compare.
 
-- La boîte médiane des jeux que le public choisit passe de **4,8 L** (2005-2014) à **1,9 L** (depuis 2023). Une boîte de Scythe contient dix boîtes de Faraway.
-- On ne lance plus un dé pour avancer un pion : **23 %** des jeux avant 1995, **1 %** depuis 2023.
-- On joue ensemble : de **2 %** à **27 %** de jeux coopératifs parmi ceux qui percent.
-- Le marché se coupe en deux. Le Jeu de l'année de l'As d'Or s'allège (complexité 1,9 → 1,3), l'Expert s'alourdit (2,8 → 3,75). Depuis 2022, la catégorie Initié occupe le milieu.
+![Volume médian de la boîte des meilleures ventes, par époque](docs/img/readme_boite.png)
 
-### 2. L'ère du beau
+La boîte a rétréci. Entre 2015 et 2022, le jeu médian du classement tenait dans 3,5 litres. Depuis 2023, il tient dans 1,1 litre, et presque un jeu sur deux se range dans une boîte de moins d'un litre, comme Odin ou Pixies. Les jeux primés rétrécissent aussi, mais beaucoup moins (de 4,1 à 3,4 litres).
 
-![Palette des couvertures par époque](docs/img/readme_palettes.png)
+Le prix a suivi. La meilleure vente médiane coûte 21 € en 2025, contre 32 € en 2015-2016, inflation déduite.
 
-J'ai mesuré 125 couvertures, 25 par époque. Elles ont été choisies par le public, pas par moi : ce sont les plus visibles en France, et pour la première époque des classiques des placards.
+Les dés reculent. Un jeu sur cinq en utilisait à l'époque des grosses boîtes, un sur dix aujourd'hui. Et le vieux « lance le dé, avance ton pion » a presque disparu : un jeu sur cinq avant 1995, moins d'un sur cent maintenant.
 
-Les boîtes ne sont pas devenues plus criardes : elles sont devenues **plus lumineuses** (58 % → 70 % de luminosité médiane). Depuis 2015, un blanc cassé couvre environ 16 % de leur surface.
+Les figurines et le financement participatif reculent aussi, après avoir porté la période précédente.
 
-Le reste du beau ne se mesure pas en pixels : la direction artistique, les illustrations, les dorures, la qualité du carton. Le rapport le montre autrement, avec un mur des 125 couvertures rangées par époque.
+## Ce qui date de 2015 et qui est resté
 
-### 3. Le jeu se cadeaute
+Une partie de ce que j'attribuais à « aujourd'hui » était déjà là en 2015.
 
-- **76 %** des pics de recherche Google pour un jeu de société tombent entre novembre et janvier.
-- Le jeu qui se vend coûte **21 €** en 2025, contre 32 € en 2015-2016, en euros constants.
-- Le litre de boîte, lui, coûte plus cher : 10 €/L pour les grosses boîtes, 14,50 €/L aujourd'hui. On paie l'objet, pas le carton.
+Un jeu sur quatre est coopératif, contre 2 % à l'époque de Catan. Un sur quatre se joue aussi en solo. Les deux ont grimpé pendant l'époque des grosses boîtes, puis se sont stabilisés.
 
-## La méthode : la France choisit les jeux, BoardGameGeek les décrit
+Pour les couvertures, j'ai mesuré 25 boîtes par époque (les plus visibles en France, et des classiques pour la première). Je m'attendais à des couleurs plus vives. Ce n'est pas ce que montrent les chiffres : l'intensité des couleurs ne change pas de façon nette. Les couvertures sont surtout devenues plus claires, à partir de 2015 (58 % de luminosité médiane avant, 68 à 70 % depuis).
 
-BoardGameGeek (BGG) est la base mondiale de référence, mais ses notes reflètent le goût de passionnés surtout américains. **Elles ne servent jamais à juger un jeu ici.** BGG apporte seulement des faits : durée, âge, mécaniques, éditions françaises, dimensions des boîtes.
+![Couleurs dominantes de 25 couvertures par époque](docs/img/readme_palettes.png)
 
-Les jeux qui comptent sont choisis par quatre sources françaises :
+Ce qui rend un jeu beau aujourd'hui, c'est aussi la direction artistique, l'illustrateur, une dorure sur la boîte, un carton plus épais. Ça, je ne sais pas le mesurer. Dans le rapport, j'ai posé les 125 couvertures côte à côte, rangées par époque, et la différence se voit mieux qu'elle ne se compte.
 
-| Source | Ce qu'elle apporte |
-|---|---|
-| Palmarès de l'As d'Or (et des prix allemands, pour comparer) | Les jeux distingués par un jury, de 1988 à 2026 |
-| Meilleures ventes Philibert, archivées par la Wayback Machine | Les jeux qui se vendent, et leur prix, de 2011 à 2026 |
-| Google Trends France | L'intérêt du public, mois par mois |
-| Éditions françaises recensées sur BGG | Le catalogue : environ 10 300 jeux publiés en français |
+## Deux autres choses que j'ai trouvées
 
-L'année qui compte est celle de la **première édition française**, pas la sortie mondiale. Les prix sont corrigés de l'inflation avec l'indice INSEE.
+L'As d'Or tire dans deux directions. Le Jeu de l'année est de plus en plus simple (complexité 1,9 sur 5 dans les premières années, 1,3 aujourd'hui), pendant que le prix Expert récompense des jeux de plus en plus lourds (de 2,8 à 3,75). Depuis 2022, une catégorie Initié occupe le milieu.
+
+Et le jeu reste un cadeau de Noël : 76 % des pics de recherche Google pour un jeu tombent entre novembre et janvier. Ça, je doute que ça ait beaucoup changé depuis le Monopoly.
+
+## D'où viennent les données
+
+BoardGameGeek (BGG) est la grande base mondiale des jeux de société. Je m'en sers pour décrire les jeux : durée, âge, mécaniques, taille de la boîte, date de la première édition française. Je n'utilise jamais ses notes, qui reflètent surtout le goût de passionnés américains.
+
+Pour savoir quels jeux ont compté en France, je prends trois sources françaises :
+
+- le palmarès de l'As d'Or depuis 1988 (et les prix allemands, pour comparer) ;
+- les meilleures ventes de Philibert de 2011 à 2026, retrouvées dans les archives de la Wayback Machine, avec leurs prix ;
+- l'intérêt de recherche Google Trends en France, mois par mois.
+
+Ça donne environ 900 jeux, sur les 10 300 publiés en français que BGG recense. Les prix sont corrigés de l'inflation avec l'indice de l'INSEE.
+
+Attention, avant 2011 ces 900 jeux sont presque tous des jeux primés, et après 2011 surtout des meilleures ventes. Comparer les époques sur l'ensemble mélange donc le choix d'un jury et celui des acheteurs. C'est pour ça que la partie sur la boîte ne regarde que les meilleures ventes.
 
 ## Comment c'est construit
 
 ```mermaid
 flowchart LR
-    A[Sources françaises<br>et API BGG] --> B[Python<br>collecte]
-    B --> C[Zone d'atterrissage<br>Parquet]
+    A[As d'Or, Philibert,<br>Google Trends, API BGG] --> B[Python<br>collecte]
+    B --> C[Parquet brut]
     C --> D[dbt<br>49 modèles, 156 tests]
-    D --> E[Gold<br>22 tables Parquet]
-    E --> F[Power BI<br>projet PBIP généré]
-    C -.-> G[PySpark sur Databricks<br>tables Delta bronze]
+    D --> E[22 tables Parquet]
+    E --> F[Power BI]
+    C -.-> G[PySpark sur Databricks]
     G -.-> D
 ```
 
-- **ELT** : Python dépose les extractions brutes, sans règle métier. dbt applique toutes les règles (rapprochements, années, scores) et les teste. En local, il tourne sur duckdb ; le même projet tourne sur Databricks en changeant de profil.
-- **Parité** : les 17 tables du modèle d'origine sont comparées ligne à ligne à un prototype pandas écrit avant dbt. Elles sont identiques.
-- **Power BI** : le modèle sémantique (TMDL) et les pages (PBIR) sont générés par du code, à partir du dictionnaire dbt. Ils sont donc versionnés dans Git comme le reste.
-- **Statistiques** : la frontière de 2023 est testée par écart à la tendance, avec un intervalle de confiance par rééchantillonnage.
-- **Databricks** : un job PySpark d'ingestion et un bundle sont prêts ([databricks.yml](databricks.yml)), mais n'ont pas encore été lancés.
+Python collecte et dépose les données telles quelles. Toutes les règles (rapprocher un nom de jeu d'une fiche BGG, choisir l'année, calculer les scores) sont dans dbt, qui tourne en local sur duckdb et peut tourner sur Databricks en changeant de profil. Avant dbt, j'avais tout écrit en pandas ; les deux versions produisent les mêmes tables, ligne à ligne.
+
+Le rapport Power BI est lui aussi généré par du code (format PBIP), donc versionné dans Git comme le reste. L'ingestion PySpark et le bundle Databricks sont écrits ([databricks.yml](databricks.yml)) mais je ne les ai pas encore lancés.
 
 ## Lancer le projet
 
 ```bash
 pip install -e ".[elt]"
-python -m bgg_pipeline.france.elt --compare     # landing -> dbt -> gold, et contrôle de parité
-python -m bgg_pipeline.france.ruptures          # tests de rupture (H10)
+python -m bgg_pipeline.france.elt --compare     # collecte déposée -> dbt -> tables finales, puis comparaison avec pandas
+python -m bgg_pipeline.france.ruptures          # le test de la coupure de 2023
 python -m bgg_pipeline.france.couvertures --liste        # l'échantillon de couvertures
-python -m bgg_pipeline.france.couvertures --telecharger  # les images (Society, sinon BGG)
-python -m bgg_pipeline.france.couvertures --dossier      # couleur, lumière, palettes
+python -m bgg_pipeline.france.couvertures --telecharger  # les images
+python -m bgg_pipeline.france.couvertures --dossier      # couleurs, luminosité, palettes
 python -m bgg_pipeline.france.powerbi           # puis ouvrir powerbi/ludique.pbip
 ```
 
-Les données brutes ne sont pas dans le dépôt : la licence de BGG est non commerciale et interdit de les redistribuer. Il faut les collecter avec les scripts de `src/bgg_pipeline/france/` et un jeton de l'API BGG dans `.env`. Les couvertures restent aussi en local.
+Les données ne sont pas dans le dépôt : la licence de BGG interdit de les redistribuer. Il faut les collecter avec les scripts de `src/bgg_pipeline/france/` et un jeton de l'API BGG dans `.env`. Les images de couvertures restent aussi en local.
 
-## Ce que les données ne disent pas
+## Ce que je ne peux pas dire
 
-- **Le volume de sorties n'est pas la taille du marché.** C'est le nombre de jeux documentés sur BGG, qui oublie beaucoup de jeux pour enfants et de grande surface.
-- **Le beau ne se mesure pas.** La lumière et la couleur mesurent un style ; la qualité de l'objet se voit, elle ne se compte pas.
-- **Le plaisir de jouer non plus.** On montre ce que le public choisit (prix, ventes, recherches), pas ce qu'il ressent.
-- **Les années récentes manquent de recul** : 2023-2026 compte 168 jeux choisis par le public, et les étiquettes BGG arrivent parfois en retard.
-- **Les prix viennent d'une seule enseigne**, avec des captures irrégulières selon les années.
+Le nombre de jeux publiés n'est pas la taille du marché : BGG oublie beaucoup de jeux pour enfants et de grande surface. Les prix viennent d'une seule boutique, capturée plus ou moins souvent selon les années. Les couvertures sont celles des éditions actuelles, donc un Catan d'aujourd'hui et pas celui de 1995. Et 2023-2026, c'est seulement 168 jeux.
 
 ## Pourquoi Society
 
-Society est une application de recommandation de jeux de société que je construis. Sa vitrine mettait en avant des jeux avec une règle arbitraire, et un Cluedo y faisait bizarre : un classique que tout le monde a déjà, qui ne ressemble pas aux jeux d'aujourd'hui.
+Society recommande des jeux de société, et sa page d'accueil doit en mettre quelques-uns en avant. Avec ma règle de départ, un Cluedo s'y retrouvait à côté des nouveautés, ce qui n'avait aucun sens pour quelqu'un qui cherche un jeu à acheter aujourd'hui.
 
-Ce projet lui donne un **score de vitrine explicable**. Il combine trois éléments :
-- la modernité : à quel point un jeu ressemble à ceux qui percent depuis 2019 ;
-- la visibilité en France ;
-- un bonus de fraîcheur.
+Ce projet lui donne un score que je peux expliquer jeu par jeu. Il regarde si un jeu ressemble à ceux qui marchent depuis 2019, s'il est visible en France (prix, ventes, recherches), et s'il est récent. Chaque jeu mis en avant vient avec sa raison, par exemple « 20 minutes, coopératif, As d'Or 2021 ».
 
-Chaque jeu reçoit aussi une phrase, par exemple « Jeu de l'époque actuelle : 20 minutes, coopératif, As d'Or 2021 ».
+## Pour aller plus loin
 
-Les jeux sont devenus beaux. Les outils pour les choisir doivent être à leur hauteur.
+- [Reprendre le projet](docs/00_reprise_du_projet.md), le résumé complet ;
+- [Analyses](docs/06_analyses.md), pour la coupure de 2023, les prix et les couvertures ;
+- [Construction](docs/05_construction.md), pour la partie technique.
 
-## La documentation
-
-| Document | Contenu |
-|---|---|
-| [Reprendre le projet](docs/00_reprise_du_projet.md) | L'idée, le pourquoi, la méthode, les résultats, la conclusion |
-| [Note de cadrage](docs/01_note_de_cadrage.md) | La question, les sources, les hypothèses |
-| [Profilage des sources](docs/02_profilage_sources.md) ([ventes](docs/02b_profilage_ventes.md), [catalogue](docs/02c_cercle_elargi.md)) | Ce que chaque source contient vraiment |
-| [Maquette](docs/03_maquette_rapport.md) et [cible du rapport](docs/03b_cible_rapport.md) | Le rapport visé, et le rapport Gemini confronté aux données |
-| [Modèle de données](docs/04_modele_donnees.md) et [dictionnaire](docs/04b_dictionnaire.md) | Le schéma en étoile, ses choix et ses tests |
-| [Construction](docs/05_construction.md) | L'ELT, les scores, Databricks, Power BI |
-| [Analyses](docs/06_analyses.md) | H10, les prix, la couleur des couvertures |
-
-## Organisation du dépôt
-
-```
-src/bgg_pipeline/france/   collecte, zone d'atterrissage, tests de rupture, couvertures, Power BI
-dbt/                       staging, intermediate, marts, macros (duckdb et Databricks)
-seeds/                     palmarès, rapprochements corrigés à la main, époques, indice INSEE
-spark/                     ingestion bronze sur Databricks
-powerbi/                   projet Power BI (PBIP) généré
-docs/                      la documentation ci-dessus, et les figures
-tests/                     tests pytest
-```
-
-Le dépôt a commencé comme une analyse du marché mondial des jeux sur BGG : pipeline PostgreSQL, segmentation et tableau de bord Streamlit. Ce code reste dans `src/bgg_pipeline/`, `sql/` et `dashboard/`.
+Le reste de `docs/` garde les étapes intermédiaires (cadrage, profilage des sources, maquette, modèle de données). Le dépôt a commencé comme une analyse du marché mondial sur BGG, avec PostgreSQL et Streamlit ; ce code est toujours dans `src/bgg_pipeline/`, `sql/` et `dashboard/`.
 
 ---
 

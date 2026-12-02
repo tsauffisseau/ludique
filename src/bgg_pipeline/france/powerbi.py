@@ -163,6 +163,13 @@ def measures() -> list[Measure]:
         m("Volume de boîte médian",
           _mediane("volume_boite_l"), "0.0", profil,
           "Volume médian de la boîte de l'édition française, en litres."),
+        m("Volume de boîte médian (meilleures ventes)",
+          "CALCULATE([Volume de boîte médian], KEEPFILTERS(dim_jeu[est_vendu] = TRUE()))", "0.0", profil,
+          "Volume médian de la boîte, parmi les jeux entrés dans les meilleures ventes Philibert (depuis "
+          "2011). Une seule source, donc des époques comparables entre elles."),
+        m("Part petites boîtes (meilleures ventes)",
+          "CALCULATE([Part petites boîtes], KEEPFILTERS(dim_jeu[est_vendu] = TRUE()))", PCT, profil,
+          "Boîtes de moins d'un litre, parmi les meilleures ventes dont la boîte est mesurée."),
         m("Part 30 min ou moins", _part('dim_jeu[duree_classe] = "30 min ou moins"', duree_connue),
           PCT, profil),
         m("Part coopératifs", _part("dim_jeu[est_coop] = TRUE()"), PCT, profil),
@@ -175,6 +182,8 @@ def measures() -> list[Measure]:
           PCT, profil),
         m("Part lancer et déplacer", _part('dim_mecanique[nom_bgg] = "Roll / Spin and Move"'), PCT, profil,
           "Part des jeux où l'on lance un dé pour avancer un pion (Monopoly, La Bonne Paye)."),
+        m("Part avec dés", _part('dim_mecanique[nom_bgg] = "Dice Rolling"'), PCT, profil,
+          "Part des jeux où l'on lance des dés, quel que soit l'usage."),
         m("Complexité médiane des primés",
           "MEDIANX(\n    FILTER(fait_prix, fait_prix[jeu_id] <> -1\n"
           "        && NOT ISBLANK(RELATED(dim_jeu[complexite]))),"
@@ -561,8 +570,8 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
 
     acte1 = [
         text(16, 16, 1248, 80, "40 ans de jeux de société en France",
-             "Cinq époques, de la boîte qu'on sortait du placard aux beaux petits jeux qu'on offre "
-             "aujourd'hui."),
+             "Cinq époques, du Monopoly à Harmonies. La dernière, depuis 2023, est encore provisoire : "
+             "elle n'a que trois ans de recul."),
         Visual("stackedAreaChart", 16, 110, 1248, 330,
                {"Category": [col("dim_annee", "annee")], "Series": [EPOQUE], "Y": [mes("Jeux")]},
                title="Jeux publiés en français chaque année",
@@ -571,41 +580,47 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
                filters=[flt("dim_annee", "annee", gte=1970, lte=2026)]),
         Visual("multiRowCard", 16, 456, 1248, 528,
                {"Values": [EPOQUE, col("dim_epoque", "annees"), col("dim_epoque", "jeux_typiques"),
-                           col("dim_epoque", "pourquoi"), mes("Volume de boîte médian"),
-                           mes("Part coopératifs"), mes("Part financés en ligne")]},
+                           col("dim_epoque", "pourquoi"), mes("Part coopératifs"),
+                           mes("Part jouables en solo"), mes("Part financés en ligne")]},
                title="Les cinq époques",
-               subtitle="Chiffres : les jeux que le public choisit (primés ou meilleures ventes)",
+               subtitle="Chiffres : les jeux primés ou entrés dans les meilleures ventes",
                filters=[COEUR]),
     ]
 
+    depuis_2005 = flt("dim_epoque", "epoque_id", gte=3)
     acte2 = [
-        text(16, 16, 1248, 90, "La boîte a fondu",
-             "Plus petite, moins de hasard, plus souvent ensemble, et un marché qui se coupe en deux : "
-             "les jeux primés pour les familles s'allègent, ceux pour les experts s'alourdissent. "
-             "En bleu, tout ce qui sort en français ; en orange, les jeux que le public choisit."),
-        par_epoque(16, 120, 620, 290, "Volume de boîte médian", "La boîte a fondu",
-                   "Volume médian de l'édition française, en litres"),
-        par_epoque(652, 120, 612, 290, "Part lancer et déplacer", "On ne lance plus les dés pour avancer",
+        text(16, 16, 1248, 90, "Ce qui a changé depuis 2023",
+             "La boîte et le prix se comparent sur les meilleures ventes Philibert, la seule source qui "
+             "couvre les deux dernières époques de la même façon (depuis 2011). Pour les dés, en bleu tout "
+             "ce qui sort en français, en orange les jeux primés ou bien vendus."),
+        Visual("clusteredColumnChart", 16, 120, 620, 290,
+               {"Category": [EPOQUE], "Y": [mes("Volume de boîte médian (meilleures ventes)")]},
+               title="La boîte des meilleures ventes", subtitle="Volume médian, en litres",
+               filters=[depuis_2005]),
+        Visual("lineChart", 652, 120, 612, 290,
+               {"Category": [col("dim_annee", "annee")], "Y": [mes("Prix médian des meilleures ventes")]},
+               title="Le prix des meilleures ventes",
+               subtitle="Prix public médian, en euros 2025 (inflation déduite). Peu de captures certaines "
+                        "années.",
+               filters=[flt("dim_annee", "annee", gte=2011, lte=2026)]),
+        par_epoque(16, 420, 620, 290, "Part avec dés", "Les dés", "Part des jeux où l'on lance des dés"),
+        par_epoque(652, 420, 612, 290, "Part lancer et déplacer", "Lance le dé, avance ton pion",
                    "Part des jeux « lancer et déplacer » (Monopoly, La Bonne Paye)"),
-        par_epoque(16, 420, 620, 290, "Part coopératifs", "Ensemble contre le jeu",
-                   "Part des jeux coopératifs"),
-        Visual("clusteredColumnChart", 652, 420, 612, 290,
-               {"Category": [EPOQUE], "Series": [col("dim_prix", "categorie")],
-                "Y": [mes("Complexité médiane des primés")]},
-               title="Le grand écart des As d'Or",
-               subtitle="Complexité médiane des primés (1 simple, 5 expert), selon l'année du palmarès",
-               filters=[flt("dim_prix", "prix_id",
-                            values=["as_dor__jeu_de_l_annee", "as_dor__initie", "as_dor__expert"])]),
     ]
 
     couleur = {"solid": {"color": {"expr": mes("Couleur de palette")}}}
     acte3 = [
-        text(16, 16, 1248, 110, "L'ère du beau",
-             "Les boîtes ne sont pas plus criardes : elles sont plus claires. 125 couvertures, 25 par "
-             "époque, choisies par le public : la luminosité médiane passe de 58 % à 70 %.\n"
-             "Et il y a tout ce que la donnée ne voit pas : illustrations, dorures, matériaux, boîtes "
-             "mieux pensées. Pour ça, il suffit de regarder le mur des couvertures."),
-        Visual("pivotTable", 16, 140, 780, 300,
+        text(16, 16, 1248, 110, "Ce qui date de 2015",
+             "Le coopératif, le solo et les couvertures claires sont arrivés avec les grosses boîtes, et "
+             "sont restés. Sur 125 couvertures (25 par époque), la luminosité passe de 58 % à 68 % en "
+             "2015, puis 70 % depuis 2023. L'intensité des couleurs, elle, ne change pas nettement.\n"
+             "Les illustrations, les dorures, le carton ne se mesurent pas : le mur des couvertures en bas "
+             "de page les montre."),
+        par_epoque(16, 140, 620, 290, "Part coopératifs", "Les jeux coopératifs",
+                   "Part des jeux coopératifs"),
+        par_epoque(652, 140, 612, 290, "Part jouables en solo", "Les jeux jouables seul",
+                   "Part des jeux avec un mode solo"),
+        Visual("pivotTable", 16, 446, 780, 300,
                {"Rows": [EPOQUE], "Columns": [col("ref_palette_epoque", "rang")],
                 "Values": [mes("Part de la palette")]},
                title="La palette de chaque époque",
@@ -617,10 +632,10 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
                                             "metadata": "Mesures.Part de la palette"}}],
                    "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}],
                }),
-        Visual("clusteredColumnChart", 812, 140, 452, 300,
+        Visual("clusteredColumnChart", 812, 446, 452, 300,
                {"Category": [EPOQUE], "Y": [mes("Luminosité médiane des couvertures")]},
-               title="Des boîtes plus lumineuses", subtitle="Luminosité médiane des couvertures"),
-        Visual("pivotTable", 16, 456, 1248, 528,
+               title="Des couvertures plus claires", subtitle="Luminosité médiane des couvertures"),
+        Visual("pivotTable", 16, 762, 1248, 528,
                {"Rows": [EPOQUE], "Columns": [col("fait_couverture", "rang")], "Values": [mes("Couverture")]},
                title="Le mur des couvertures",
                subtitle="Les 25 jeux les plus visibles en France de chaque époque "
@@ -633,21 +648,23 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
     ]
 
     acte4 = [
-        text(16, 16, 1248, 90, "Le jeu se cadeaute",
-             "On cherche un jeu de société en décembre, et on l'offre. Le jeu qui se vend le mieux coûte "
-             "aujourd'hui environ 20 €, un tiers de moins qu'il y a dix ans en euros constants."),
-        Visual("clusteredColumnChart", 16, 120, 820, 290,
+        text(16, 16, 1248, 90, "L'As d'Or, et Noël",
+             "Le Jeu de l'année de l'As d'Or devient plus simple pendant que le prix Expert devient plus "
+             "lourd ; depuis 2022, la catégorie Initié occupe le milieu. Et on cherche toujours un jeu en "
+             "décembre, ce qui n'a sans doute pas changé depuis le Monopoly."),
+        Visual("clusteredColumnChart", 16, 120, 1248, 290,
+               {"Category": [EPOQUE], "Series": [col("dim_prix", "categorie")],
+                "Y": [mes("Complexité médiane des primés")]},
+               title="Le grand écart de l'As d'Or",
+               subtitle="Complexité médiane des primés (1 simple, 5 expert), selon l'année du palmarès",
+               filters=[flt("dim_prix", "prix_id",
+                            values=["as_dor__jeu_de_l_annee", "as_dor__initie", "as_dor__expert"])]),
+        Visual("clusteredColumnChart", 16, 420, 820, 290,
                {"Category": [col("dim_mois", "mois")], "Y": [mes("Jeux par mois de pic")]},
                title="Le mois où l'on cherche le plus un jeu sur Google",
                subtitle="Nombre de jeux dont l'intérêt culmine ce mois-là (1 = janvier, 12 = décembre)"),
-        Visual("card", 852, 120, 412, 290, {"Values": [mes("Part pics de Noël")]},
+        Visual("card", 852, 420, 412, 290, {"Values": [mes("Part pics de Noël")]},
                title="Pics d'intérêt entre novembre et janvier"),
-        Visual("lineChart", 16, 420, 1248, 290,
-               {"Category": [col("dim_annee", "annee")], "Y": [mes("Prix médian des meilleures ventes")]},
-               title="Le prix d'un jeu qui se vend bien",
-               subtitle="Prix public médian du classement des meilleures ventes, en euros 2025 (inflation "
-                        "corrigée). Peu de captures certaines années.",
-               filters=[flt("dim_annee", "annee", gte=2011, lte=2026)]),
     ]
 
     p3 = [
@@ -715,9 +732,9 @@ def pages() -> list[tuple[str, str, list[Visual], int]]:
     # (nom, titre de l'onglet, visuels, hauteur de page) : les trois temps du récit, puis les annexes.
     return [
         ("epoques", "Les époques", acte1, 1000),
-        ("boite", "1. La boîte a fondu", acte2, 720),
-        ("beau", "2. L'ère du beau", acte3, 1000),
-        ("cadeau", "3. Le jeu se cadeaute", acte4, 720),
+        ("boite", "1. Ce qui a changé depuis 2023", acte2, 720),
+        ("beau", "2. Ce qui date de 2015", acte3, 1306),
+        ("cadeau", "3. L'As d'Or, et Noël", acte4, 720),
         ("vitrine", "Annexe : la vitrine Society", p6, 720),
         ("mecaniques", "Annexe : les mécaniques", p3, 720),
         ("fiche_jeu", "Annexe : fiche jeu", p7, 720),

@@ -79,11 +79,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Volume de boîte médian"
+                  "Property": "Part coopératifs"
                 }
               },
-              "queryRef": "Mesures.Volume de boîte médian",
-              "nativeQueryRef": "Volume de boîte médian"
+              "queryRef": "Mesures.Part coopératifs",
+              "nativeQueryRef": "Part coopératifs"
             },
             {
               "field": {
@@ -93,11 +93,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Part coopératifs"
+                  "Property": "Part jouables en solo"
                 }
               },
-              "queryRef": "Mesures.Part coopératifs",
-              "nativeQueryRef": "Part coopératifs"
+              "queryRef": "Mesures.Part jouables en solo",
+              "nativeQueryRef": "Part jouables en solo"
             },
             {
               "field": {
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chiffres : les jeux que le public choisit (primés ou meilleures ventes)'"
+                  "Value": "'Chiffres : les jeux primés ou entrés dans les meilleures ventes'"
                 }
               }
             }

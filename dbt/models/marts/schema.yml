@@ -301,7 +301,7 @@ models:
 
   - name: fait_couverture
     description: >
-      Les couvertures mesurées pour « L'ère du beau » : 25 jeux par époque choisis par une règle
+      Les couvertures mesurées : 25 jeux par époque choisis par une règle
       (les plus visibles en France ; classiques pour l'époque 1), plus des choix perso à écarter
       des comparaisons. Image : catalogue Society, sinon vignette BoardGameGeek.
     config:
